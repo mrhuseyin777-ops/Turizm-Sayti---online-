@@ -40,6 +40,12 @@ services:
         sync: false
       - key: B2B_ADMIN_AGENCY
         value: BookingBazzar
+      # Saytın ictimai ünvanı: sitemap.xml, robots.txt, bildirişlərdəki linklər
+      - key: PUBLIC_BASE_URL
+        value: https://bookingbazzar.com
+      # www. versiyasından gələn formalar üçün (CSRF Origin yoxlaması)
+      - key: ALLOWED_ORIGINS
+        value: https://bookingbazzar.com,https://www.bookingbazzar.com
 
 databases:
   # Pulsuz Postgres planının məhdudiyyətləri (yaşama müddəti, yaddaş həcmi, backup, bağlantı sayı) dəyişə bilər —
