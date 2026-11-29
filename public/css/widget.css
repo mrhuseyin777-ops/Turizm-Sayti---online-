@@ -1,12 +1,12 @@
 /* Agentlik vidjeti (/w/<publicId>) — yüngül, öz-özünə kifayət edən üslub (style.css yüklənmir) */
 :root {
   --bg: #ffffff; --surface: #ffffff; --surface-2: #f1f3f9; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
-  --primary: #c2410c; --primary-ink: #ffffff; --good: #16a34a; --good-soft: #dcfce7; color-scheme: light;
+  --primary: #163a6b; --primary-ink: #ffffff; --good: #16a34a; --good-soft: #dcfce7; color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0b1220; --surface: #111a2c; --surface-2: #17223a; --text: #e5e9f2; --muted: #93a0b8; --border: #24314d;
-    --primary: #fb923c; --primary-ink: #1c0f05; --good: #4ade80; --good-soft: #10331f; color-scheme: dark;
+    --primary: #e9c46a; --primary-ink: #0b1d39; --good: #4ade80; --good-soft: #10331f; color-scheme: dark;
   }
 }
 [hidden] { display: none !important; }

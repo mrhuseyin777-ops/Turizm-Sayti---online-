@@ -148,7 +148,7 @@ function defaultDate(daysAhead = 30) {
 }
 
 // Otel kartı üçün istiqamətə görə rəng (şəkil yerinə; real versiyada operator şəkilləri)
-const GRADIENTS = ['#ea580c,#f59e0b', '#c2410c,#fb923c', '#0e7490,#22d3ee', '#be123c,#fb7185', '#b45309,#fbbf24', '#0369a1,#38bdf8', '#9a3412,#f97316'];
+const GRADIENTS = ['#0b1d39,#1f4f8f', '#163a6b,#3b82c4', '#0e7490,#22d3ee', '#7a5a1e,#e9c46a', '#1e3a8a,#60a5fa', '#0f4c5c,#2dd4bf', '#3b2f63,#8b7bd8'];
 const gradFor = (id) => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return `linear-gradient(135deg, ${GRADIENTS[h % GRADIENTS.length]})`; };
 
 document.addEventListener('DOMContentLoaded', () => {

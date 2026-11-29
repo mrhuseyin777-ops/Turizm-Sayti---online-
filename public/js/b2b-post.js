@@ -103,7 +103,7 @@
   }
 
   // ------------------------------------------------------------ PNG kart (canvas)
-  const PAL = { from: '#c2410c', mid: '#ea580c', to: '#f59e0b', dark: '#431407', ink: '#7c2d12', cream: '#fff7ed' };
+  const PAL = { from: '#0b1d39', mid: '#163a6b', to: '#b8862f', dark: '#08142a', ink: '#0b1d39', cream: '#fbf6ea' };
   const FONT = '"Segoe UI", Inter, Roboto, "Noto Sans", "DejaVu Sans", Arial, sans-serif';
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();

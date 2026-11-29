@@ -1,11 +1,11 @@
 /* B2B: "Ən ucuz təklif" paneli, 🏆 nişanı, "♥ Seçilmişlər" pəncərəsi və çap/PDF kommersiya təklifi (quote.html).
-   Rənglər style.css-in narıncı palitra tokenlərindən (--primary, --accent, --primary-soft, --good) + aşağıdakı
+   Rənglər style.css-in palitra tokenlərindən (tünd göy + qızıl) (--primary, --accent, --primary-soft, --good) + aşağıdakı
    panel tokenləri; qaranlıq tema üçün eyni tokenlər yenidən təyin olunur. */
 :root {
-  --cheap-bg: linear-gradient(135deg, #fff7ed 0%, #ffedd5 60%, #fef3c7 100%);
-  --cheap-border: #fdba74;
-  --cheap-ink: #9a3412;
-  --cheap-big: #c2410c;
+  --cheap-bg: linear-gradient(135deg, #fbf6ea 0%, #f6ecd2 60%, #efe0b6 100%);
+  --cheap-border: #d9b25c;
+  --cheap-ink: #7a5a1e;
+  --cheap-big: #0b1d39;
   --cheap-chip: #ffffff;
   --trend-up: #b91c1c;
   --trend-up-bg: #fee2e2;
@@ -14,14 +14,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --cheap-bg: linear-gradient(135deg, #2a1607 0%, #3a1d0a 60%, #33240b 100%);
-    --cheap-border: #c2410c; --cheap-ink: #fdba74; --cheap-big: #fb923c; --cheap-chip: #17223a;
+    --cheap-bg: linear-gradient(135deg, #14233f 0%, #1b2d4f 60%, #2a2414 100%);
+    --cheap-border: #b8862f; --cheap-ink: #e9c46a; --cheap-big: #f8e3a1; --cheap-chip: #17223a;
     --trend-up: #fca5a5; --trend-up-bg: #3b1414; --trend-down: #86efac; --trend-down-bg: #10331f;
   }
 }
 :root[data-theme="dark"] {
-  --cheap-bg: linear-gradient(135deg, #2a1607 0%, #3a1d0a 60%, #33240b 100%);
-  --cheap-border: #c2410c; --cheap-ink: #fdba74; --cheap-big: #fb923c; --cheap-chip: #17223a;
+  --cheap-bg: linear-gradient(135deg, #14233f 0%, #1b2d4f 60%, #2a2414 100%);
+  --cheap-border: #b8862f; --cheap-ink: #e9c46a; --cheap-big: #f8e3a1; --cheap-chip: #17223a;
   --trend-up: #fca5a5; --trend-up-bg: #3b1414; --trend-down: #86efac; --trend-down-bg: #10331f;
 }
 
@@ -137,7 +137,7 @@ table.grid tr.top-row td { background: var(--warn-soft); }
   @page { margin: 14mm; }
   :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
     --bg: #fff; --surface: #fff; --surface-2: #f5f5f5; --text: #000; --muted: #444; --border: #ccc;
-    --primary: #9a3412; --accent: #c2410c; color-scheme: light;
+    --primary: #0b1d39; --accent: #163a6b; color-scheme: light;
   }
   body { background: #fff; color: #000; font-size: 12pt; }
   .no-print, .topbar, footer, .toast { display: none !important; }
