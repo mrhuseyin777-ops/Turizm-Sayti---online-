@@ -1,39 +1,39 @@
 // B2B → Ayarlar: "Vidjet" (agentlik saytı üçün axtarış: icazəli domenlər, komissiya, <iframe> kodu, ön baxış)
-// və "Marketplace" (Odiola B2C müraciət formasında tərəfdaş agentlik kimi görünmək) kartları.
+// və "Marketplace" (BookingBazzar B2C müraciət formasında tərəfdaş agentlik kimi görünmək) kartları.
 // Ayarlar paneli açılanda (#settingsLink) yüklənir. Bütün dinamik mətn esc() ilə (CSP: inline JS yox).
 Object.assign(I18N.az, {
   wg_title: 'Vidjet — saytınız üçün axtarış', wg_sub: 'Saytınıza yerləşdirin: müştəri tur axtarır, qiymət komissiyanız daxil göstərilir (operator adı gizli), müraciət bu paneldəki «Müraciətlər»ə düşür.',
   wg_link: 'Vidjet linki', wg_markup: 'Vidjetdə komissiya %', wg_domains: 'İcazəli saytlar (domenlər)', wg_domain_ph: 'agentlik.az və ya https://www.agentlik.az',
-  wg_add: 'Əlavə et', wg_remove: 'Sil', wg_domains_empty: 'Domen yoxdur — vidjet hələ heç bir başqa saytda açılmayacaq (yalnız Odiola ön baxışı).',
+  wg_add: 'Əlavə et', wg_remove: 'Sil', wg_domains_empty: 'Domen yoxdur — vidjet hələ heç bir başqa saytda açılmayacaq (yalnız BookingBazzar ön baxışı).',
   wg_domains_hint: 'Yalnız bu saytlar vidjeti iframe-də göstərə bilər. Ən çox {n} domen. Sxemsiz yazılsa https:// götürülür.',
   wg_code: 'Yerləşdirmə kodu', wg_copy: 'Kopyala', wg_copied: 'Kod kopyalandı', wg_preview: 'Ön baxış', wg_preview_hide: 'Ön baxışı gizlət', wg_save: 'Yadda saxla', wg_saved: 'Vidjet ayarları yadda saxlanıldı',
   wg_regen: 'Linki yenilə', wg_regen_confirm: 'Yeni link yaradılsın? Köhnə kod dərhal işləməz olacaq və saytınızdakı kodu dəyişməli olacaqsınız.', wg_regen_ok: 'Yeni vidjet linki yaradıldı',
   wg_readonly: 'Yalnız agentlik administratoru dəyişə bilər.', wg_iframe_title: 'Tur axtarışı',
-  mk_title: 'Marketplace', mk_sub: 'Odiola-da müştəri müraciət edərkən «Kim sizinlə əlaqə saxlasın?» siyahısında agentliyinizi görə bilər; seçsə, müraciət birbaşa sizə düşür.',
+  mk_title: 'Marketplace', mk_sub: 'BookingBazzar-da müştəri müraciət edərkən «Kim sizinlə əlaqə saxlasın?» siyahısında agentliyinizi görə bilər; seçsə, müraciət birbaşa sizə düşür.',
   mk_enabled: 'Marketplace-də görün', mk_name: 'Görünən ad', mk_city: 'Şəhər', mk_phone: 'Müştəri üçün telefon / WhatsApp (istəyə görə)', mk_phone_hint: 'Müştərinin status səhifəsində «Zəng et / WhatsApp» düyməsi üçün. Format: +994501234567',
   mk_save: 'Yadda saxla', mk_saved: 'Marketplace profili yadda saxlanıldı',
 });
 Object.assign(I18N.en, {
   wg_title: 'Widget — search for your website', wg_sub: 'Embed it on your site: clients search tours, prices include your commission (operator hidden), requests land in «Requests» here.',
   wg_link: 'Widget link', wg_markup: 'Widget commission %', wg_domains: 'Allowed websites (domains)', wg_domain_ph: 'agency.az or https://www.agency.az',
-  wg_add: 'Add', wg_remove: 'Remove', wg_domains_empty: 'No domains — the widget will not open on any other site yet (Odiola preview only).',
+  wg_add: 'Add', wg_remove: 'Remove', wg_domains_empty: 'No domains — the widget will not open on any other site yet (BookingBazzar preview only).',
   wg_domains_hint: 'Only these sites can show the widget in an iframe. Up to {n} domains. https:// is assumed if no scheme.',
   wg_code: 'Embed code', wg_copy: 'Copy', wg_copied: 'Code copied', wg_preview: 'Preview', wg_preview_hide: 'Hide preview', wg_save: 'Save', wg_saved: 'Widget settings saved',
   wg_regen: 'Regenerate link', wg_regen_confirm: 'Create a new link? The old code will stop working immediately and you will need to update your site.', wg_regen_ok: 'New widget link created',
   wg_readonly: 'Only the agency administrator can change this.', wg_iframe_title: 'Tour search',
-  mk_title: 'Marketplace', mk_sub: 'On Odiola, clients can pick your agency under «Who should contact you?»; their request then goes directly to you.',
+  mk_title: 'Marketplace', mk_sub: 'On BookingBazzar, clients can pick your agency under «Who should contact you?»; their request then goes directly to you.',
   mk_enabled: 'Show on marketplace', mk_name: 'Display name', mk_city: 'City', mk_phone: 'Client phone / WhatsApp (optional)', mk_phone_hint: 'Used for the «Call / WhatsApp» button on the client status page. Format: +994501234567',
   mk_save: 'Save', mk_saved: 'Marketplace profile saved',
 });
 Object.assign(I18N.ru, {
   wg_title: 'Виджет — поиск для вашего сайта', wg_sub: 'Разместите на сайте: клиент ищет туры, цена с вашей комиссией (оператор скрыт), заявки приходят в «Заявки».',
   wg_link: 'Ссылка виджета', wg_markup: 'Комиссия в виджете %', wg_domains: 'Разрешённые сайты (домены)', wg_domain_ph: 'agency.az или https://www.agency.az',
-  wg_add: 'Добавить', wg_remove: 'Удалить', wg_domains_empty: 'Доменов нет — виджет пока не откроется ни на одном другом сайте (только предпросмотр Odiola).',
+  wg_add: 'Добавить', wg_remove: 'Удалить', wg_domains_empty: 'Доменов нет — виджет пока не откроется ни на одном другом сайте (только предпросмотр BookingBazzar).',
   wg_domains_hint: 'Только эти сайты могут показывать виджет в iframe. До {n} доменов. Без схемы подставляется https://.',
   wg_code: 'Код для вставки', wg_copy: 'Копировать', wg_copied: 'Код скопирован', wg_preview: 'Предпросмотр', wg_preview_hide: 'Скрыть предпросмотр', wg_save: 'Сохранить', wg_saved: 'Настройки виджета сохранены',
   wg_regen: 'Обновить ссылку', wg_regen_confirm: 'Создать новую ссылку? Старый код сразу перестанет работать, код на сайте нужно будет заменить.', wg_regen_ok: 'Новая ссылка виджета создана',
   wg_readonly: 'Изменять может только администратор агентства.', wg_iframe_title: 'Поиск туров',
-  mk_title: 'Маркетплейс', mk_sub: 'На Odiola клиент может выбрать ваше агентство в списке «Кто с вами свяжется?» — заявка придёт напрямую вам.',
+  mk_title: 'Маркетплейс', mk_sub: 'На BookingBazzar клиент может выбрать ваше агентство в списке «Кто с вами свяжется?» — заявка придёт напрямую вам.',
   mk_enabled: 'Показывать на маркетплейсе', mk_name: 'Отображаемое название', mk_city: 'Город', mk_phone: 'Телефон / WhatsApp для клиента (необязательно)', mk_phone_hint: 'Для кнопки «Позвонить / WhatsApp» на странице статуса. Формат: +994501234567',
   mk_save: 'Сохранить', mk_saved: 'Профиль маркетплейса сохранён',
 });

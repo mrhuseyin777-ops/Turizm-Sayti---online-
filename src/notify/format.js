@@ -16,7 +16,7 @@ const money = (n, cur) => (n != null && n !== '' && Number.isFinite(Number(n)) ?
 const KIND_TITLE = {
   selection: 'B2B seçim linki',
   widget: 'Sayt vidjeti',
-  marketplace: 'Odiola marketplace (B2C)',
+  marketplace: 'BookingBazzar marketplace (B2C)',
   callback: '«Sizə zəng edək»',
   offer: 'Tur/otel müraciəti',
   flight: 'Aviabilet müraciəti',
@@ -108,16 +108,16 @@ function buildLeadMessage(kind, rec, { baseUrl = publicBaseUrl() } = {}) {
   if (html.length > TG_MAX) html = `${htmlLines.slice(0, 3).join('\n')}\n…`; // limit: yalnız əsas sahələr (teqlər qırılmasın)
   const textLines = [`${title}${id}`, ...fields.map(([k, v]) => `${k.replace(/^\S+\s/, '')}: ${v}`)];
   if (link) textLines.push(`B2B paneldə aç: ${link}`);
-  textLines.push('', '— Odiola bildirişi');
-  return { html, text: textLines.join('\n'), subject: `Odiola: ${title}` };
+  textLines.push('', '— BookingBazzar bildirişi');
+  return { html, text: textLines.join('\n'), subject: `BookingBazzar: ${title}` };
 }
 
 function buildTestMessage(agencyName) {
   const name = clean(agencyName, 80);
   return {
-    html: `✅ <b>Odiola test mesajı</b>\nTelegram bildirişləri qoşuldu${name ? ` — ${escapeHtml(name)}` : ''}. Yeni müraciətlər bu söhbətə gələcək.`,
-    text: `Odiola test mesajı: bildirişlər qoşuldu${name ? ` — ${name}` : ''}.`,
-    subject: 'Odiola: test bildirişi',
+    html: `✅ <b>BookingBazzar test mesajı</b>\nTelegram bildirişləri qoşuldu${name ? ` — ${escapeHtml(name)}` : ''}. Yeni müraciətlər bu söhbətə gələcək.`,
+    text: `BookingBazzar test mesajı: bildirişlər qoşuldu${name ? ` — ${name}` : ''}.`,
+    subject: 'BookingBazzar: test bildirişi',
   };
 }
 

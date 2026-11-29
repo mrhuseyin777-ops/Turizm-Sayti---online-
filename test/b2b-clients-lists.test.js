@@ -10,7 +10,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PG = !!process.env.TEST_DATABASE_URL;
-const SCHEMA = `odiola_cl_${crypto.randomBytes(5).toString('hex')}`;
+const SCHEMA = `bookingbazzar_cl_${crypto.randomBytes(5).toString('hex')}`;
 let admin = null;
 if (PG) {
   const u = new URL(process.env.TEST_DATABASE_URL);

@@ -1,7 +1,7 @@
 // Müştərinin müraciət status səhifəsi (/r/<token>). Token yalnız URL-dədir (server yalnız SHA-256 hash saxlayır).
 // Şəxsi məlumat serverdən artıq maskalı gəlir; bütün dinamik mətn esc() ilə yazılır.
 Object.assign(I18N.az, {
-  r_title: 'Müraciətinizin statusu', r_by: '{agency} · müraciət {date}', r_odiola: 'Odiola', r_updated: 'Son yenilənmə: {at}',
+  r_title: 'Müraciətinizin statusu', r_by: '{agency} · müraciət {date}', r_odiola: 'BookingBazzar', r_updated: 'Son yenilənmə: {at}',
   r_st_new: 'Qəbul edildi', r_st_in_progress: 'Menecer işləyir', r_st_sold: 'Təsdiqləndi (satıldı)', r_st_cancelled: 'Ləğv edildi',
   r_d_new: 'Müraciətiniz qeydə alındı — menecer tezliklə baxacaq.', r_d_in_progress: 'Menecer variantları dəqiqləşdirir və sizinlə əlaqə saxlayacaq.',
   r_d_sold: 'Tur təsdiqləndi. Sənədlər və ödəniş barədə menecer məlumat verəcək.', r_d_cancelled: 'Müraciət ləğv edilib. Sualınız varsa, menecerlə əlaqə saxlayın.',
@@ -10,7 +10,7 @@ Object.assign(I18N.az, {
   r_nights: '{n} gecə',
 });
 Object.assign(I18N.en, {
-  r_title: 'Your request status', r_by: '{agency} · request from {date}', r_odiola: 'Odiola', r_updated: 'Last update: {at}',
+  r_title: 'Your request status', r_by: '{agency} · request from {date}', r_odiola: 'BookingBazzar', r_updated: 'Last update: {at}',
   r_st_new: 'Received', r_st_in_progress: 'Manager is working on it', r_st_sold: 'Confirmed (sold)', r_st_cancelled: 'Cancelled',
   r_d_new: 'Your request is registered — a manager will review it shortly.', r_d_in_progress: 'The manager is checking the options and will contact you.',
   r_d_sold: 'Your tour is confirmed. The manager will share documents and payment details.', r_d_cancelled: 'The request was cancelled. Contact the manager if you have questions.',
@@ -19,7 +19,7 @@ Object.assign(I18N.en, {
   r_nights: '{n} nights',
 });
 Object.assign(I18N.ru, {
-  r_title: 'Статус вашей заявки', r_by: '{agency} · заявка от {date}', r_odiola: 'Odiola', r_updated: 'Последнее обновление: {at}',
+  r_title: 'Статус вашей заявки', r_by: '{agency} · заявка от {date}', r_odiola: 'BookingBazzar', r_updated: 'Последнее обновление: {at}',
   r_st_new: 'Принята', r_st_in_progress: 'Менеджер работает', r_st_sold: 'Подтверждена (продано)', r_st_cancelled: 'Отменена',
   r_d_new: 'Заявка зарегистрирована — менеджер скоро её рассмотрит.', r_d_in_progress: 'Менеджер уточняет варианты и свяжется с вами.',
   r_d_sold: 'Тур подтверждён. Менеджер сообщит о документах и оплате.', r_d_cancelled: 'Заявка отменена. Если есть вопросы, свяжитесь с менеджером.',

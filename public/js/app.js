@@ -1,19 +1,19 @@
 // B2C axtarış səhifəsi
 // Müraciət forması: tərəfdaş agentlik seçimi (marketplace) və status linki (/r/<token>)
 Object.assign(I18N.az, {
-  lead_partner: 'Kim sizinlə əlaqə saxlasın?', lead_partner_none: 'Odiola meneceri (ümumi müraciət)',
+  lead_partner: 'Kim sizinlə əlaqə saxlasın?', lead_partner_none: 'BookingBazzar meneceri (ümumi müraciət)',
   lead_partner_hint: 'İstəsəniz tərəfdaş agentlik seçin — müraciət birbaşa həmin agentliyə göndəriləcək.',
   lead_ok_title: 'Müraciətiniz qəbul edildi', lead_ok_agency: 'Müraciətiniz «{agency}» agentliyinə göndərildi. Tezliklə əlaqə saxlanılacaq.',
   lead_track: 'Statusu izləyin', lead_track_hint: 'Bu linki yadda saxlayın — müraciətin vəziyyətini istənilən vaxt yoxlaya bilərsiniz.', lead_close: 'Bağla',
 });
 Object.assign(I18N.en, {
-  lead_partner: 'Who should contact you?', lead_partner_none: 'Odiola manager (general request)',
+  lead_partner: 'Who should contact you?', lead_partner_none: 'BookingBazzar manager (general request)',
   lead_partner_hint: 'Optionally choose a partner agency — your request will go directly to them.',
   lead_ok_title: 'Request received', lead_ok_agency: 'Your request was sent to “{agency}”. They will contact you shortly.',
   lead_track: 'Track the status', lead_track_hint: 'Keep this link — you can check the status of your request at any time.', lead_close: 'Close',
 });
 Object.assign(I18N.ru, {
-  lead_partner: 'Кто с вами свяжется?', lead_partner_none: 'Менеджер Odiola (общая заявка)',
+  lead_partner: 'Кто с вами свяжется?', lead_partner_none: 'Менеджер BookingBazzar (общая заявка)',
   lead_partner_hint: 'При желании выберите агентство-партнёра — заявка уйдёт напрямую ему.',
   lead_ok_title: 'Заявка принята', lead_ok_agency: 'Заявка отправлена в «{agency}». С вами скоро свяжутся.',
   lead_track: 'Следить за статусом', lead_track_hint: 'Сохраните эту ссылку — статус заявки можно проверить в любое время.', lead_close: 'Закрыть',

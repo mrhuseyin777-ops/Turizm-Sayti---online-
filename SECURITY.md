@@ -1,6 +1,6 @@
-# Odiola — təhlükəsizlik
+# BookingBazzar — təhlükəsizlik
 
-Bu sənəd Odiola-ın təhdid modelini, kodda tətbiq olunan qorunmaları, production-a çıxmazdan əvvəl
+Bu sənəd BookingBazzar-ın təhdid modelini, kodda tətbiq olunan qorunmaları, production-a çıxmazdan əvvəl
 görülməli işləri və zəiflik bildirmə qaydasını təsvir edir. Son audit: 2026-11 (OWASP Top 10 2021 /
 ASVS 4.0 əsasında).
 
@@ -65,7 +65,7 @@ Brauzerdən gələn **heç bir** dəyərə (qiymət, agentlik adı, rol, `localS
   yoxlanılır (`test/widget-status.test.js`). Vidjet səhifəsi cookie/sessiya/brauzer yaddaşı istifadə etmir (`fetch`
   `credentials: 'omit'`), vəziyyəti dəyişən yeganə əməliyyatı müraciət göndərməkdir (B2B sessiyası tələb etmir), ona görə
   clickjacking ilə menecer adından əməliyyat mümkün deyil. Rate limit: səhifə/config 120/dəq, axtarış 30/dəq,
-  müraciət 10/10 dəq (IP), honeypot, Origin yoxlaması (iframe Odiola origin-indədir).
+  müraciət 10/10 dəq (IP), honeypot, Origin yoxlaması (iframe BookingBazzar origin-indədir).
 - **Vidjet id-ləri**: `publicId` — 128 bit (`crypto.randomBytes(16)`), marketplace `marketId` — 96 bit; agentliyin daxili
   id-si (`ag_…`) heç bir ictimai cavaba çıxmır. "Linki yenilə" köhnə id-ni dərhal etibarsız edir. Vidjetə operator adı,
   net qiymət və təklif id-si GÖNDƏRİLMİR: təklif opaq `ref` (HMAC-SHA256, açar `WIDGET_REF_SECRET` / `IP_HASH_SECRET`,
@@ -317,7 +317,7 @@ müddət bitməsi, IDOR (agentlik A ↔ B), SQL injection payload-ları, qiymət
    (5xx artımı, çoxlu 401/429, uğursuz giriş dalğası), uptime monitorinqi; audit log (kim, nə vaxt, hansı lead-ə baxdı).
 6. **WAF / Cloudflare**: DDoS qorunması, bot idarəetməsi, origin IP-ni gizlətmək (yalnız Cloudflare IP-lərindən qəbul),
    `TRUST_PROXY` Cloudflare + proxy sxeminə uyğun. Login və müraciət formalarına Turnstile/CAPTCHA.
-7. **Ödənişlər (PCI DSS)**: kart məlumatı (PAN, CVV, son istifadə tarixi) **heç vaxt** Odiola serverinə gəlməməli,
+7. **Ödənişlər (PCI DSS)**: kart məlumatı (PAN, CVV, son istifadə tarixi) **heç vaxt** BookingBazzar serverinə gəlməməli,
    saxlanmamalı və loglanmamalıdır. Bankın **hosted payment page** (yönləndirmə) və ya bankın iframe/tokenizasiya həlli
    istifadə edilsin — bu, PCI DSS öhdəliyini minimuma (SAQ A) endirir. Ödəniş nəticəsi yalnız bankın server-server
    bildirişi (imza yoxlaması ilə) əsasında qəbul edilsin, brauzerin "uğurlu" yönləndirməsinə etibar edilməsin;

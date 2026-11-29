@@ -134,7 +134,7 @@ test('dəstək: config.support default null → /api/config-də null; yalnız d�
 });
 
 test('extras.js: seçilmişlər/son baxılanlar yalnız id + qısa meta, təmizlənir, limitlər; i18n 3 dildə', () => {
-  const { ctx, mem, events } = loadExtras({ odiola_favs: JSON.stringify([{ id: 'BAD ID<script>', name: 'x' }, { id: 'antalya-h1', name: 'A', stars: 9, p: { type: 'tour', checkIn: 'x', adults: 99 }, phone: '+99450' }]) });
+  const { ctx, mem, events } = loadExtras({ bookingbazzar_favs: JSON.stringify([{ id: 'BAD ID<script>', name: 'x' }, { id: 'antalya-h1', name: 'A', stars: 9, p: { type: 'tour', checkIn: 'x', adults: 99 }, phone: '+99450' }]) });
   const X = ctx.Odx;
   assert.ok(X && X.favs && X.compare && X.recent);
   const list = X.favs.list();
@@ -159,7 +159,7 @@ test('extras.js: seçilmişlər/son baxılanlar yalnız id + qısa meta, təmizl
   assert.strictEqual(rec.length, 8);
   assert.strictEqual(rec[0].id, 'h-3');
   assert.strictEqual(new Set(rec.map((x) => x.id)).size, 8);
-  assert.ok(!/phone|name"\s*:\s*"[^"]*@/.test(mem.odiola_recent));
+  assert.ok(!/phone|name"\s*:\s*"[^"]*@/.test(mem.bookingbazzar_recent));
   // yenidən açma linki: gələcək tarix saxlanılır, keçmiş tarix atılır
   const l1 = X.hotelLink(X.cleanItem(meta));
   assert.ok(l1.href.startsWith('/?') && l1.href.includes('hotel=dubai-h2') && l1.href.includes('checkIn=' + future(20)) && l1.href.includes('childAges=5'));

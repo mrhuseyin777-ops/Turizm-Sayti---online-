@@ -667,3 +667,10 @@ body.has-cmp .help-panel { bottom: 144px; }
 .lead-ok .big { font-size: 40px; line-height: 1; }
 .lead-ok .status-link { display: inline-block; margin: 10px 0 4px; }
 .lead-ok code { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; margin-top: 6px; }
+
+/* Müvəqqəti mətn loqosu: ikon + BookingBazzar (son loqo dizaynı hazırlanana qədər) */
+.logo { gap: 8px; }
+.logo-icon { width: 36px; height: 36px; border-radius: 9px; display: block; }
+.logo-word { font-weight: 800; font-size: 22px; letter-spacing: -.5px; color: var(--text); white-space: nowrap; }
+.logo-word b { background: linear-gradient(90deg, #e8590c, #ff7a00 55%, #f59e0b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 520px) { .logo-icon { width: 30px; height: 30px; } .logo-word { font-size: 19px; } }

@@ -1,7 +1,7 @@
 /* global module */
 // B2B "📣 Post hazırla": son dəqiqə təkliflərindən (/api/explore lastMinute) və ya seçilmişlərdən 3–5 variantla
 // (1) Telegram/Instagram üçün hazır mətn (AZ/EN/RU, emoji, komissiyalı qiymət, agentlik adı/telefonu) və
-// (2) 1080×1080 PNG kart (<canvas>, Odiola narıncı palitrası, hotel-art.js illüstrasiyası fon kimi).
+// (2) 1080×1080 PNG kart (<canvas>, BookingBazzar narıncı palitrası, hotel-art.js illüstrasiyası fon kimi).
 // MƏXFİLİK: operator adı, net qiymət, operator linki postda HEÇ VAXT olmur — normalizeItem() yalnız ağ siyahı sahələrini
 // götürür, postText()/drawCard() yalnız onlarla işləyir (test/b2b-clients-lists.test.js yoxlayır).
 // UMD: Node-da təmiz funksiyalar (testlər), brauzerdə window.B2BPost + UI (b2b.js körpüsü: window.B2BApp).
@@ -194,7 +194,7 @@
     const phW = phone ? ctx.measureText(phone).width : 0;
     if (phone) { ctx.fillStyle = '#fed7aa'; ctx.fillText(phone, S - 56 - phW, S - footH / 2); }
     ctx.fillStyle = '#fff'; ctx.font = `800 40px ${FONT}`;
-    ctx.fillText(fit(ctx, agency || 'Odiola', S - 112 - phW - 40), 56, S - footH / 2);
+    ctx.fillText(fit(ctx, agency || 'BookingBazzar', S - 112 - phW - 40), 56, S - footH / 2);
     return canvas;
   }
 
@@ -323,7 +323,7 @@
             if (!blob) return toast('PNG alınmadı');
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
-            link.href = url; link.download = `odiola-post-${new Date().toISOString().slice(0, 10)}.png`;
+            link.href = url; link.download = `bookingbazzar-post-${new Date().toISOString().slice(0, 10)}.png`;
             document.body.appendChild(link); link.click(); link.remove();
             setTimeout(() => URL.revokeObjectURL(url), 2000);
           }, 'image/png');

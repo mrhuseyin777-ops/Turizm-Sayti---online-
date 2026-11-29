@@ -20,7 +20,7 @@
     rv_likes: 'Qonaqlar bəyənir:', rv_demo_t: 'DEMO: kateqoriya balları nümunədir (real rəy mənbəyi qoşulmayıb). Rəy mətnləri göstərilmir.', rv_based: '{n} rəy əsasında (DEMO)',
     help_btn: 'Kömək lazımdır?', help_title: 'Kömək lazımdır?', help_sub: 'Menecerimiz tur və otel seçimində pulsuz kömək edər.', help_wa: 'WhatsApp ilə yazın', help_call: 'Zəng edin',
     help_cb: 'Sizə zəng edək', help_close: 'Bağla',
-    share: 'Paylaş', share_copied: 'Link kopyalandı', share_title_res: 'Odiola — axtarış nəticələri', share_title_hotel: 'Odiola — {h}',
+    share: 'Paylaş', share_copied: 'Link kopyalandı', share_title_res: 'BookingBazzar — axtarış nəticələri', share_title_hotel: 'BookingBazzar — {h}',
   });
   Object.assign(I18N.en, {
     fav_nav: 'Favourites', fav_add: 'Add to favourites', fav_remove: 'Remove from favourites', fav_added: 'Added to favourites', fav_removed: 'Removed from favourites',
@@ -39,7 +39,7 @@
     rv_likes: 'Guests like:', rv_demo_t: 'DEMO: category scores are sample data (no real review source connected). No review texts are shown.', rv_based: 'Based on {n} reviews (DEMO)',
     help_btn: 'Need help?', help_title: 'Need help?', help_sub: 'Our manager will help you choose a tour or hotel for free.', help_wa: 'Write on WhatsApp', help_call: 'Call us',
     help_cb: 'Request a call back', help_close: 'Close',
-    share: 'Share', share_copied: 'Link copied', share_title_res: 'Odiola — search results', share_title_hotel: 'Odiola — {h}',
+    share: 'Share', share_copied: 'Link copied', share_title_res: 'BookingBazzar — search results', share_title_hotel: 'BookingBazzar — {h}',
   });
   Object.assign(I18N.ru, {
     fav_nav: 'Избранное', fav_add: 'В избранное', fav_remove: 'Убрать из избранного', fav_added: 'Добавлено в избранное', fav_removed: 'Убрано из избранного',
@@ -58,13 +58,13 @@
     rv_likes: 'Гостям нравится:', rv_demo_t: 'DEMO: оценки по категориям — пример (реальный источник отзывов не подключён). Тексты отзывов не показываются.', rv_based: 'На основе {n} отзывов (DEMO)',
     help_btn: 'Нужна помощь?', help_title: 'Нужна помощь?', help_sub: 'Менеджер бесплатно поможет выбрать тур или отель.', help_wa: 'Написать в WhatsApp', help_call: 'Позвонить',
     help_cb: 'Перезвоните мне', help_close: 'Закрыть',
-    share: 'Поделиться', share_copied: 'Ссылка скопирована', share_title_res: 'Odiola — результаты поиска', share_title_hotel: 'Odiola — {h}',
+    share: 'Поделиться', share_copied: 'Ссылка скопирована', share_title_res: 'BookingBazzar — результаты поиска', share_title_hotel: 'BookingBazzar — {h}',
   });
 
   const ID_RE = /^[a-z0-9-]{1,40}$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-  const FAV_KEY = 'odiola_favs';
-  const RECENT_KEY = 'odiola_recent';
+  const FAV_KEY = 'bookingbazzar_favs';
+  const RECENT_KEY = 'bookingbazzar_recent';
   const FAV_MAX = 30;
   const RECENT_MAX = 8;
   const CMP_MAX = 3;

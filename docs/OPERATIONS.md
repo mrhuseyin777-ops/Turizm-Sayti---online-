@@ -1,6 +1,6 @@
-# Odiola — əməliyyatlar: verilənlər bazası, backup, bərpa, data retention, sirlər, monitorinq
+# BookingBazzar — əməliyyatlar: verilənlər bazası, backup, bərpa, data retention, sirlər, monitorinq
 
-Bu sənəd Odiola-ı production-da işlədən şəxs üçündür. Təhlükəsizlik modeli: [`SECURITY.md`](../SECURITY.md).
+Bu sənəd BookingBazzar-ı production-da işlədən şəxs üçündür. Təhlükəsizlik modeli: [`SECURITY.md`](../SECURITY.md).
 
 > Hostinq provayderlərinin (Render, Neon və s.) plan şərtləri — backup müddəti, PITR, pulsuz planın limitləri,
 > disk şifrələməsi — tez-tez dəyişir. Bu sənəd onları **təxmin etmir**: hər bəndi provayderin cari sənədində yoxlayın.
@@ -77,11 +77,11 @@ Tövsiyə olunan iki qat:
 ### `npm run backup`
 
 ```bash
-DATABASE_URL=postgres://... BACKUP_DIR=/secure/odiola-backups BACKUP_KEEP=14 npm run backup
+DATABASE_URL=postgres://... BACKUP_DIR=/secure/bookingbazzar-backups BACKUP_KEEP=14 npm run backup
 ```
 
 - `pg_dump --format=custom --compress=6 --no-owner --no-privileges` — sıxılmış, `pg_restore` ilə bərpa olunan fayl.
-- Ad: `odiola-<baza>-<YYYYMMDDTHHMMSSZ>.dump` (UTC). Fayl `0600`, qovluq `0700` icazə ilə; yarımçıq dump silinir.
+- Ad: `bookingbazzar-<baza>-<YYYYMMDDTHHMMSSZ>.dump` (UTC). Fayl `0600`, qovluq `0700` icazə ilə; yarımçıq dump silinir.
 - Parol komanda sətrində görünmür (`DATABASE_URL` libpq mühit dəyişənlərinə çevrilir).
 - `pg_dump` lazımdır (PostgreSQL klient alətləri, versiyası serverinkindən köhnə olmamalıdır). Yoxdursa skript aydın
   xəta verir: Debian/Ubuntu — `apt-get install postgresql-client`, macOS — `brew install libpq`.
@@ -109,7 +109,7 @@ Addımlar:
 3. **Tətbiqi dayandırın** və ya texniki xidmət rejiminə keçirin (yazılar bərpa ilə toqquşmasın).
 4. Bərpa:
    ```bash
-   DATABASE_URL=postgres://... npm run restore -- /secure/odiola-backups/odiola-odiola-20261121T101500Z.dump
+   DATABASE_URL=postgres://... npm run restore -- /secure/bookingbazzar-backups/bookingbazzar-bookingbazzar-20261121T101500Z.dump
    # interaktiv terminal baza adını yazmağı tələb edir; avtomatlaşdırmada:
    DATABASE_URL=postgres://... npm run restore -- <fayl> --confirm <baza_adı>
    ```
@@ -201,7 +201,7 @@ logda `[notify] bildiriş göndərilmədi` (səviyyə `error`) görünür, müra
    - brauzerdə `https://api.telegram.org/bot<TOKEN>/getUpdates` açın → `"chat":{"id":-100...}` (qrup id-si adətən
      `-100` ilə başlayır). Boşdursa qrupa yenə mesaj yazıb yeniləyin; BotFather-də `/setprivacy` → Disable da kömək edir;
    - və ya [@userinfobot](https://t.me/userinfobot) / @RawDataBot-u qrupa əlavə edib id-ni götürün (sonra çıxarın).
-5. **B2B → Ayarlar** (agentlik admini): chat_id-ni yazın → **Test mesajı göndər** → qrupa «Odiola test mesajı» gəlməlidir
+5. **B2B → Ayarlar** (agentlik admini): chat_id-ni yazın → **Test mesajı göndər** → qrupa «BookingBazzar test mesajı» gəlməlidir
    → **Yadda saxla**. Kanal üçün `@kanal_adi` da olar (bot kanalda admin olmalıdır).
 
 Xəta olarsa: «Telegram qoşulmayıb» → serverdə token yoxdur/yanlışdır; «chat_id-ni yoxlayın» → bot qrupda deyil və ya
@@ -210,7 +210,7 @@ id səhvdir; «Serverdəki TELEGRAM_BOT_TOKEN qəbul edilmədi» → tokeni BotF
 ### E-poçt (ixtiyari)
 
 `SMTP_URL=smtps://istifadəçi:parol@smtp.provayder.az:465` (və ya `smtp://...:587` STARTTLS) və
-`NOTIFY_EMAIL_FROM="Odiola <noreply@domen>"` (gizli dəyər kimi). Agentlik e-poçtu B2B → Ayarlar-da yazılır.
+`NOTIFY_EMAIL_FROM="BookingBazzar <noreply@domen>"` (gizli dəyər kimi). Agentlik e-poçtu B2B → Ayarlar-da yazılır.
 Göndərən domen üçün SPF/DKIM qurun, əks halda məktublar spam-a düşə bilər.
 
 ### CRM (B2B → Müraciətlər)

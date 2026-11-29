@@ -12,7 +12,7 @@
       nights_n: '{n} gecə', pax: '{n} nəfər üçün cəmi', apply: 'Müraciət et', flight: 'aviabilet daxil', lead_title: 'Müraciət', name: 'Adınız', phone: 'Telefon (WhatsApp)',
       note: 'Qeyd (istəyə görə)', send: 'Göndər', cancel: 'Bağla', ok_title: 'Müraciətiniz qəbul edildi', ok_text: '{agency} menecerləri tezliklə sizinlə əlaqə saxlayacaq.',
       track: 'Statusu izləyin', consent: 'Göndərməklə Məxfilik siyasəti ilə tanış olduğunuzu təsdiq edirsiniz.', err: 'Xəta baş verdi. Bir az sonra yenidən cəhd edin.',
-      notfound: 'Vidjet tapılmadı və ya deaktiv edilib.', demo: 'DEMO qiymətlər', privacy: 'Məxfilik', powered: 'Odiola ilə', price_note: 'Qiymət yerlərin mövcudluğundan asılı olaraq dəyişə bilər.',
+      notfound: 'Vidjet tapılmadı və ya deaktiv edilib.', demo: 'DEMO qiymətlər', privacy: 'Məxfilik', powered: 'BookingBazzar ilə', price_note: 'Qiymət yerlərin mövcudluğundan asılı olaraq dəyişə bilər.',
     },
     en: {
       sub: '— tour search', dest: 'Destination', type: 'Type', type_package: 'Package (flight + hotel)', type_hotel: 'Hotel only', date: 'Departure date', nights: 'Nights',
@@ -21,7 +21,7 @@
       nights_n: '{n} nights', pax: 'total for {n} guests', apply: 'Request', flight: 'flight included', lead_title: 'Request', name: 'Your name', phone: 'Phone (WhatsApp)',
       note: 'Note (optional)', send: 'Send', cancel: 'Close', ok_title: 'Request received', ok_text: '{agency} will contact you shortly.',
       track: 'Track the status', consent: 'By sending you confirm you have read the Privacy policy.', err: 'Something went wrong. Please try again later.',
-      notfound: 'Widget not found or disabled.', demo: 'DEMO prices', privacy: 'Privacy', powered: 'Powered by Odiola', price_note: 'Prices may change depending on availability.',
+      notfound: 'Widget not found or disabled.', demo: 'DEMO prices', privacy: 'Privacy', powered: 'Powered by BookingBazzar', price_note: 'Prices may change depending on availability.',
     },
     ru: {
       sub: '— поиск туров', dest: 'Направление', type: 'Тип', type_package: 'Тур (перелёт + отель)', type_hotel: 'Только отель', date: 'Дата вылета', nights: 'Ночей',
@@ -30,7 +30,7 @@
       nights_n: '{n} ночей', pax: 'итого за {n} чел.', apply: 'Оставить заявку', flight: 'перелёт включён', lead_title: 'Заявка', name: 'Ваше имя', phone: 'Телефон (WhatsApp)',
       note: 'Комментарий', send: 'Отправить', cancel: 'Закрыть', ok_title: 'Заявка принята', ok_text: '{agency} скоро свяжется с вами.',
       track: 'Следить за статусом', consent: 'Отправляя, вы подтверждаете, что ознакомились с Политикой конфиденциальности.', err: 'Произошла ошибка. Попробуйте позже.',
-      notfound: 'Виджет не найден или отключён.', demo: 'ДЕМО-цены', privacy: 'Конфиденциальность', powered: 'Работает на Odiola', price_note: 'Цена может измениться в зависимости от наличия мест.',
+      notfound: 'Виджет не найден или отключён.', demo: 'ДЕМО-цены', privacy: 'Конфиденциальность', powered: 'Работает на BookingBazzar', price_note: 'Цена может измениться в зависимости от наличия мест.',
     },
   };
   const qsLang = new URLSearchParams(location.search).get('lang');

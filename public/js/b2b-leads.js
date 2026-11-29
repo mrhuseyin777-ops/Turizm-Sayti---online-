@@ -80,7 +80,7 @@ const B2BLeads = (() => {
   let settings = null;
 
   const when = (iso) => (iso ? new Date(iso).toLocaleString(LANG === 'en' ? 'en-GB' : LANG === 'ru' ? 'ru-RU' : 'az-AZ') : '');
-  // Müraciət mənbəyi: seçim linki / sayt vidjeti / Odiola marketplace (B2C)
+  // Müraciət mənbəyi: seçim linki / sayt vidjeti / BookingBazzar marketplace (B2C)
   const SOURCES = ['selection', 'widget', 'marketplace'];
   const srcChip = (src) => { const s = SOURCES.includes(src) ? src : 'selection'; return `<span class="src src-${s}">${esc(t('crm_src_' + s))}</span>`; };
   const stChip = (st) => `<span class="st st-${esc(STATUSES.includes(st) ? st : 'new')}">${esc(t('crm_st_' + (STATUSES.includes(st) ? st : 'new')))}</span>`;

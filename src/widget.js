@@ -63,7 +63,7 @@ function frameAncestors(domains) {
 
 // ---------------------------------------------------------------- Opaq təklif referansı
 // HMAC açarı: WIDGET_REF_SECRET / IP_HASH_SECRET (bir neçə nüsxədə eyni olsun deyə) və ya proses üçün təsadüfi.
-const REF_KEY = crypto.createHash('sha256').update(`odiola-widget-ref:${process.env.WIDGET_REF_SECRET || env.ipHashSecret || crypto.randomBytes(32).toString('hex')}`).digest();
+const REF_KEY = crypto.createHash('sha256').update(`bookingbazzar-widget-ref:${process.env.WIDGET_REF_SECRET || env.ipHashSecret || crypto.randomBytes(32).toString('hex')}`).digest();
 const offerRef = (offerId) => crypto.createHmac('sha256', REF_KEY).update(String(offerId)).digest('base64url').slice(0, 22);
 const REF_RE = /^[A-Za-z0-9_-]{22}$/;
 

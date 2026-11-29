@@ -1,5 +1,5 @@
 // Vidjet / marketplace / status linki — real PostgreSQL ilə (006 miqrasiyası). TEST_DATABASE_URL yoxdursa — skip.
-// test/db.test.js kimi: ayrıca müvəqqəti sxem (odiola_w_<təsadüfi>) yaradılır və sonda silinir.
+// test/db.test.js kimi: ayrıca müvəqqəti sxem (bookingbazzar_w_<təsadüfi>) yaradılır və sonda silinir.
 const test = require('node:test');
 
 if (!process.env.TEST_DATABASE_URL) {
@@ -14,7 +14,7 @@ const crypto = require('crypto');
 const assert = require('node:assert');
 const { Client } = require('pg');
 
-const SCHEMA = `odiola_w_${crypto.randomBytes(5).toString('hex')}`;
+const SCHEMA = `bookingbazzar_w_${crypto.randomBytes(5).toString('hex')}`;
 const u = new URL(process.env.TEST_DATABASE_URL);
 u.searchParams.set('options', `-c search_path=${SCHEMA}`);
 process.env.DATABASE_URL = u.toString();

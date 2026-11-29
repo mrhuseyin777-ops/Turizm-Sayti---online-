@@ -182,7 +182,7 @@ test('vidjet: operator adı/net qiymət gizli, komissiya daxil, müraciət agent
   r = await http('POST', `/api/w/${w.publicId}/leads`, { body: { ...lead, website: 'http://spam' } });
   assert.strictEqual(r.status, 201);
   assert.strictEqual(await storage.get().leads.count(), before, 'honeypot: saxlanılmır');
-  // Yad Origin (CSRF qatı) — vidjet iframe-də Odiola origin-indən işləyir
+  // Yad Origin (CSRF qatı) — vidjet iframe-də BookingBazzar origin-indən işləyir
   assert.strictEqual((await http('POST', `/api/w/${w.publicId}/leads`, { body: lead, headers: { Origin: 'https://evil.example' } })).status, 403);
   // Cookie qoyulmur
   r = await http('GET', `/w/${w.publicId}`);

@@ -1,6 +1,6 @@
 // PostgreSQL repository testləri (real Postgres ilə). TEST_DATABASE_URL yoxdursa — skip.
-//   TEST_DATABASE_URL=postgres://user:pass@127.0.0.1:5432/odiola_test npm test
-// Hər işə salınma TEST bazasında ayrıca müvəqqəti sxem (odiola_t_<təsadüfi>) yaradır və sonda onu silir —
+//   TEST_DATABASE_URL=postgres://user:pass@127.0.0.1:5432/bookingbazzar_test npm test
+// Hər işə salınma TEST bazasında ayrıca müvəqqəti sxem (bookingbazzar_t_<təsadüfi>) yaradır və sonda onu silir —
 // mövcud cədvəllərə toxunmur. Yenə də TEST_DATABASE_URL-ə yalnız test bazasını verin.
 const test = require('node:test');
 
@@ -16,7 +16,7 @@ const crypto = require('crypto');
 const assert = require('node:assert');
 const { Client } = require('pg');
 
-const SCHEMA = `odiola_t_${crypto.randomBytes(5).toString('hex')}`;
+const SCHEMA = `bookingbazzar_t_${crypto.randomBytes(5).toString('hex')}`;
 const SCHEMA2 = `${SCHEMA}_m`;
 const withSchema = (schema) => {
   const u = new URL(process.env.TEST_DATABASE_URL);
@@ -425,9 +425,9 @@ test('002: lead CRM (status, qeyd, kim/nə vaxt) — IDOR şərti DB-də; agentl
   assert.strictEqual(await st.get(A.agency.id), null);
   const s1 = await st.set(A.agency.id, { telegramChatId: '-1001234567890', notifyEmail: 'a@b.az', updatedBy: 'Admin' });
   assert.strictEqual(s1.telegramChatId, '-1001234567890');
-  await st.set(A.agency.id, { telegramChatId: '@odiola_sales', notifyEmail: null, updatedBy: 'Admin 2' });
+  await st.set(A.agency.id, { telegramChatId: '@bookingbazzar_sales', notifyEmail: null, updatedBy: 'Admin 2' });
   const s2 = await st.get(A.agency.id);
-  assert.deepStrictEqual({ c: s2.telegramChatId, e: s2.notifyEmail, b: s2.updatedBy }, { c: '@odiola_sales', e: null, b: 'Admin 2' });
+  assert.deepStrictEqual({ c: s2.telegramChatId, e: s2.notifyEmail, b: s2.updatedBy }, { c: '@bookingbazzar_sales', e: null, b: 'Admin 2' });
   assert.strictEqual(await st.get(B.agency.id), null);
   await assert.rejects(st.set(B.agency.id, { telegramChatId: '1; DROP TABLE x' }), 'CHECK: chat_id formatı');
   await assert.rejects(st.set('ag_yoxdur000000', { telegramChatId: '-100' }), 'FK: agentlik mövcud olmalıdır');

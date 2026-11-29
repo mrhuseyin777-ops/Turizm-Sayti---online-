@@ -1,10 +1,10 @@
-# Odiola — məhsul planı
+# BookingBazzar — məhsul planı
 
 ## 1. Ad təklifləri
 
 | Ad | Mənası / niyə | Domen ideyası |
 |---|---|---|
-| **Odiola** ⭐ (işçi ad) | "Tur tap" — azərbaycanca aydındır, xarici dildə də asan oxunur, qısa | odiola.az / turtap.com |
+| **BookingBazzar** ⭐ (işçi ad) | "Tur tap" — azərbaycanca aydındır, xarici dildə də asan oxunur, qısa | bookingbazzar.az / turtap.com |
 | **Turbaz** | Tur + bazar — "bütün turlar bir bazarda" | turbaz.az |
 | **Gəzinti** | Yumşaq, yerli, emosional | gezinti.az |
 | **Tripsa** | Beynəlxalq səslənir, 6 hərf | tripsa.com |

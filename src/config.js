@@ -1,9 +1,9 @@
 // Brend və əsas parametrlər — ad dəyişəndə yalnız burada dəyişmək kifayətdir.
 module.exports = {
   brand: {
-    name: 'Odiola',
+    name: 'BookingBazzar',
     slogan: 'Bütün tur operatorları bir axtarışda — ən ucuzdan bahalıya.',
-    domain: 'odiola.com', // hələ qeydiyyatdan keçməyib (21.11.2026 boş idi) — tez alınmalıdır; alternativ odiola.az
+    domain: 'bookingbazzar.com', // hələ qeydiyyatdan keçməyib (29.11.2026 boş idi) — tez alınmalıdır
   },
   // Operator məzənnəsi: Azərbaycan operatorları (SAMO-tour) xarici turları adətən USD ilə qiymətləndirir
   // və "Gündəlik məzənnə DD.MM.YYYY USD/AZN X" göstərir. DEMO dəyər.

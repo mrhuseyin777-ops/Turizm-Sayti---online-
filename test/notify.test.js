@@ -77,7 +77,7 @@ test('format: Telegram HTML mesajı AZ dilində, istifadəçi daxiletməsi escap
     id: 42, agencyId: 'ag_x', name: 'Ad <b>&</b>', phone: '+994501112233', note: '<script>alert(1)</script>', client: 'A&B',
     item: { name: 'Otel "<i>"', destination: 'Antalya', checkIn: '2026-12-20', nights: 7, board: 'AI', clientPrice: 1234, currency: 'AZN' },
   };
-  const m = buildLeadMessage('selection', rec, { baseUrl: 'https://odiola.az' });
+  const m = buildLeadMessage('selection', rec, { baseUrl: 'https://bookingbazzar.az' });
   assert.match(m.html, /^🆕 <b>Yeni müraciət: B2B seçim linki<\/b> #42/);
   assert.ok(m.html.includes('👤 Ad: Ad &lt;b&gt;&amp;&lt;/b&gt;'), m.html);
   assert.ok(m.html.includes('📝 Qeyd: &lt;script&gt;alert(1)&lt;/script&gt;'));
@@ -85,17 +85,17 @@ test('format: Telegram HTML mesajı AZ dilində, istifadəçi daxiletməsi escap
   assert.ok(m.html.includes('📅 Tarix: 20.12.2026 · 7 gecə · hər şey daxil'));
   assert.ok(m.html.includes('💰 Qiymət: 1 234 AZN'));
   assert.ok(m.html.includes('📞 Telefon: +994501112233'));
-  assert.ok(m.html.includes('<a href="https://odiola.az/b2b#lead-42">B2B paneldə aç</a>'));
+  assert.ok(m.html.includes('<a href="https://bookingbazzar.az/b2b#lead-42">B2B paneldə aç</a>'));
   // Yalnız bizim teqlərimiz qalır (b, a) — istifadəçidən gələn heç bir teq yoxdur
   const tags = [...m.html.matchAll(/<\/?([a-z]+)/g)].map((x) => x[1]);
   assert.ok(tags.every((tg) => tg === 'b' || tg === 'a'), tags.join(','));
   // E-poçt: sadə mətn (escape yox), mövzu
   assert.ok(m.text.includes('Ad: Ad <b>&</b>'));
-  assert.match(m.subject, /^Odiola: Yeni müraciət/);
+  assert.match(m.subject, /^BookingBazzar: Yeni müraciət/);
   // PUBLIC_BASE_URL yoxdursa link yoxdur
   assert.ok(!buildLeadMessage('selection', rec, { baseUrl: null }).html.includes('<a '));
 
-  const cb = buildLeadMessage('callback', { id: 1, name: 'Anar', phone: '0501112233', preferredTime: 'evening', context: 'Antalya · 16.12 · 2+1' }, { baseUrl: 'https://odiola.az' });
+  const cb = buildLeadMessage('callback', { id: 1, name: 'Anar', phone: '0501112233', preferredTime: 'evening', context: 'Antalya · 16.12 · 2+1' }, { baseUrl: 'https://bookingbazzar.az' });
   assert.ok(cb.html.includes('«Sizə zəng edək»') && cb.html.includes('⏰ Zəng vaxtı: axşam') && cb.html.includes('📍 İstiqamət: Antalya · 16.12 · 2+1'));
   assert.ok(!cb.html.includes('<a '), 'ümumi müraciətdə B2B linki yoxdur');
   const of = buildLeadMessage('offer', { id: 2, name: 'Anar', phone: '0501112233', offerId: 'funsun:antalya-h1|2026-12-17|7|BB|StandardRoom' });
@@ -209,13 +209,13 @@ test('token yoxdursa / şəbəkə söndürülübsə (test rejimi) heç bir sorğ
 test('e-poçt: SMTP transport stub ilə agentliyin bildiriş e-poçtuna; SMTP_URL yoxdursa göndərilmir', async () => {
   const sent = [];
   const transport = { sendMail: async (m) => { sent.push(m); return {}; } };
-  const n = createNotifier({ smtpUrl: 'smtp://u:p@smtp.example.test:587', emailFrom: 'Odiola <noreply@odiola.az>', mailTransport: transport, getSettings: async (id) => (id === 'ag_e' ? { notifyEmail: 'sales@agentlik.az' } : null) });
+  const n = createNotifier({ smtpUrl: 'smtp://u:p@smtp.example.test:587', emailFrom: 'BookingBazzar <noreply@bookingbazzar.az>', mailTransport: transport, getSettings: async (id) => (id === 'ag_e' ? { notifyEmail: 'sales@agentlik.az' } : null) });
   assert.strictEqual(n.status().email, true);
   n.leadCreated('selection', { id: 9, agencyId: 'ag_e', name: 'Anar', phone: '0501112233', item: { name: 'Otel', clientPrice: 900, currency: 'AZN' } });
   await n.idle();
   assert.strictEqual(sent.length, 1);
   assert.strictEqual(sent[0].to, 'sales@agentlik.az');
-  assert.strictEqual(sent[0].from, 'Odiola <noreply@odiola.az>');
+  assert.strictEqual(sent[0].from, 'BookingBazzar <noreply@bookingbazzar.az>');
   assert.match(sent[0].subject, /Yeni müraciət/);
   assert.ok(sent[0].text.includes('Telefon: 0501112233'));
   const none = createNotifier({ smtpUrl: '', emailFrom: 'x@y.az', mailTransport: transport, getSettings: async () => ({ notifyEmail: 'a@b.az' }) });
@@ -227,7 +227,7 @@ test('HTTP: agentlik müraciəti → agentliyin chat_id-si; ümumi müraciət �
   let release;
   const gate = new Promise((r) => { release = r; });
   const f = tgStub([() => gate.then(() => ({ ok: true, status: 200, json: async () => ({ ok: true, result: {} }) }))]);
-  const n = createNotifier({ telegramToken: TOKEN, adminChatId: '-1000000000001', fetchImpl: f, queue: { baseDelayMs: 1 }, baseUrl: 'https://odiola.az' });
+  const n = createNotifier({ telegramToken: TOKEN, adminChatId: '-1000000000001', fetchImpl: f, queue: { baseDelayMs: 1 }, baseUrl: 'https://bookingbazzar.az' });
   notify.use(n);
   try {
     const acc = await createAccount({ agency: 'Telegram Agentlik', username: 'tg-admin', password: PW });
@@ -298,17 +298,17 @@ test('ayarlar: yalnız admin dəyişə bilər (manager 403), CSRF tələb olunur
     assert.strictEqual(mv.canEdit, false);
     assert.deepStrictEqual(await storage.get().agencySettings.get(adm.agency.id), { telegramChatId: '-1001112223334', notifyEmail: 'ofis@ayar.az', updatedAt: view.updatedAt, updatedBy: 'Menecer' });
     // @kanal formatı və təmizləmə (boş → null)
-    assert.strictEqual((await http('PUT', '/api/b2b/settings', { ...a, body: { telegramChatId: '@odiola_sales', notifyEmail: '' } })).status, 200);
+    assert.strictEqual((await http('PUT', '/api/b2b/settings', { ...a, body: { telegramChatId: '@bookingbazzar_sales', notifyEmail: '' } })).status, 200);
     assert.strictEqual((await storage.get().agencySettings.get(adm.agency.id)).notifyEmail, null);
 
     // Test mesajı: formdakı (hələ saxlanmamış) chat_id-yə göndərilir
     const tr = await http('POST', '/api/b2b/settings/telegram-test', { ...a, body: { chatId: '-1005556667778' } });
     assert.strictEqual(tr.status, 200);
     assert.strictEqual(f.calls.at(-1).body.chat_id, '-1005556667778');
-    assert.match(f.calls.at(-1).body.text, /Odiola test mesajı/);
+    assert.match(f.calls.at(-1).body.text, /BookingBazzar test mesajı/);
     // Saxlanmış chat_id-yə (body boş)
     assert.strictEqual((await http('POST', '/api/b2b/settings/telegram-test', { ...a, body: {} })).status, 200);
-    assert.strictEqual(f.calls.at(-1).body.chat_id, '@odiola_sales');
+    assert.strictEqual(f.calls.at(-1).body.chat_id, '@bookingbazzar_sales');
     assert.strictEqual((await http('POST', '/api/b2b/settings/telegram-test', { ...a, body: { chatId: 'x y' } })).status, 400);
   } finally { notify.use(null); }
 

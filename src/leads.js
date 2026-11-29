@@ -175,7 +175,7 @@ async function leadStatusByToken(token, { leads: leadStore, selections: selStore
   const l = await (leadStore || repos.leads).getByStatusTokenHash(hashToken(token));
   if (!l) return null;
   // Əlaqə: seçim linkində menecerin telefonu, vidjet/marketplace-də agentliyin marketplace telefonu,
-  // ümumi müraciətdə Odiola dəstəyi (config.support; yoxdursa düymə gizlənir)
+  // ümumi müraciətdə BookingBazzar dəstəyi (config.support; yoxdursa düymə gizlənir)
   let contact = null;
   if (l.type === 'selection' && l.agencyId) {
     if (l.selectionId) {
@@ -208,7 +208,7 @@ async function leadStatusByToken(token, { leads: leadStore, selections: selStore
     createdAt: l.createdAt,
     updatedAt: l.updatedAt || l.createdAt,
     statusChangedAt: l.statusChangedAt || null,
-    agency: l.type === 'selection' && l.agency ? l.agency : null, // null → "Odiola"
+    agency: l.type === 'selection' && l.agency ? l.agency : null, // null → "BookingBazzar"
     manager: l.type === 'selection' && l.manager ? l.manager : null,
     contact,
     customer: { name: maskPersonName(l.name), phone: maskPersonPhone(l.phone) },
