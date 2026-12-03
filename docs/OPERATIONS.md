@@ -220,3 +220,14 @@ dəyişib, son yeniləmə. Siyahıda status filtri, yeni müraciət sayı, tel: 
 (`/b2b#lead-<id>`) girişdən sonra müraciəti birbaşa açır. Saxlama müddəti dəyişmir (§3).
 Miqrasiya: `migrations/002_lead_crm_notify.sql` (idempotent; açılışda avtomatik tətbiq olunur). DB-siz rejimdə
 agentlik ayarları `<TURTAP_DATA_DIR>/agency-settings.json`-da saxlanılır.
+
+## 10. Sayt müraciətləri (B2C, agentliksiz)
+
+Saytdan agentlik seçilmədən gələn müraciətlər ("Müraciət et" kartdan) və "Sizə zəng edək" sorğuları heç bir
+agentliyə bağlı deyil. Onlar B2B → **Müraciətlər** → **Sayt müraciətləri (B2C)** görünüşündə toplanır.
+
+- Görür: yalnız **sayt sahibi agentliyin admini**. Bu, env-dəki ilk admindir (`B2B_ADMIN_USER`, agentlik `B2B_ADMIN_AGENCY`).
+  Dev/testdə admin təyin olunmayıbsa, demo agentlikdir. Menecerlər və digər agentliklər → 403.
+- Status (Yeni / İşdə / Satıldı / Ləğv) və menecer qeydi agentlik müraciətlərindəki kimi işləyir: `?scope=site`.
+- Bildiriş: `TELEGRAM_ADMIN_CHAT_ID` / `NOTIFY_ADMIN_EMAIL` (§9).
+- Müştərinin status səhifəsində (`/r/<token>`) əlaqə üçün `config.support` nömrəsi göstərilir. Nömrə hələ təyin olunmayıbsa, düymə gizlənir.

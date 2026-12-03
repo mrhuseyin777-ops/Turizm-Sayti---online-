@@ -64,11 +64,19 @@ async function login(body, req, res) {
   return publicMe(user, agency, session);
 }
 
+// Sayt sahibinin agentliyi: env-dəki ilk admin (B2B_ADMIN_*) agentliyi; dev/testdə admin yoxdursa demo agentlik.
+// Bu agentliyin admin rolundakı istifadəçiləri ümumi sayt müraciətlərini (agentliksiz B2C) görür.
+// id ad ilə yox, açılışda (seed) yaradılan/tapılan agentlikdən götürülür.
+let siteAgencyId = null;
+const setSiteAgency = (id) => { siteAgencyId = id || null; };
+const isSiteAdmin = (user, agency) => !!(siteAgencyId && user && agency && user.role === 'admin' && agency.id === siteAgencyId);
+
 function publicMe(user, agency, session) {
   return {
     authenticated: true,
     user: { username: user.username, displayName: user.displayName, role: user.role },
     agency: { name: agency.name },
+    siteAdmin: isSiteAdmin(user, agency),
     csrfToken: session.csrf,
     expiresInSec: Math.floor(Math.min(sessions.IDLE_MS, sessions.MAX_MS - (Date.now() - session.createdAt)) / 1000),
   };
@@ -115,9 +123,11 @@ function requireCsrf(req, res, next) {
 async function seedDemoAccount(acc = env.demoAccount) {
   if (!acc || env.isProd) return null;
   const storeRef = getStore();
-  if (await storeRef.findUserByUsername(acc.username)) return null;
+  const found = await storeRef.findUserByUsername(acc.username);
+  if (found) { if (!siteAgencyId && !env.bootstrapAdmin) setSiteAgency(found.agencyId); return null; }
   const agency = (await storeRef.findAgencyByName(acc.agency)) || (await storeRef.createAgency(acc.agency, { persist: false }));
   const user = await storeRef.createUser({ agencyId: agency.id, username: acc.username, displayName: acc.displayName, role: 'admin', passwordHash: await hashPassword(acc.password) }, { persist: false });
+  if (!siteAgencyId && !env.bootstrapAdmin) setSiteAgency(agency.id);
   console.info(`[auth] DEV demo hesabı yaradıldı: ${user.username} (${agency.name}) — yalnız NODE_ENV!=production`);
   return user;
 }
@@ -139,12 +149,14 @@ async function seedBootstrapAdmin(acc = env.bootstrapAdmin) {
       await storeRef.updateUser(existing.id, { passwordHash: await hashPassword(acc.password), passwordChangedAt: new Date().toISOString() });
       console.info(`[auth] Admin parolu env-ə görə yeniləndi: ${existing.username}`);
     }
+    setSiteAgency(existing.agencyId);
     return null;
   }
   const agency = (await storeRef.findAgencyByName(acc.agency)) || (await storeRef.createAgency(acc.agency, { persist: false }));
   const user = await storeRef.createUser({ agencyId: agency.id, username: acc.username, displayName: acc.displayName, role: 'admin', passwordHash: await hashPassword(acc.password) }, { persist: false });
+  setSiteAgency(agency.id);
   console.info(`[auth] Admin hesabı env-dən hazırlandı: ${user.username} (${agency.name})`);
   return user;
 }
 
-module.exports = { login, resolve, requireAuth, requireCsrf, publicMe, seedDemoAccount, seedBootstrapAdmin, AuthError, useStore, getStore, LOCK, _ipFails: ipFails, _acctFails: acctFails };
+module.exports = { login, resolve, requireAuth, requireCsrf, publicMe, isSiteAdmin, setSiteAgency, seedDemoAccount, seedBootstrapAdmin, AuthError, useStore, getStore, LOCK, _ipFails: ipFails, _acctFails: acctFails };

@@ -4,13 +4,14 @@
 //   GET  /api/b2b/me      → { authenticated, user, agency, csrfToken } (girişsiz: { authenticated:false })
 //   GET  /api/b2b/leads[?status=] → yalnız SESSİYADAKI agentliyin leadləri + status sayları (agency parametri qəbul edilmir)
 //   PATCH /api/b2b/leads/:id { status?, note? } (X-CSRF-Token) — yalnız öz agentliyinin müraciəti (IDOR → 404)
+//   ?scope=site (GET/PATCH) — ümumi sayt müraciətləri (agentliksiz B2C); YALNIZ sayt sahibi agentliyin admini (403)
 //   GET  /api/b2b/settings → bildiriş ayarları (Telegram chat_id, e-poçt) + serverdə kanalların vəziyyəti
 //   PUT  /api/b2b/settings { telegramChatId, notifyEmail } (X-CSRF-Token, YALNIZ role=admin)
 //   POST /api/b2b/settings/telegram-test { chatId? } (X-CSRF-Token, YALNIZ role=admin) — test mesajı
 const express = require('express');
-const { login, resolve, requireAuth, requireCsrf, publicMe, AuthError } = require('../auth');
+const { login, resolve, requireAuth, requireCsrf, publicMe, isSiteAdmin, AuthError } = require('../auth');
 const sessions = require('../auth/sessions');
-const { InputError, leadsForAgency, leadCountsForAgency, updateLeadForAgency } = require('../leads');
+const { InputError, leadsForAgency, leadCountsForAgency, updateLeadForAgency, siteLeads, siteLeadCounts, updateSiteLead } = require('../leads');
 const { rateLimit } = require('../security/rateLimit');
 const storage = require('../storage');
 const notify = require('../notify');
@@ -49,8 +50,16 @@ router.get('/api/b2b/me', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
+const wantsSite = (req) => req.query.scope === 'site';
+const siteForbidden = (res) => res.status(403).json({ error: 'Sayt müraciətləri yalnız sayt administratoru üçündür' });
+
 router.get('/api/b2b/leads', requireAuth, async (req, res, next) => {
   try {
+    if (wantsSite(req)) {
+      if (!isSiteAdmin(req.auth.user, req.auth.agency)) return siteForbidden(res);
+      const [leads, counts] = await Promise.all([siteLeads({ status: req.query.status }), siteLeadCounts()]);
+      return res.json({ leads, counts, scope: 'site' });
+    }
     const agencyId = req.auth.agency.id;
     const [leads, counts] = await Promise.all([leadsForAgency(agencyId, { status: req.query.status }), leadCountsForAgency(agencyId)]);
     res.json({ leads, counts });
@@ -61,6 +70,12 @@ const leadPatchLimit = rateLimit({ name: 'lead-patch', windowMs: 60 * 1000, max:
 router.patch('/api/b2b/leads/:id', requireAuth, requireCsrf, leadPatchLimit, async (req, res, next) => {
   try {
     const { user, agency } = req.auth;
+    if (wantsSite(req)) {
+      if (!isSiteAdmin(user, agency)) return siteForbidden(res);
+      const sl = await updateSiteLead(req.params.id, req.body, { by: user.displayName || user.username });
+      if (!sl) return res.status(404).json({ error: 'Müraciət tapılmadı' });
+      return res.json({ ok: true, lead: sl });
+    }
     const lead = await updateLeadForAgency(agency.id, req.params.id, req.body, { by: user.displayName || user.username });
     if (!lead) return res.status(404).json({ error: 'Müraciət tapılmadı' });
     res.json({ ok: true, lead });

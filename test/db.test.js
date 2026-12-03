@@ -468,3 +468,22 @@ test('004: agentlik brendi (loqo bytea, public_id), komissiya qaydaları (jsonb)
   assert.strictEqual(await mk.get(B.agency.id), null);
   await assert.rejects(sql(`INSERT INTO ${SCHEMA}.agency_markup (agency_id, config) VALUES ($1, '[]')`, [B.agency.id]), 'CHECK jsonb obyekt');
 });
+
+test('sayt müraciətləri (DB): yalnız agentliksiz offer/callback; updateSite agentlik/seçim müraciətinə toxunmur', async () => {
+  const { createLead, siteLeads, siteLeadCounts, updateSiteLead, createSelection } = require('../src/leads');
+  const A = await account('SiteLeads A DB', 'siteleads-a-db');
+  const off = await createLead({ type: 'offer', name: 'Sayt Müştəri', phone: '+994501110022', offerId: `funsun:antalya-h1|${future(30)}|7|BB` });
+  const cb = await createLead({ type: 'callback', name: 'Zəng Müştəri', phone: '+994501110033', context: 'Bakı · 2+0' });
+  const sel = await createSelection({ markup: 0, query: {}, offerIds: ['summer:x'], client: 'X' }, { account: { agencyId: A.agency.id, agencyName: A.agency.name, managerName: 'M' }, resolveOffers: stubResolver });
+  const agLead = await createLead({ type: 'selection', selectionId: sel.id, itemIndex: 0, name: 'Agentlik Müştəri', phone: '+994501110044' });
+  const rows = await siteLeads();
+  assert.ok(rows.some((l) => l.id === off.id && l.source === 'site' && l.item && l.item.name));
+  assert.ok(rows.some((l) => l.id === cb.id && l.source === 'callback' && l.item.name === 'Bakı · 2+0'));
+  assert.ok(!rows.some((l) => l.id === agLead.id));
+  assert.ok((await siteLeadCounts()).new >= 2);
+  const u = await updateSiteLead(String(off.id), { status: 'sold', note: 'Satıldı' }, { by: 'Admin' });
+  assert.strictEqual(u.status, 'sold');
+  assert.strictEqual(u.statusChangedBy, 'Admin');
+  assert.strictEqual((await siteLeads({ status: 'sold' })).filter((l) => l.id === off.id).length, 1);
+  assert.strictEqual(await updateSiteLead(String(agLead.id), { status: 'sold' }), null, 'agentlik müraciəti sayt yolu ilə dəyişmir');
+});

@@ -77,6 +77,27 @@ function createLeadRepo({ max = 2000 } = {}) {
       return list.filter((l) => l.type === 'selection' && l.agencyId === agencyId && (!status || l.status === status))
         .slice(-limit).reverse().map(pub);
     },
+    // Ümumi sayt müraciətləri (agentliyə bağlı olmayan B2C: offer/callback) — yalnız sayt admini üçün
+    async listSite(limit = 200, { status } = {}) {
+      return list.filter((l) => l.type !== 'selection' && !l.agencyId && (!status || l.status === status))
+        .slice(-limit).reverse().map(pub);
+    },
+    async siteStatusCounts() {
+      const out = {};
+      for (const l of list) if (l.type !== 'selection' && !l.agencyId) out[l.status] = (out[l.status] || 0) + 1;
+      return out;
+    },
+    async updateSite(id, { status, managerNote, by, now = new Date() }) {
+      const l = list.find((x) => x.id === id && x.type !== 'selection' && !x.agencyId);
+      if (!l) return null;
+      const at = new Date(now).toISOString();
+      if (status !== undefined && status !== l.status) {
+        l.status = status; l.statusChangedAt = at; l.statusChangedBy = by || null;
+      }
+      if (managerNote !== undefined) l.managerNote = managerNote;
+      l.updatedAt = at;
+      return pub(l);
+    },
     // Müştərinin status səhifəsi (/r/<token>): yalnız tokenin SHA-256 hash-i ilə axtarılır
     async getByStatusTokenHash(hash) {
       if (typeof hash !== 'string' || !/^[0-9a-f]{64}$/.test(hash)) return null;

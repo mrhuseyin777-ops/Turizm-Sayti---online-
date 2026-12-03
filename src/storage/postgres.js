@@ -180,6 +180,31 @@ function createRepos(pool) {
       ]);
       return rows[0] ? leadRow(rows[0]) : null;
     },
+    // Ümumi sayt müraciətləri (agentliyə bağlı olmayan B2C: offer/callback) — yalnız sayt admini üçün
+    async listSite(limit = 200, { status } = {}) {
+      const { rows } = await q(`SELECT * FROM leads WHERE type <> 'selection' AND agency_id IS NULL
+          AND ($2::text IS NULL OR status = $2)
+        ORDER BY created_at DESC, id DESC LIMIT $1`, [limit, status || null]);
+      return rows.map(leadRow);
+    },
+    async siteStatusCounts() {
+      const { rows } = await q(`SELECT status, count(*)::int AS n FROM leads WHERE type <> 'selection' AND agency_id IS NULL
+        GROUP BY status`);
+      return Object.fromEntries(rows.map((r) => [r.status, r.n]));
+    },
+    async updateSite(id, { status, managerNote, by, now = new Date() }) {
+      if (!Number.isSafeInteger(id)) return null;
+      const { rows } = await q(`UPDATE leads SET
+          status_changed_at = CASE WHEN $2::text IS NOT NULL AND $2 <> status THEN $5::timestamptz ELSE status_changed_at END,
+          status_changed_by = CASE WHEN $2::text IS NOT NULL AND $2 <> status THEN $4 ELSE status_changed_by END,
+          status = COALESCE($2, status),
+          manager_note = COALESCE($3, manager_note),
+          updated_at = $5
+        WHERE id = $1 AND agency_id IS NULL AND type <> 'selection' RETURNING *`, [
+        id, status ?? null, managerNote ?? null, by || null, new Date(now),
+      ]);
+      return rows[0] ? leadRow(rows[0]) : null;
+    },
     async count() { return (await q('SELECT count(*)::int AS n FROM leads')).rows[0].n; },
     async purgeBefore(date) { return (await q('DELETE FROM leads WHERE created_at < $1', [new Date(date)])).rowCount; },
   };

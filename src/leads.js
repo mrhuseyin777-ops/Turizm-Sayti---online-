@@ -236,7 +236,7 @@ async function leadCountsForAgency(agencyId, { leads: leadStore } = {}) {
 
 // PATCH /api/b2b/leads/:id — { status?, note? }. Yalnız ağ siyahıdakı sahələr; agentlik sessiyadan.
 // Başqa agentliyin (və ya mövcud olmayan) müraciəti → null (route 404 qaytarır, mövcudluq sızmır).
-async function updateLeadForAgency(agencyId, rawId, body, { by, leads: leadStore } = {}) {
+function parseLeadPatch(rawId, body) {
   const id = typeof rawId === 'string' && /^\d{1,15}$/.test(rawId) ? Number(rawId) : NaN;
   if (!Number.isSafeInteger(id) || id <= 0) throw new InputError('Müraciət id-si düzgün deyil');
   const b = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
@@ -254,8 +254,46 @@ async function updateLeadForAgency(agencyId, rawId, body, { by, leads: leadStore
     patch.managerNote = note;
   }
   if (!Object.keys(patch).length) throw new InputError('Dəyişiklik yoxdur (status və ya note)');
+  return { id, patch };
+}
+
+async function updateLeadForAgency(agencyId, rawId, body, { by, leads: leadStore } = {}) {
+  const { id, patch } = parseLeadPatch(rawId, body);
   if (typeof agencyId !== 'string' || !agencyId) return null;
   return (leadStore || storage.get().leads).updateForAgency(agencyId, id, { ...patch, by: str(by, 80) || null, now: new Date() });
+}
+
+// ---------------- Ümumi sayt müraciətləri (yalnız sayt admini; route icazəni yoxlayır) ----------------
+// B2C-dən agentlik seçilmədən gələn müraciətlər (offer/callback). item serverdə təklif id-sindən qurulur
+// (qiymətsiz — menecer dəqiqləşdirir); geri zəng üçün kontekst ("Antalya · 16.12 · 2+1") ad kimi göstərilir.
+function withSiteItem(l) {
+  if (l.item) return l;
+  let item = null;
+  if (l.offerId) {
+    const sum = offerSummary(l.offerId);
+    if (sum) {
+      const prov = providers.find((p) => p.id === sum.providerId);
+      item = { name: sum.name, destination: sum.destination, checkIn: sum.checkIn, nights: sum.nights, board: sum.board, clientPrice: null, currency: 'AZN', providerName: prov ? prov.name : '' };
+    }
+  }
+  if (!item && l.context) item = { name: l.context };
+  return { ...l, source: l.type === 'callback' ? 'callback' : 'site', item };
+}
+
+async function siteLeads({ leads: leadStore, status } = {}) {
+  const rows = await (leadStore || storage.get().leads).listSite(200, { status: LEAD_STATUSES.includes(status) ? status : undefined });
+  return rows.map(withSiteItem);
+}
+
+async function siteLeadCounts({ leads: leadStore } = {}) {
+  const raw = await (leadStore || storage.get().leads).siteStatusCounts();
+  return Object.fromEntries(LEAD_STATUSES.map((s) => [s, raw[s] || 0]));
+}
+
+async function updateSiteLead(rawId, body, { by, leads: leadStore } = {}) {
+  const { id, patch } = parseLeadPatch(rawId, body);
+  const l = await (leadStore || storage.get().leads).updateSite(id, { ...patch, by: str(by, 80) || null, now: new Date() });
+  return l ? withSiteItem(l) : null;
 }
 
 // ---------------- Paylaşılan seçimlər (B2B brendli link) ----------------
@@ -390,6 +428,6 @@ function publicSelection(sel) {
 
 module.exports = {
   InputError, LIMITS, SEL_QUERY_KEYS, LEAD_STATUSES, MANAGER_NOTE_MAX, resolveOffersBySearch, createLead, leadsForAgency, leadCountsForAgency,
-  updateLeadForAgency, createSelection, getSelectionRecord, publicSelection,
+  updateLeadForAgency, siteLeads, siteLeadCounts, updateSiteLead, createSelection, getSelectionRecord, publicSelection,
   validateContact, saveLead, newStatusToken, hashToken, STATUS_TOKEN_RE, leadStatusByToken, offerSummary, resolveOfferItem, maskPersonName, maskPersonPhone,
 };

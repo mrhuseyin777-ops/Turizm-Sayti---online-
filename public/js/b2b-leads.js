@@ -16,7 +16,7 @@ Object.assign(I18N.az, {
   crm_open: 'Ətraflı', crm_lead: 'Müraciət #{id}', crm_hotel: 'Otel', crm_date: 'Tarix', crm_price: 'Qiymət', crm_operator: 'Operator', crm_client: 'Müştəri/sorğu',
   crm_client_note: 'Müştərinin qeydi', crm_created: 'Daxil olub', crm_updated: 'Son yeniləmə', crm_changed: 'Statusu dəyişib', crm_no_match: 'Bu statusda müraciət yoxdur.',
   crm_lead_saved: 'Müraciət yeniləndi', crm_err_load: 'Müraciətlər yüklənmədi',
-  crm_source: 'Mənbə', crm_src_selection: '🔗 Seçim linki', crm_src_widget: '🧩 Vidjet', crm_src_marketplace: '🛒 Marketplace',
+  crm_source: 'Mənbə', crm_src_selection: '🔗 Seçim linki', crm_src_widget: '🧩 Vidjet', crm_src_marketplace: '🛒 Marketplace', crm_src_site: '🌐 Sayt', crm_src_callback: '📞 Geri zəng', crm_scope_agency: 'Agentlik müraciətləri', crm_scope_site: 'Sayt müraciətləri (B2C)', crm_site_note: 'Saytdan agentlik seçilmədən gələn müraciətlər və geri zəng sorğuları (yalnız sayt administratoru görür).',
 });
 Object.assign(I18N.en, {
   crm_settings: 'Settings', crm_settings_title: 'Notification settings', crm_close: 'Close', crm_save: 'Save', crm_saved: 'Settings saved',
@@ -34,7 +34,7 @@ Object.assign(I18N.en, {
   crm_open: 'Details', crm_lead: 'Request #{id}', crm_hotel: 'Hotel', crm_date: 'Date', crm_price: 'Price', crm_operator: 'Operator', crm_client: 'Client/request',
   crm_client_note: 'Client’s note', crm_created: 'Received', crm_updated: 'Last update', crm_changed: 'Status changed', crm_no_match: 'No requests with this status.',
   crm_lead_saved: 'Request updated', crm_err_load: 'Could not load requests',
-  crm_source: 'Source', crm_src_selection: '🔗 Selection link', crm_src_widget: '🧩 Widget', crm_src_marketplace: '🛒 Marketplace',
+  crm_source: 'Source', crm_src_selection: '🔗 Selection link', crm_src_widget: '🧩 Widget', crm_src_marketplace: '🛒 Marketplace', crm_src_site: '🌐 Website', crm_src_callback: '📞 Callback', crm_scope_agency: 'Agency requests', crm_scope_site: 'Website requests (B2C)', crm_site_note: 'Requests and callbacks from the website with no agency chosen (visible to the site administrator only).',
 });
 Object.assign(I18N.ru, {
   crm_settings: 'Настройки', crm_settings_title: 'Настройки уведомлений', crm_close: 'Закрыть', crm_save: 'Сохранить', crm_saved: 'Настройки сохранены',
@@ -52,7 +52,7 @@ Object.assign(I18N.ru, {
   crm_open: 'Подробнее', crm_lead: 'Заявка #{id}', crm_hotel: 'Отель', crm_date: 'Дата', crm_price: 'Цена', crm_operator: 'Оператор', crm_client: 'Клиент/запрос',
   crm_client_note: 'Комментарий клиента', crm_created: 'Получена', crm_updated: 'Обновлена', crm_changed: 'Статус изменил', crm_no_match: 'Нет заявок с этим статусом.',
   crm_lead_saved: 'Заявка обновлена', crm_err_load: 'Не удалось загрузить заявки',
-  crm_source: 'Источник', crm_src_selection: '🔗 Ссылка-подборка', crm_src_widget: '🧩 Виджет', crm_src_marketplace: '🛒 Маркетплейс',
+  crm_source: 'Источник', crm_src_selection: '🔗 Ссылка-подборка', crm_src_widget: '🧩 Виджет', crm_src_marketplace: '🛒 Маркетплейс', crm_src_site: '🌐 Сайт', crm_src_callback: '📞 Обратный звонок', crm_scope_agency: 'Заявки агентства', crm_scope_site: 'Заявки с сайта (B2C)', crm_site_note: 'Заявки и обратные звонки с сайта без выбора агентства (видит только администратор сайта).',
 });
 
 // Telefon → tel: və wa.me üçün normallaşdırma (AZ yerli formatları: 050…, 50…; 00… beynəlxalq prefiks)
@@ -78,10 +78,12 @@ const B2BLeads = (() => {
   if (!STATUSES.includes(filter)) filter = '';
   let openId = null;
   let settings = null;
+  // Sayt admini üçün: 'agency' (öz agentliyi) və ya 'site' (ümumi B2C müraciətləri)
+  let scope = store.get('b2bLeadScope', 'agency') === 'site' ? 'site' : 'agency';
 
   const when = (iso) => (iso ? new Date(iso).toLocaleString(LANG === 'en' ? 'en-GB' : LANG === 'ru' ? 'ru-RU' : 'az-AZ') : '');
   // Müraciət mənbəyi: seçim linki / sayt vidjeti / BookingBazzar marketplace (B2C)
-  const SOURCES = ['selection', 'widget', 'marketplace'];
+  const SOURCES = ['selection', 'widget', 'marketplace', 'site', 'callback'];
   const srcChip = (src) => { const s = SOURCES.includes(src) ? src : 'selection'; return `<span class="src src-${s}">${esc(t('crm_src_' + s))}</span>`; };
   const stChip = (st) => `<span class="st st-${esc(STATUSES.includes(st) ? st : 'new')}">${esc(t('crm_st_' + (STATUSES.includes(st) ? st : 'new')))}</span>`;
   const contacts = (phone) => {
@@ -129,8 +131,17 @@ const B2BLeads = (() => {
     if (opts.onAuthError) onAuthError = opts.onAuthError;
     if (!me) return;
     $('#settingsLink').hidden = !(me.user && me.user.role === 'admin');
+    const sc = $('#leadScope');
+    if (!me.siteAdmin) scope = 'agency';
+    if (sc) {
+      sc.hidden = !me.siteAdmin;
+      const note = $('#leadsNote');
+      if (note) note.textContent = t(scope === 'site' ? 'crm_site_note' : 'b2b_leads_demo');
+      sc.innerHTML = ['agency', 'site'].map((v) => `<option value="${v}"${v === scope ? ' selected' : ''}>${esc(t('crm_scope_' + v))}</option>`).join('');
+    }
     try {
-      const data = await req('GET', '/api/b2b/leads' + (filter ? `?status=${encodeURIComponent(filter)}` : ''));
+      const qs = [scope === 'site' ? 'scope=site' : '', filter ? `status=${encodeURIComponent(filter)}` : ''].filter(Boolean).join('&');
+      const data = await req('GET', '/api/b2b/leads' + (qs ? `?${qs}` : ''));
       leads = Array.isArray(data.leads) ? data.leads : [];
       counts = data.counts || {};
       render();
@@ -192,7 +203,7 @@ const B2BLeads = (() => {
     btn.disabled = true;
     $('#leadErr').textContent = '';
     try {
-      const r = await req('PATCH', `/api/b2b/leads/${encodeURIComponent(openId)}`, { status: $('#leadStatus').value, note: $('#leadNote').value });
+      const r = await req('PATCH', `/api/b2b/leads/${encodeURIComponent(openId)}${scope === 'site' ? '?scope=site' : ''}`, { status: $('#leadStatus').value, note: $('#leadNote').value });
       toast(t('crm_lead_saved'));
       closeLead();
       if (r && r.lead) { const i = leads.findIndex((x) => x.id === r.lead.id); if (i >= 0) leads[i] = r.lead; }
@@ -227,6 +238,12 @@ const B2BLeads = (() => {
   }
 
   function bind() {
+    const sc = $('#leadScope');
+    if (sc) sc.addEventListener('change', (e) => {
+      scope = e.target.value === 'site' ? 'site' : 'agency';
+      store.set('b2bLeadScope', scope);
+      load();
+    });
     $('#leadFilter').addEventListener('change', (e) => {
       filter = STATUSES.includes(e.target.value) ? e.target.value : '';
       store.set('b2bLeadFilter', filter);
