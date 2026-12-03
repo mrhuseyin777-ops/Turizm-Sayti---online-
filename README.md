@@ -137,6 +137,8 @@ Qalan hər şey (müqayisə, sıralama, B2B matrisi) avtomatik işləyir.
 
 ## İnternetə yerləşdirmə (Render.com)
 
+> Hostinger (domen DNS-i və ya VPS) üçün: [docs/DEPLOY-HOSTINGER.md](docs/DEPLOY-HOSTINGER.md)
+
 Daimi saxlama üçün PostgreSQL lazımdır (pulsuz hostinqdə disk müvəqqətidir). Üç variant:
 
 ### A) Blueprint (tövsiyə olunur)
