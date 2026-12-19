@@ -64,3 +64,23 @@ test('statik səhifələr: how / privacy / terms', async (t) => {
     }
   }
 });
+
+test('səyahət qur: paylaşılan link → bilet + otel + avtomobil, variant dəyiş, bron müraciəti', async (t) => {
+  if (skipIf(t)) return;
+  const { page, context, problems } = await openPage(ctx);
+  t.after(() => context.close());
+  const d = new Date(); d.setUTCDate(d.getUTCDate() + 40);
+  await page.goto(`${ctx.app.base}/trip.html?destinationId=antalya&destName=Antalya&checkIn=${d.toISOString().slice(0, 10)}&nights=7&adults=2&from=GYD&parts=flight,hotel,car`, { waitUntil: 'networkidle' });
+  await page.waitForSelector('#secHotel .opt', { timeout: 15000 });
+  for (const s of ['#secFlight', '#secHotel', '#secCar']) assert.ok(await page.locator(`${s} .opt.sel`).count() === 1, `${s} seçilib`);
+  const total0 = await page.locator('.sum-bar b').innerText();
+  await page.click('#secHotel [data-more]');
+  await page.locator('#secHotel .opt').last().click();
+  assert.notStrictEqual(await page.locator('.sum-bar b').innerText(), total0, 'cəmi yenilənir');
+  await page.click('.sum-bar [data-book]');
+  await page.fill('#bookForm [name=name]', 'Səyahətçi Test');
+  await page.fill('#bookForm [name=phone]', '+994501234567');
+  await page.click('#bookForm button:not([data-close])');
+  await page.waitForSelector('#modalBody a[href*="/r/"]', { timeout: 10000 });
+  await assertClean(assert, page, problems, 'səyahət qur');
+});

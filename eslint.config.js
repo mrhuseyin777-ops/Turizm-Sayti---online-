@@ -72,7 +72,7 @@ module.exports = [
   },
   {
     // b2b.js "Müraciətlər"/"Ayarlar" bölməsini public/js/b2b-leads.js-dən (əvvəl yüklənir) çağırır
-    files: ['public/js/b2b.js'],
+    files: ['public/js/b2b.js', 'public/js/b2b-reply.js'],
     languageOptions: { globals: { B2BLeads: 'readonly' } },
   },
   {

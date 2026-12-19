@@ -4,6 +4,7 @@
 //   GET  /api/b2b/me      → { authenticated, user, agency, csrfToken } (girişsiz: { authenticated:false })
 //   GET  /api/b2b/leads[?status=] → yalnız SESSİYADAKI agentliyin leadləri + status sayları (agency parametri qəbul edilmir)
 //   PATCH /api/b2b/leads/:id { status?, note? } (X-CSRF-Token) — yalnız öz agentliyinin müraciəti (IDOR → 404)
+//   GET  /api/b2b/leads/:id/quote[?scope=site] → "Tez cavab": müraciətin oteli üzrə operatorların canlı qiyməti (ucuzdan)
 //   ?scope=site (GET/PATCH) — ümumi sayt müraciətləri (agentliksiz B2C); YALNIZ sayt sahibi agentliyin admini (403)
 //   GET  /api/b2b/settings → bildiriş ayarları (Telegram chat_id, e-poçt) + serverdə kanalların vəziyyəti
 //   PUT  /api/b2b/settings { telegramChatId, notifyEmail } (X-CSRF-Token, YALNIZ role=admin)
@@ -11,7 +12,7 @@
 const express = require('express');
 const { login, resolve, requireAuth, requireCsrf, publicMe, isSiteAdmin, AuthError } = require('../auth');
 const sessions = require('../auth/sessions');
-const { InputError, leadsForAgency, leadCountsForAgency, updateLeadForAgency, siteLeads, siteLeadCounts, updateSiteLead } = require('../leads');
+const { InputError, leadsForAgency, leadCountsForAgency, updateLeadForAgency, siteLeads, siteLeadCounts, updateSiteLead, leadQuote } = require('../leads');
 const { rateLimit } = require('../security/rateLimit');
 const storage = require('../storage');
 const notify = require('../notify');
@@ -83,6 +84,25 @@ router.patch('/api/b2b/leads/:id', requireAuth, requireCsrf, leadPatchLimit, asy
     if (e instanceof InputError) return res.status(400).json({ error: e.message });
     next(e);
   }
+});
+
+const quoteLimit = rateLimit({ name: 'lead-quote', windowMs: 60 * 1000, max: 40, key: (req) => req.auth.user.id });
+router.get('/api/b2b/leads/:id/quote', requireAuth, quoteLimit, async (req, res, next) => {
+  try {
+    const { user, agency } = req.auth;
+    const id = /^\d{1,15}$/.test(req.params.id) ? Number(req.params.id) : NaN;
+    if (!Number.isSafeInteger(id)) return res.status(400).json({ error: 'Müraciət id-si düzgün deyil' });
+    let list;
+    if (wantsSite(req)) {
+      if (!isSiteAdmin(user, agency)) return siteForbidden(res);
+      list = await siteLeads();
+    } else {
+      list = await leadsForAgency(agency.id);
+    }
+    const lead = list.find((l) => l.id === id);
+    if (!lead) return res.status(404).json({ error: 'Müraciət tapılmadı' });
+    res.set('Cache-Control', 'no-store').json(await leadQuote(lead, { agencyId: agency.id }));
+  } catch (e) { next(e); }
 });
 
 // ---------------------------------------------------------------- Agentlik ayarları (bildirişlər)

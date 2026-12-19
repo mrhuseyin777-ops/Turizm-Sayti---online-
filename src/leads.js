@@ -317,6 +317,55 @@ async function updateSiteLead(rawId, body, { by, leads: leadStore } = {}) {
   return l ? withSiteItem(l) : null;
 }
 
+// ---------------- B2B "Tez cavab": müraciətin oteli üçün operatorların CANLI qiyməti (ucuzdan bahalıya) ----------------
+// Otel, tarix, gecə müraciətin özündən (seçim/sayt/səyahət) götürülür; klient parametri qəbul edilmir.
+// clientPrice agentliyin komissiya qaydaları ilə (aktiv deyilsə = net qiymət). Operator linki deeplink-dir.
+function leadHotelContext(l) {
+  const it = l.item || {};
+  let hotelId = it.hotelId || null;
+  let checkIn = it.checkIn || null;
+  let nights = Number.isInteger(it.nights) ? it.nights : null;
+  const sum = offerSummary(it.offerId || l.offerId);
+  if (sum && sum.kind === 'hotel') {
+    hotelId = hotelId || sum.itemId;
+    checkIn = checkIn || sum.checkIn;
+    nights = nights || sum.nights;
+  }
+  let adults = 2;
+  const m = /^(\d)\+/.exec(String(it.pax || ''));
+  if (m) adults = Math.max(1, Math.min(8, Number(m[1])));
+  if (!hotelId || !hotelById.get(hotelId) || !DATE_RE.test(checkIn || '') || !nights) return null;
+  return { hotelId, checkIn, nights, adults };
+}
+
+async function leadQuote(lead, { agencyId } = {}) {
+  const ctx = leadHotelContext(lead);
+  if (!ctx) return { available: false };
+  const { hotelOffers } = require('./search');
+  const r = await hotelOffers(ctx.hotelId, { type: 'hotel', checkIn: ctx.checkIn, checkInTo: ctx.checkIn, nights: String(ctx.nights), adults: String(ctx.adults) });
+  if (!r || !r.rows.length) return { available: false, ...ctx };
+  const pr = await pricingFor(agencyId, 0);
+  const seen = new Set();
+  const ops = [];
+  for (const o of r.rows) { // ucuzdan sıralanıb → hər operatorun ilk sətri onun ən ucuzudur
+    if (seen.has(o.providerId)) continue;
+    seen.add(o.providerId);
+    const prov = providers.find((p) => p.id === o.providerId);
+    ops.push({
+      providerId: o.providerId, providerName: prov ? prov.name : o.providerId, price: Math.round(o.price),
+      clientPrice: pr.active ? applyMarkup(o, pr.rules) : Math.round(o.price), room: o.room || '', board: o.board || '',
+      url: o.operatorLink && /^https:\/\//.test(o.url || '') ? o.url : null,
+    });
+  }
+  ops.sort((a, b) => a.price - b.price);
+  const h = r.hotel;
+  return {
+    available: true, ...ctx, pricingActive: pr.active,
+    hotel: { id: h.id, name: h.name, stars: h.stars, destination: h.destination ? h.destination.name : '' },
+    ops: ops.slice(0, 8), savings: ops.length > 1 ? ops[ops.length - 1].price - ops[0].price : 0,
+  };
+}
+
 // ---------------- Paylaşılan seçimlər (B2B brendli link) ----------------
 
 // 12 simvollu base64url id = 72 bit kriptoqrafik təsadüf → təxmin edilə bilməz
@@ -449,6 +498,6 @@ function publicSelection(sel) {
 
 module.exports = {
   InputError, LIMITS, SEL_QUERY_KEYS, LEAD_STATUSES, MANAGER_NOTE_MAX, resolveOffersBySearch, createLead, createTripLead, leadsForAgency, leadCountsForAgency,
-  updateLeadForAgency, siteLeads, siteLeadCounts, updateSiteLead, createSelection, getSelectionRecord, publicSelection,
+  updateLeadForAgency, siteLeads, siteLeadCounts, updateSiteLead, leadQuote, leadHotelContext, createSelection, getSelectionRecord, publicSelection,
   validateContact, saveLead, newStatusToken, hashToken, STATUS_TOKEN_RE, leadStatusByToken, offerSummary, resolveOfferItem, maskPersonName, maskPersonPhone,
 };

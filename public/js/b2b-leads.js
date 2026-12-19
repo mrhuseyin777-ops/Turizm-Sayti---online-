@@ -16,6 +16,7 @@ Object.assign(I18N.az, {
   crm_open: 'Ətraflı', crm_lead: 'Müraciət #{id}', crm_hotel: 'Otel', crm_date: 'Tarix', crm_price: 'Qiymət', crm_operator: 'Operator', crm_client: 'Müştəri/sorğu',
   crm_client_note: 'Müştərinin qeydi', crm_created: 'Daxil olub', crm_updated: 'Son yeniləmə', crm_changed: 'Statusu dəyişib', crm_no_match: 'Bu statusda müraciət yoxdur.',
   crm_lead_saved: 'Müraciət yeniləndi', crm_err_load: 'Müraciətlər yüklənmədi',
+  crm_wait_m: '{n} dəq', crm_wait_h: '{n} saat', crm_wait_d: '{n} gün', crm_wait_title: 'Cavab gözləyir', crm_new_toast: '🔔 Yeni müraciət gəldi', crm_trip: 'Səyahət paketi', crm_context: 'Sorğu', crm_src_trip: '🧳 Səyahət',
   crm_source: 'Mənbə', crm_src_selection: '🔗 Seçim linki', crm_src_widget: '🧩 Vidjet', crm_src_marketplace: '🛒 Marketplace', crm_src_site: '🌐 Sayt', crm_src_callback: '📞 Geri zəng', crm_scope_agency: 'Agentlik müraciətləri', crm_scope_site: 'Sayt müraciətləri (B2C)', crm_site_note: 'Saytdan agentlik seçilmədən gələn müraciətlər və geri zəng sorğuları (yalnız sayt administratoru görür).',
 });
 Object.assign(I18N.en, {
@@ -34,6 +35,7 @@ Object.assign(I18N.en, {
   crm_open: 'Details', crm_lead: 'Request #{id}', crm_hotel: 'Hotel', crm_date: 'Date', crm_price: 'Price', crm_operator: 'Operator', crm_client: 'Client/request',
   crm_client_note: 'Client’s note', crm_created: 'Received', crm_updated: 'Last update', crm_changed: 'Status changed', crm_no_match: 'No requests with this status.',
   crm_lead_saved: 'Request updated', crm_err_load: 'Could not load requests',
+  crm_wait_m: '{n} min', crm_wait_h: '{n} h', crm_wait_d: '{n} d', crm_wait_title: 'Waiting for a reply', crm_new_toast: '🔔 New request', crm_trip: 'Trip package', crm_context: 'Request', crm_src_trip: '🧳 Trip',
   crm_source: 'Source', crm_src_selection: '🔗 Selection link', crm_src_widget: '🧩 Widget', crm_src_marketplace: '🛒 Marketplace', crm_src_site: '🌐 Website', crm_src_callback: '📞 Callback', crm_scope_agency: 'Agency requests', crm_scope_site: 'Website requests (B2C)', crm_site_note: 'Requests and callbacks from the website with no agency chosen (visible to the site administrator only).',
 });
 Object.assign(I18N.ru, {
@@ -52,6 +54,7 @@ Object.assign(I18N.ru, {
   crm_open: 'Подробнее', crm_lead: 'Заявка #{id}', crm_hotel: 'Отель', crm_date: 'Дата', crm_price: 'Цена', crm_operator: 'Оператор', crm_client: 'Клиент/запрос',
   crm_client_note: 'Комментарий клиента', crm_created: 'Получена', crm_updated: 'Обновлена', crm_changed: 'Статус изменил', crm_no_match: 'Нет заявок с этим статусом.',
   crm_lead_saved: 'Заявка обновлена', crm_err_load: 'Не удалось загрузить заявки',
+  crm_wait_m: '{n} мин', crm_wait_h: '{n} ч', crm_wait_d: '{n} дн', crm_wait_title: 'Ждёт ответа', crm_new_toast: '🔔 Новая заявка', crm_trip: 'Пакет поездки', crm_context: 'Запрос', crm_src_trip: '🧳 Поездка',
   crm_source: 'Источник', crm_src_selection: '🔗 Ссылка-подборка', crm_src_widget: '🧩 Виджет', crm_src_marketplace: '🛒 Маркетплейс', crm_src_site: '🌐 Сайт', crm_src_callback: '📞 Обратный звонок', crm_scope_agency: 'Заявки агентства', crm_scope_site: 'Заявки с сайта (B2C)', crm_site_note: 'Заявки и обратные звонки с сайта без выбора агентства (видит только администратор сайта).',
 });
 
@@ -80,11 +83,26 @@ const B2BLeads = (() => {
   let settings = null;
   // Sayt admini üçün: 'agency' (öz agentliyi) və ya 'site' (ümumi B2C müraciətləri)
   let scope = store.get('b2bLeadScope', 'agency') === 'site' ? 'site' : 'agency';
+  let seenKey = '';
+  let seenMax = 0;
+  const baseTitle = document.title;
+  // Avtomatik yeniləmə: 30 saniyədən bir (səhifə görünəndə və pəncərə bağlı olanda)
+  setInterval(() => { if (me && !document.hidden && openId == null) load(); }, 30000);
+  setInterval(() => { if (me && openId == null && leads.length) render(); }, 60000);
 
   const when = (iso) => (iso ? new Date(iso).toLocaleString(LANG === 'en' ? 'en-GB' : LANG === 'ru' ? 'ru-RU' : 'az-AZ') : '');
   // Müraciət mənbəyi: seçim linki / sayt vidjeti / BookingBazzar marketplace (B2C)
-  const SOURCES = ['selection', 'widget', 'marketplace', 'site', 'callback'];
+  const SOURCES = ['selection', 'widget', 'marketplace', 'site', 'callback', 'trip'];
   const srcChip = (src) => { const s = SOURCES.includes(src) ? src : 'selection'; return `<span class="src src-${s}">${esc(t('crm_src_' + s))}</span>`; };
+  // Yeni müraciət nə qədər gözləyir: <5 dəq yaşıl, <15 sarı, ≥15 qırmızı
+  const waitMin = (l) => Math.max(0, Math.floor((Date.now() - Date.parse(l.createdAt)) / 60000));
+  const waitChip = (l) => {
+    if (l.status !== 'new' || !l.createdAt) return '';
+    const m = waitMin(l);
+    const cls = m < 5 ? 'ok' : m < 15 ? 'warn' : 'late';
+    const txt = m < 60 ? t('crm_wait_m', { n: m }) : m < 1440 ? t('crm_wait_h', { n: Math.floor(m / 60) }) : t('crm_wait_d', { n: Math.floor(m / 1440) });
+    return `<span class="wait wait-${cls}" title="${esc(t('crm_wait_title'))}">⏱ ${esc(txt)}</span>`;
+  };
   const stChip = (st) => `<span class="st st-${esc(STATUSES.includes(st) ? st : 'new')}">${esc(t('crm_st_' + (STATUSES.includes(st) ? st : 'new')))}</span>`;
   const contacts = (phone) => {
     const n = crmNormPhone(phone);
@@ -118,7 +136,7 @@ const B2BLeads = (() => {
     $('#leads').innerHTML = leads.length ? leads.map((l) => {
       const it = l.item || {};
       return `<div class="lead crm-lead" tabindex="0" role="button" data-lead="${esc(l.id)}" aria-label="${esc(t('crm_lead', { id: l.id }))}">
-        <div class="crm-row"><b>${esc(l.name)}</b><span class="crm-chips">${srcChip(l.source)}${stChip(l.status)}</span></div>
+        <div class="crm-row"><b>${esc(l.name)}</b><span class="crm-chips">${waitChip(l)}${srcChip(l.source)}${stChip(l.status)}</span></div>
         ${contacts(l.phone)}<br>
         <small>${esc(it.name || '')}${it.checkIn ? ' · ' + esc(fmtDate(it.checkIn)) : ''}${it.clientPrice != null ? ' · ' + esc(money(it.clientPrice, it.currency || 'AZN')) : ''}</small><br>
         <small class="muted">${l.client ? esc(l.client) + ' · ' : ''}${esc(t('crm_updated'))}: ${esc(when(l.updatedAt || l.createdAt))}</small>
@@ -145,6 +163,13 @@ const B2BLeads = (() => {
       leads = Array.isArray(data.leads) ? data.leads : [];
       counts = data.counts || {};
       render();
+      const maxId = leads.reduce((m, x) => Math.max(m, x.id), 0);
+      const key = `${scope}:${filter}`;
+      if (seenKey === key && maxId > seenMax) toast(t('crm_new_toast'));
+      seenMax = seenKey === key ? Math.max(maxId, seenMax) : maxId;
+      seenKey = key;
+      document.title = (counts.new ? `(${counts.new}) ` : '') + baseTitle;
+      document.dispatchEvent(new CustomEvent('leads:loaded', { detail: { leads, counts, scope } }));
       const m = /^#lead-(\d{1,15})$/.exec(location.hash);
       if (m && openId == null) openLead(Number(m[1]));
     } catch (err) {
@@ -162,7 +187,10 @@ const B2BLeads = (() => {
     const row = (k, v) => (v ? `<dt>${esc(t(k))}</dt><dd>${v}</dd>` : '');
     $('#leadModalBody').innerHTML = `<div class="crm-head"><h3 id="leadModalTitle">${esc(t('crm_lead', { id: l.id }))}</h3>${stChip(l.status)}</div>
       <p><b>${esc(l.name)}</b><br>${contacts(l.phone)}</p>
+      <div id="leadQuick" class="lq"></div>
       <dl>
+        ${row('crm_trip', Array.isArray(it.parts) ? it.parts.map((x) => `${{ flight: '✈️', hotel: '🏨', car: '🚗' }[x.kind] || ''} ${esc(x.label || '')} — <b>${esc(money(x.price, it.currency || 'AZN'))}</b><br><small class="muted">${esc(x.detail || '')}</small>`).join('<br>') : '')}
+        ${row('crm_context', l.type === 'trip' && l.context ? esc(l.context) : '')}
         ${row('crm_hotel', esc([it.name, it.destination].filter(Boolean).join(', ')))}
         ${row('crm_date', esc([it.checkIn ? fmtDate(it.checkIn) : '', it.nights ? t('nights_n', { n: it.nights }) : '', it.board || ''].filter(Boolean).join(' · ')))}
         ${row('crm_price', it.clientPrice != null ? esc(money(it.clientPrice, it.currency || 'AZN')) : '')}
@@ -188,6 +216,7 @@ const B2BLeads = (() => {
     $('#leadForm').addEventListener('submit', saveLead);
     $('#leadModal').classList.add('open');
     $('#leadStatus').focus();
+    document.dispatchEvent(new CustomEvent('lead:open', { detail: { lead: l, scope, me } }));
   }
 
   function closeLead() {
@@ -305,8 +334,28 @@ const B2BLeads = (() => {
     closeLead();
   }
 
+  // "Tez cavab": mesaj göndəriləndə Yeni → İşdə (səssiz; xəta olsa menecer əl ilə dəyişə bilər)
+  async function markInProgress(id) {
+    const l = leads.find((x) => x.id === id);
+    if (!l || l.status !== 'new') return;
+    try {
+      const r = await req('PATCH', `/api/b2b/leads/${encodeURIComponent(id)}${scope === 'site' ? '?scope=site' : ''}`, { status: 'in_progress' });
+      if (r && r.lead) Object.assign(l, r.lead);
+      const sel = $('#leadStatus'); if (sel && openId === id) sel.value = 'in_progress';
+      counts.new = Math.max(0, (counts.new || 0) - 1); counts.in_progress = (counts.in_progress || 0) + 1;
+      render();
+      document.title = (counts.new ? `(${counts.new}) ` : '') + baseTitle;
+      document.dispatchEvent(new CustomEvent('leads:loaded', { detail: { leads, counts, scope } }));
+    } catch (err) { onAuthError(err); }
+  }
+  const nextNew = (afterId) => leads.filter((x) => x.status === 'new' && x.id !== afterId).sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))[0] || null;
+
   bind();
-  return { load, reset, normPhone: crmNormPhone };
+  return {
+    load, reset, normPhone: crmNormPhone, open: (id) => { closeLead(); openLead(id); }, markInProgress, nextNew,
+    quoteUrl: (id) => `/api/b2b/leads/${encodeURIComponent(id)}/quote${scope === 'site' ? '?scope=site' : ''}`,
+    req: (m, p, b) => req(m, p, b),
+  };
 })();
 // applyI18n DOMContentLoaded-da işləyir; yeni data-i18n elementləri də ora daxildir
 if (document.readyState !== 'loading') applyI18n();
