@@ -61,3 +61,9 @@
 .lq-wa { background: #25d366; color: #fff; display: inline-flex; align-items: center; text-decoration: none; }
 .link-btn { background: none; border: 0; color: var(--primary); font-weight: 600; cursor: pointer; padding: 6px 0 0; font-size: 14px; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .link-btn { color: var(--gold-2); } :root:not([data-theme="light"]) .wait-warn, :root:not([data-theme="light"]) .inbox-bar.warn { background: #3a2a0c; color: #fcd34d; } :root:not([data-theme="light"]) .wait-late, :root:not([data-theme="light"]) .inbox-bar.late { background: #3b1111; color: #fca5a5; } }
+
+/* KPI xətti və follow-up zolağı */
+.inbox-bar.follow { background: #e0e7ff; color: #1e3a8a; }
+.lead-kpi { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .inbox-bar.follow { background: #1e2a4a; color: #c7d2fe; } }
+:root[data-theme="dark"] .inbox-bar.follow { background: #1e2a4a; color: #c7d2fe; }

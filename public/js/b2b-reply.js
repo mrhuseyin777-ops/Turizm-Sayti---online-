@@ -9,7 +9,8 @@ Object.assign(I18N.az, {
   lq_tpl_price: '💰 Qiymət', lq_tpl_info: '❓ Dəqiqləşdir', lq_tpl_call: '📞 Zəng edəcəm', lq_tpl_confirm: '✅ Təsdiq', lq_tpl_alt: '🔄 Alternativ',
   lq_send_wa: '💬 WhatsApp-da göndər', lq_copy: '📋 Kopyala', lq_copied: 'Mətn kopyalandı', lq_next: 'Növbəti yeni →', lq_auto: 'Göndərəndə status avtomatik «İşdə» olur.',
   lq_op_hint: 'Operator saytında axtarış tarix, gecə və nəfərlə açılır — otel adını orada filtrdə seçin.',
-  inbox_new: '🔔 {n} yeni müraciət cavab gözləyir', inbox_oldest: 'ən köhnəsi {m}', inbox_go: '⚡ Cavabla',
+  inbox_new: '🔔 {n} yeni müraciət cavab gözləyir', inbox_oldest: 'ən köhnəsi {m}', inbox_go: '⚡ Cavabla', follow_n: '⏰ {n} müraciət «İşdə» statusunda 24 saatdan çoxdur yenilənməyib', follow_go: 'Xatırlat',
+  kpi_today: 'Bu gün: {n} müraciət', kpi_resp: 'Orta reaksiya (7 gün): {t}', kpi_sold: 'Bu ay satış: {n} / {all} ({p}%)', kpi_none: '—',
   m_hi: 'Salam, {name}! 👋', m_from: '{agency} — {manager}.', m_dates: '📅 {date}, {nights} gecə · {pax}', m_board: '🍽 {board}', m_room: '🛏 {room}',
   m_price: '💰 Qiymət: {price}', m_total: '💰 Cəmi: {price}', m_valid: 'Qiymət bu gün üçün qüvvədədir, yerlər məhduddur. Bron edək? ✅',
   m_info: 'Müraciətinizi aldıq ✅ Dəqiq qiymət üçün yazın, zəhmət olmasa:\n• uşaqların yaşı (varsa)\n• otaq və qida istəyiniz\n• tarixlər dəyişə bilərmi?',
@@ -25,7 +26,8 @@ Object.assign(I18N.en, {
   lq_tpl_price: '💰 Price', lq_tpl_info: '❓ Clarify', lq_tpl_call: "📞 I'll call", lq_tpl_confirm: '✅ Confirm', lq_tpl_alt: '🔄 Alternative',
   lq_send_wa: '💬 Send via WhatsApp', lq_copy: '📋 Copy', lq_copied: 'Text copied', lq_next: 'Next new →', lq_auto: 'Status changes to “In progress” automatically when sent.',
   lq_op_hint: "The operator's search opens with dates, nights and guests — pick the hotel in its filter.",
-  inbox_new: '🔔 {n} new request(s) waiting for a reply', inbox_oldest: 'oldest {m}', inbox_go: '⚡ Reply',
+  inbox_new: '🔔 {n} new request(s) waiting for a reply', inbox_oldest: 'oldest {m}', inbox_go: '⚡ Reply', follow_n: '⏰ {n} lead(s) «In progress» not updated for over 24 h', follow_go: 'Follow up',
+  kpi_today: 'Today: {n} leads', kpi_resp: 'Avg. response (7 days): {t}', kpi_sold: 'Sold this month: {n} / {all} ({p}%)', kpi_none: '—',
   m_hi: 'Hello, {name}! 👋', m_from: '{agency} — {manager}.', m_dates: '📅 {date}, {nights} nights · {pax}', m_board: '🍽 {board}', m_room: '🛏 {room}',
   m_price: '💰 Price: {price}', m_total: '💰 Total: {price}', m_valid: 'The price is valid today, availability is limited. Shall we book? ✅',
   m_info: 'We received your request ✅ For an exact price, please tell us:\n• children ages (if any)\n• room and meal preferences\n• are the dates flexible?',
@@ -41,7 +43,8 @@ Object.assign(I18N.ru, {
   lq_tpl_price: '💰 Цена', lq_tpl_info: '❓ Уточнить', lq_tpl_call: '📞 Позвоню', lq_tpl_confirm: '✅ Подтверждение', lq_tpl_alt: '🔄 Альтернатива',
   lq_send_wa: '💬 Отправить в WhatsApp', lq_copy: '📋 Копировать', lq_copied: 'Текст скопирован', lq_next: 'Следующая новая →', lq_auto: 'При отправке статус автоматически станет «В работе».',
   lq_op_hint: 'Поиск оператора открывается с датами, ночами и туристами — выберите отель в фильтре.',
-  inbox_new: '🔔 Новых заявок без ответа: {n}', inbox_oldest: 'самая старая {m}', inbox_go: '⚡ Ответить',
+  inbox_new: '🔔 Новых заявок без ответа: {n}', inbox_oldest: 'самая старая {m}', inbox_go: '⚡ Ответить', follow_n: '⏰ {n} заявок «В работе» без обновления более 24 ч', follow_go: 'Напомнить',
+  kpi_today: 'Сегодня: {n} заявок', kpi_resp: 'Средняя реакция (7 дн.): {t}', kpi_sold: 'Продажи за месяц: {n} / {all} ({p}%)', kpi_none: '—',
   m_hi: 'Здравствуйте, {name}! 👋', m_from: '{agency} — {manager}.', m_dates: '📅 {date}, ночей: {nights} · {pax}', m_board: '🍽 {board}', m_room: '🛏 {room}',
   m_price: '💰 Цена: {price}', m_total: '💰 Итого: {price}', m_valid: 'Цена действует сегодня, мест мало. Бронируем? ✅',
   m_info: 'Мы получили вашу заявку ✅ Для точной цены напишите, пожалуйста:\n• возраст детей (если есть)\n• пожелания по номеру и питанию\n• можно ли сдвинуть даты?',
@@ -206,6 +209,42 @@ Object.assign(I18N.ru, {
     bar.innerHTML = `<span><b>${esc(t('inbox_new', { n }))}</b>${oldest ? ` · ${esc(t('inbox_oldest', { m: age }))}` : ''}</span>
       ${oldest ? `<button type="button" class="btn sm" data-inbox-open="${esc(oldest.id)}">${esc(t('inbox_go'))}</button>` : ''}`;
     void leads;
+  });
+
+  // ---------------------------------------------------------------- KPI + "24 saatdır yenilənməyib" xatırlatması
+  const ageText = (m) => (m < 60 ? t('crm_wait_m', { n: m }) : m < 1440 ? t('crm_wait_h', { n: Math.floor(m / 60) }) : t('crm_wait_d', { n: Math.floor(m / 1440) }));
+  document.addEventListener('leads:loaded', (e) => {
+    const { leads } = e.detail;
+    const now = Date.now();
+    const day0 = new Date(); day0.setHours(0, 0, 0, 0);
+    const month0 = new Date(day0); month0.setDate(1);
+    const ts = (x) => (x ? Date.parse(x) : NaN);
+    const today = leads.filter((l) => ts(l.createdAt) >= day0.getTime()).length;
+    // reaksiya: müraciətin gəlişi → ilk status dəyişikliyi (statusChangedAt) — son 7 gün
+    const resp = leads.filter((l) => l.status !== 'new' && ts(l.createdAt) >= now - 7 * 864e5 && ts(l.statusChangedAt) >= ts(l.createdAt))
+      .map((l) => (ts(l.statusChangedAt) - ts(l.createdAt)) / 60000);
+    const avg = resp.length ? Math.round(resp.reduce((a, b) => a + b, 0) / resp.length) : null;
+    const monthLeads = leads.filter((l) => ts(l.createdAt) >= month0.getTime());
+    const sold = monthLeads.filter((l) => l.status === 'sold').length;
+    const kpi = $('#leadKpi');
+    if (kpi) {
+      kpi.hidden = !leads.length;
+      kpi.innerHTML = [
+        `📥 ${esc(t('kpi_today', { n: today }))}`,
+        `⏱ ${esc(t('kpi_resp', { t: avg == null ? t('kpi_none') : ageText(avg) }))}`,
+        `✅ ${esc(t('kpi_sold', { n: sold, all: monthLeads.length, p: monthLeads.length ? Math.round((sold / monthLeads.length) * 100) : 0 }))}`,
+      ].map((x) => `<span>${x}</span>`).join('');
+    }
+    const stale = leads.filter((l) => l.status === 'in_progress' && now - ts(l.updatedAt || l.statusChangedAt || l.createdAt) > 864e5)
+      .sort((a, b) => ts(a.updatedAt) - ts(b.updatedAt));
+    const fb = $('#followBar');
+    if (fb) {
+      fb.hidden = !stale.length;
+      if (stale.length) {
+        fb.innerHTML = `<span><b>${esc(t('follow_n', { n: stale.length }))}</b></span>
+          <button type="button" class="btn sm" data-inbox-open="${esc(stale[0].id)}">${esc(t('follow_go'))}</button>`;
+      }
+    }
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-inbox-open]');

@@ -71,3 +71,44 @@ test('Səyahət müraciəti: qiymət serverdə hesablanır, yalnız plandakı va
   assert.strictEqual(l.item.clientPrice, d.total);
   assert.deepStrictEqual(l.item.parts.map((x) => x.kind), ['flight', 'hotel', 'car']);
 });
+
+test('Transfer: reysə uyğun saatlar, cəm qiymətə daxil, daxili istiqamətdə Bakıdan', async () => {
+  const { plan, resolveSelection } = require('../src/trip');
+  const q = { destinationId: 'kemer', checkIn: future(40), nights: '7', adults: '2', parts: 'flight,hotel,transfer' };
+  const p = await plan(q);
+  assert.ok(p.transfer.available);
+  const prices = p.transfer.options.map((o) => o.price);
+  assert.deepStrictEqual(prices, [...prices].sort((a, b) => a - b));
+  for (const o of p.transfer.options) assert.strictEqual(o.price, o.priceThere + o.priceBack);
+  const f = p.flight.options[0];
+  assert.ok(`${p.transfer.there.date}T${p.transfer.there.time}` > f.outbound.arr, 'transfer reys enəndən sonra');
+  assert.ok(`${p.transfer.back.date}T${p.transfer.back.time}` < f.inbound.dep, 'qayıdış transferi reysdən əvvəl');
+  assert.strictEqual(p.cheapestTotal, f.price + p.hotel.options[0].price + p.transfer.options[0].price);
+  assert.ok(!p.car, 'avtomobil istənməyib');
+  const sel = await resolveSelection({ query: q, flightId: f.id, hotelId: p.hotel.options[0].id, transferId: p.transfer.options[0].id });
+  assert.ok(sel.item.parts.some((x) => x.kind === 'transfer'));
+  assert.strictEqual(sel.item.clientPrice, p.cheapestTotal);
+  // daxili istiqamət: reys yoxdur → transfer Bakıdan
+  const d = await plan({ destinationId: 'qabala', checkIn: future(20), nights: '2', adults: '2', parts: 'hotel,transfer' });
+  assert.ok(d.transfer.available);
+  assert.match(d.transfer.from, /Bakı/);
+});
+
+test('Yaxın tarixlər: ±3 gün, keçmiş günlər yox, ən ucuz işarələnir', async (t) => {
+  const { dateOptions } = require('../src/trip');
+  const r = await dateOptions({ destinationId: 'antalya', checkIn: future(40), nights: '7', adults: '2' });
+  assert.strictEqual(r.checkIn, future(40));
+  assert.strictEqual(r.days.length, 7);
+  const priced = r.days.filter((d) => d.total != null);
+  assert.strictEqual(r.days.filter((d) => d.cheapest).length, 1);
+  assert.strictEqual(r.days.find((d) => d.cheapest).total, Math.min(...priced.map((d) => d.total)));
+  const near = await dateOptions({ destinationId: 'antalya', checkIn: future(1), nights: '3', adults: '2', parts: 'hotel' });
+  assert.ok(near.days.every((d) => d.checkIn >= future(0)), 'keçmiş tarix yoxdur');
+  // HTTP: yanlış sorğu → 400
+  const { startServer } = require('./_helpers');
+  const srv = await startServer(require('../server'));
+  t.after(() => srv.close());
+  assert.strictEqual((await fetch(`${srv.base}/api/trip/dates?destinationId=yox&checkIn=${future(10)}&nights=7`)).status, 400);
+  const ok = await fetch(`${srv.base}/api/trip/dates?destinationId=antalya&checkIn=${future(30)}&nights=7&adults=2&parts=hotel`);
+  assert.strictEqual(ok.status, 200);
+});

@@ -1,6 +1,7 @@
 // "Səyahət qur" (B2C): bir axtarışda aviabilet + otel + avtomobil, bir müraciətlə bron.
 //
-// GET  /api/trip/plan?destinationId&checkIn&nights&adults&childAges&from=GYD&parts=flight,hotel,car
+// GET  /api/trip/plan?destinationId&checkIn&nights&adults&childAges&from=GYD&parts=flight,hotel,car,transfer
+// GET  /api/trip/dates?... → eyni paket gediş ±3 gün ("yaxın tarixlərdə daha ucuz")
 //   → hər hissə üçün ən ucuzdan sıralanmış variantlar (default seçim = ən ucuz) və cəmi.
 //   Avtomobil reysə uyğunlaşdırılır: hava limanında, reys enəndən 1 saat sonra götürülür, qayıdış reysindən
 //   2 saat əvvəl qaytarılır. Reys yoxdursa (daxili istiqamət və ya hava limanı yoxdur) — otelə giriş/çıxış saatı.
@@ -9,10 +10,11 @@
 //   qiymətlər klientdən götürülmür. Müraciət "Sayt müraciətləri" bölməsinə düşür (type = 'trip').
 const { search } = require('./search');
 const { searchFlights } = require('./flights/search');
-const { searchRentals } = require('./cars/search');
+const { searchRentals, searchTransfers } = require('./cars/search');
 const { destinations } = require('./data/catalog');
 const { providers } = require('./providers');
 const { getAirport } = require('./flights/airports');
+const { pointById, points } = require('./cars/locations');
 
 class TripError extends Error {
   constructor(message) { super(message); this.name = 'TripError'; this.status = 400; }
@@ -24,8 +26,8 @@ const DEST_AIRPORT = {
   antalya: 'AYT', alanya: 'AYT', kemer: 'AYT', side: 'AYT', istanbul: 'IST', dubai: 'DXB', sharm: 'SSH',
   batumi: 'BUS', tbilisi: 'TBS', maldives: 'MLE', qabala: 'GBB', lankaran: 'LLK',
 };
-const PARTS = ['flight', 'hotel', 'car'];
-const LIMIT = { flight: 6, hotel: 8, car: 6 };
+const PARTS = ['flight', 'hotel', 'car', 'transfer'];
+const LIMIT = { flight: 6, hotel: 8, car: 6, transfer: 5 };
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const AIRPORT_RE = /^[A-Z]{3}$/;
 
@@ -49,7 +51,7 @@ function parseTripQuery(raw = {}) {
   if (childAges.some((a) => !Number.isInteger(a) || a < 0 || a > 17)) fail('Uşaq yaşı 0–17 olmalıdır');
   const from = String(r.from || 'GYD').toUpperCase();
   if (!AIRPORT_RE.test(from) || !getAirport(from)) fail('Uçuş şəhəri tanınmadı');
-  const parts = (typeof r.parts === 'string' ? r.parts.split(',') : PARTS).filter((p) => PARTS.includes(p));
+  const parts = (typeof r.parts === 'string' ? r.parts.split(',') : ['flight', 'hotel', 'car']).filter((p) => PARTS.includes(p));
   if (!parts.length) fail('Ən azı bir xidmət seçin (bilet, otel və ya avtomobil)');
   return {
     destinationId: dest.id, destination: dest.name, country: dest.country, region: dest.region,
@@ -158,6 +160,51 @@ async function carPart(q, flight) {
   return { available: options.length > 0, reason: options.length ? null : 'no_results', pickup: { ...pickup, place: point }, dropoff: { ...dropoff, place: point }, options };
 }
 
+// Transfer: hava limanı → otel (gəliş) və otel → hava limanı (qayıdış), eyni sinif. Reys varsa onun saatlarına
+// uyğun (enəndən 30 dəq sonra; uçuşdan 3 saat əvvəl), yoxdursa otelə giriş/çıxış saatı.
+async function transferPart(q, flight) {
+  const f = flight && flight.available ? flight.options[0] : null;
+  const there = f ? shiftLocal(f.outbound.arr, 30) : { date: q.checkIn, time: '14:00' };
+  const back = f ? shiftLocal(f.inbound.dep, -180) : { date: q.checkOut, time: '10:00' };
+  const pax = Math.min(16, q.adults + q.childAges.length);
+  // Başlanğıc: istiqamətin hava limanı (reysin endiyi); hava limanı yoxdursa (daxili) — uçuş şəhəri (Bakı və s.)
+  const code = DEST_AIRPORT[q.destinationId];
+  const fromCity = { GYD: 'baku-city', GNJ: 'naftalan-city' }[q.from];
+  const serving = (points.find((p) => p.type === 'airport' && (p.serves || []).includes(q.destinationId)) || {}).id;
+  const apt = code && pointById[`${code.toLowerCase()}-apt`] ? `${code.toLowerCase()}-apt` : serving;
+  // Daxili istiqamət və reys yoxdur → uçuş şəhərindən maşınla (məs. Bakı → Şəki / Qəbələ)
+  const start = q.region === 'domestic' && !f ? fromCity : apt;
+  const end = pointById[`${q.destinationId}-city`] ? `${q.destinationId}-city` : null;
+  if (!start || !end) return { available: false, reason: 'no_location' };
+  let a;
+  let b;
+  try {
+    [a, b] = await Promise.all([
+      searchTransfers({ from: start, to: end, date: there.date, time: there.time, pax: String(pax) }),
+      searchTransfers({ from: end, to: start, date: back.date, time: back.time, pax: String(pax) }),
+    ]);
+  } catch {
+    return { available: false, reason: 'no_location' };
+  }
+  const backBy = new Map((b.groups || []).map((g) => [g.classId, g]));
+  const options = [];
+  for (const g of a.groups || []) {
+    const r = backBy.get(g.classId);
+    if (!g.best || !r || !r.best) continue;
+    options.push({
+      id: g.classId, label: g.label, example: g.example, capacity: g.capacity, bags: g.bags, vip: !!g.vip, recommended: !!g.recommended,
+      company: g.best.companyName, companyBack: r.best.companyName, meetGreet: !!g.best.meetGreet, freeCancelHours: g.best.freeCancelHours,
+      priceThere: g.best.price, priceBack: r.best.price, price: g.best.price + r.best.price, currency: 'AZN',
+    });
+  }
+  options.sort((x, y) => x.price - y.price);
+  return {
+    available: options.length > 0, reason: options.length ? null : 'no_results',
+    from: a.query.from ? a.query.from.name : null, to: a.query.to ? a.query.to.name : null, km: a.km, durationMin: a.durationMin,
+    there, back, options: options.slice(0, LIMIT.transfer),
+  };
+}
+
 async function plan(raw) {
   const q = parseTripQuery(raw);
   const want = (p) => q.parts.includes(p);
@@ -167,16 +214,21 @@ async function plan(raw) {
     throw e;
   });
   const [flight, hotel] = await Promise.all([
-    want('flight') || want('car') ? safe(() => flightPart(q)) : null,
+    want('flight') ? safe(() => flightPart(q)) : null,
     want('hotel') ? safe(() => hotelPart(q)) : null,
   ]);
-  const car = want('car') ? await safe(() => carPart(q, flight)) : null;
+  // Avtomobil və transfer yalnız alınan reysin saatlarına uyğunlaşır (reys alınmırsa — otel saatları)
+  const [car, transfer] = await Promise.all([
+    want('car') ? safe(() => carPart(q, flight)) : null,
+    want('transfer') ? safe(() => transferPart(q, flight)) : null,
+  ]);
   const out = { query: publicQuery(q), demo: true };
   if (want('flight')) out.flight = flight;
   if (want('hotel')) out.hotel = hotel;
   if (want('car')) out.car = car;
+  if (want('transfer')) out.transfer = transfer;
   const first = (p) => (p && p.available ? p.options[0].price : 0);
-  out.cheapestTotal = first(out.flight) + first(out.hotel) + first(out.car);
+  out.cheapestTotal = first(out.flight) + first(out.hotel) + first(out.car) + first(out.transfer);
   out.currency = 'AZN';
   // Xəbərdarlıqlar: reys gecə enirsə (otelə giriş növbəti gün) və s.
   out.notes = [];
@@ -202,7 +254,8 @@ async function resolveSelection(body) {
   const flight = pick('flight', b.flightId);
   const hotel = pick('hotel', b.hotelId);
   const car = pick('car', b.carId);
-  if (!flight && !hotel && !car) fail('Ən azı bir xidmət seçin');
+  const transfer = pick('transfer', b.transferId);
+  if (!flight && !hotel && !car && !transfer) fail('Ən azı bir xidmət seçin');
   const q = p.query;
   const parts = [];
   if (flight) {
@@ -225,6 +278,14 @@ async function resolveSelection(body) {
       label: `${car.model} (${car.category})`, detail: `${car.company} · ${cp.pickup.date} ${cp.pickup.time} → ${cp.dropoff.date} ${cp.dropoff.time} · ${cp.pickup.place || ''}`,
     });
   }
+  if (transfer) {
+    const tp = p.transfer;
+    parts.push({
+      kind: 'transfer', price: transfer.price,
+      label: `${transfer.label} (${transfer.capacity} yer) · ${tp.from || ''} ⇄ ${tp.to || ''}`,
+      detail: `${transfer.company} · gəliş ${tp.there.date} ${tp.there.time} (${transfer.priceThere} ₼) · qayıdış ${tp.back.date} ${tp.back.time} (${transfer.priceBack} ₼)`,
+    });
+  }
   const total = parts.reduce((s, x) => s + x.price, 0);
   const pax = `${q.adults}+${q.childAges ? q.childAges.split(',').filter(Boolean).length : 0}`;
   const item = {
@@ -232,9 +293,31 @@ async function resolveSelection(body) {
     board: hotel ? hotel.board : '', clientPrice: total, currency: 'AZN', providerName: hotel ? hotel.operator : '', parts, pax, from: q.from,
     hotelId: hotel ? hotel.hotelId : null,
   };
-  const icons = { flight: '✈️', hotel: '🏨', car: '🚗' };
+  const icons = { flight: '✈️', hotel: '🏨', car: '🚗', transfer: '🚐' };
   const context = `${parts.map((x) => icons[x.kind]).join('')} ${q.destination} · ${q.checkIn} · ${q.nights} gecə · ${pax}`.slice(0, 300);
   return { item, context, total };
 }
 
-module.exports = { plan, parseTripQuery, resolveSelection, TripError, DEST_AIRPORT };
+// "Yaxın tarixlərdə daha ucuz": eyni paket gediş ±3 gün üçün (keçmiş günlər atılır). Yalnız bütün seçilmiş
+// hissələr mövcud olan tarixlər; cəm hər hissənin ən ucuz variantıdır.
+async function dateOptions(raw) {
+  const q = parseTripQuery(raw);
+  const days = [];
+  for (let d = -3; d <= 3; d++) {
+    const ci = addDays(q.checkIn, d);
+    if (ci < todayIso()) continue;
+    days.push(ci);
+  }
+  const res = await Promise.all(days.map(async (ci) => {
+    try {
+      const p = await plan({ ...raw, checkIn: ci });
+      const ok = q.parts.every((part) => p[part] && p[part].available);
+      return ok ? { checkIn: ci, total: p.cheapestTotal } : { checkIn: ci, total: null };
+    } catch { return { checkIn: ci, total: null }; }
+  }));
+  const priced = res.filter((x) => x.total != null);
+  const min = priced.length ? Math.min(...priced.map((x) => x.total)) : null;
+  return { checkIn: q.checkIn, days: res.map((x) => ({ ...x, cheapest: x.total != null && x.total === min })) };
+}
+
+module.exports = { plan, dateOptions, parseTripQuery, resolveSelection, TripError, DEST_AIRPORT };
