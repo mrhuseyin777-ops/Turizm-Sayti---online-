@@ -156,6 +156,26 @@ async function createLead(body, { selections: selStore, leads: leadStore, widget
   return saveLead(lead, leadStore);
 }
 
+// "Səyahət qur" müraciəti (bilet + otel + avtomobil): plan və qiymətlər SERVERDƏ (src/trip.js) yenidən hesablanır
+async function createTripLead(body, { leads: leadStore } = {}) {
+  const b = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
+  const { name, phone, note } = validateContact(b);
+  const { resolveSelection, TripError } = require('./trip');
+  let sel;
+  try {
+    sel = await resolveSelection(b);
+  } catch (e) {
+    if (e instanceof TripError) throw new InputError(e.message);
+    if (e && e.name === 'QueryError') throw new InputError(e.message);
+    throw e;
+  }
+  const lead = {
+    type: 'trip', name, phone, note, offerId: sel.item.parts.find((x) => x.kind === 'hotel')?.offerId || null,
+    context: sel.context, item: sel.item, createdAt: new Date().toISOString(),
+  };
+  return saveLead(lead, leadStore);
+}
+
 // ---------------- Müştərinin status səhifəsi ----------------
 // Şəxsi məlumat maskalanır: ad — hər sözün ilk hərfi, telefon — yalnız son 2 rəqəm.
 const maskPersonName = (n) => String(n || '').split(/\s+/).filter(Boolean).map((w) => `${[...w][0]}***`).join(' ');
@@ -267,6 +287,7 @@ async function updateLeadForAgency(agencyId, rawId, body, { by, leads: leadStore
 // B2C-dən agentlik seçilmədən gələn müraciətlər (offer/callback). item serverdə təklif id-sindən qurulur
 // (qiymətsiz — menecer dəqiqləşdirir); geri zəng üçün kontekst ("Antalya · 16.12 · 2+1") ad kimi göstərilir.
 function withSiteItem(l) {
+  if (l.type === 'trip') return { ...l, source: 'trip' };
   if (l.item) return l;
   let item = null;
   if (l.offerId) {
@@ -427,7 +448,7 @@ function publicSelection(sel) {
 }
 
 module.exports = {
-  InputError, LIMITS, SEL_QUERY_KEYS, LEAD_STATUSES, MANAGER_NOTE_MAX, resolveOffersBySearch, createLead, leadsForAgency, leadCountsForAgency,
+  InputError, LIMITS, SEL_QUERY_KEYS, LEAD_STATUSES, MANAGER_NOTE_MAX, resolveOffersBySearch, createLead, createTripLead, leadsForAgency, leadCountsForAgency,
   updateLeadForAgency, siteLeads, siteLeadCounts, updateSiteLead, createSelection, getSelectionRecord, publicSelection,
   validateContact, saveLead, newStatusToken, hashToken, STATUS_TOKEN_RE, leadStatusByToken, offerSummary, resolveOfferItem, maskPersonName, maskPersonPhone,
 };

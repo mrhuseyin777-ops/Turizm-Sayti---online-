@@ -487,3 +487,17 @@ test('sayt müraciətləri (DB): yalnız agentliksiz offer/callback; updateSite 
   assert.strictEqual((await siteLeads({ status: 'sold' })).filter((l) => l.id === off.id).length, 1);
   assert.strictEqual(await updateSiteLead(String(agLead.id), { status: 'sold' }), null, 'agentlik müraciəti sayt yolu ilə dəyişmir');
 });
+
+test('007 (DB): "trip" müraciəti saxlanılır (item jsonb, kontekst) və sayt müraciətlərində görünür', async () => {
+  const { createTripLead, siteLeads } = require('../src/leads');
+  const { plan } = require('../src/trip');
+  const query = { destinationId: 'antalya', checkIn: future(50), nights: '5', adults: '2', parts: 'flight,hotel' };
+  const p = await plan(query);
+  const l = await createTripLead({ query, flightId: p.flight.options[0].id, hotelId: p.hotel.options[0].id, name: 'Trip DB', phone: '+994501119988' });
+  assert.strictEqual(l.type, 'trip');
+  assert.strictEqual(l.item.clientPrice, p.flight.options[0].price + p.hotel.options[0].price);
+  const row = (await siteLeads()).find((x) => x.id === l.id);
+  assert.ok(row && row.source === 'trip' && row.item.parts.length === 2 && /Antalya/.test(row.context));
+  const [chk] = await sql("SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname = 'leads_type_check' AND connamespace = $1::regnamespace", [SCHEMA]);
+  assert.match(chk.d, /trip/);
+});

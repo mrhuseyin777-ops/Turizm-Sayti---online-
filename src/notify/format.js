@@ -19,6 +19,7 @@ const KIND_TITLE = {
   marketplace: 'BookingBazzar marketplace (B2C)',
   callback: '«Sizə zəng edək»',
   offer: 'Tur/otel müraciəti',
+  trip: 'Səyahət paketi (bilet + otel + avtomobil)',
   flight: 'Aviabilet müraciəti',
   car: 'Avtomobil müraciəti',
   test: 'Test mesajı',
@@ -72,6 +73,12 @@ function leadFields(kind, r) {
   } else if (kind === 'callback') {
     f.push(['⏰ Zəng vaxtı', TIME_LABEL[r.preferredTime] || '']);
     f.push(['📍 İstiqamət', r.context]);
+  } else if (kind === 'trip') {
+    const it = r.item || {};
+    const icon = { flight: '✈️ Reys', hotel: '🏨 Otel', car: '🚗 Avtomobil' };
+    f.push(['📍 İstiqamət', [it.destination, fmtDate(it.checkIn), it.nights ? `${it.nights} gecə` : '', it.pax ? `${it.pax} nəfər` : ''].filter(Boolean).join(' · ')]);
+    for (const p of Array.isArray(it.parts) ? it.parts.slice(0, 3) : []) f.push([icon[p.kind] || p.kind, `${p.label || ''} — ${money(p.price, it.currency)}`]);
+    f.push(['💰 Cəmi', money(it.clientPrice, it.currency)]);
   } else if (kind === 'offer') {
     const o = describeOfferId(r.offerId);
     f.push(['🏨 Otel', [o.hotel, o.destination].filter(Boolean).join(', ')]);

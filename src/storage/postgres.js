@@ -128,6 +128,7 @@ function createRepos(pool) {
       statusChangedBy: r.status_changed_by ?? null, updatedAt: iso(r.updated_at || r.created_at), clientId: r.client_id ?? null,
     };
     if (r.type === 'callback') { l.preferredTime = r.preferred_time; l.context = r.context; }
+    if (r.type === 'trip') { l.context = r.context; l.item = r.item; }
     if (r.type === 'selection') {
       Object.assign(l, { selectionId: r.selection_id, agencyId: r.agency_id, agency: r.agency_name, manager: r.manager, client: r.client, item: r.item });
     }

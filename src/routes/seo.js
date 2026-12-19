@@ -9,7 +9,7 @@ const express = require('express');
 const router = express.Router();
 
 // Axtarış sistemlərinə açıq səhifələr (B2B, paylaşılan seçim linkləri, demo səhifə və API daxil deyil)
-const PUBLIC_PAGES = ['/', '/flights.html', '/cars.html', '/how.html', '/privacy.html', '/terms.html'];
+const PUBLIC_PAGES = ['/', '/trip.html', '/flights.html', '/cars.html', '/how.html', '/privacy.html', '/terms.html'];
 const DISALLOW = ['/api/', '/b2b', '/s/', '/s.html', '/gallery-demo.html'];
 
 function publicBaseUrl() {

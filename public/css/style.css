@@ -680,3 +680,11 @@ body.has-cmp .help-panel { bottom: 144px; }
 :root[data-theme="dark"] .logo-light { display: none; }
 :root[data-theme="dark"] .logo-dark { display: block; }
 @media (max-width: 520px) { .logo-img { height: 38px; } }
+
+/* "Səyahət qur" naviqasiya linki və ana səhifə banneri */
+.nav .nav-trip { font-weight: 700; color: var(--gold-3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nav .nav-trip { color: var(--gold-2); } }
+:root[data-theme="dark"] .nav .nav-trip { color: var(--gold-2); }
+.trip-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 18px 0 0; padding: 14px 18px; border-radius: var(--radius); background: linear-gradient(135deg, #0b1d39, #163a6b); color: #fff; border: 1px solid rgba(233, 196, 106, .35); }
+.trip-cta b { font-size: 17px; }
+.trip-cta p { margin: 2px 0 0; color: #cdd6e6; font-size: 14px; }
