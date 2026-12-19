@@ -1,9 +1,9 @@
 // Brend və əsas parametrlər — ad dəyişəndə yalnız burada dəyişmək kifayətdir.
 module.exports = {
   brand: {
-    name: 'TurTap',
+    name: 'BookingBazzar',
     slogan: 'Bütün tur operatorları bir axtarışda — ən ucuzdan bahalıya.',
-    domain: 'turtap.az', // hələ alınmayıb, nümunədir
+    domain: 'bookingbazzar.com', // hələ qeydiyyatdan keçməyib (29.11.2026 boş idi) — tez alınmalıdır
   },
   // Operator məzənnəsi: Azərbaycan operatorları (SAMO-tour) xarici turları adətən USD ilə qiymətləndirir
   // və "Gündəlik məzənnə DD.MM.YYYY USD/AZN X" göstərir. DEMO dəyər.
@@ -40,6 +40,17 @@ module.exports = {
     { maxAge: 17, hotel: 1, flight: 1 }, // 12+: böyük kimi
   ],
   defaultChildAge: 7,
+  // Reytinq sözləri (öz şkalamız, 1–10): ən yüksək həddən aşağıya yoxlanılır. Mətnlər UI-da i18n (rw_<key>).
+  // Reytinq və rəy sayı hələ DEMO-dur (real rəy mənbəyi qoşulmayıb) — UI-da "DEMO" işarəsi ilə göstərilir.
+  ratingWords: [
+    { min: 9, key: 'superb' }, // Möhtəşəm
+    { min: 8.5, key: 'excellent' }, // Əla
+    { min: 8, key: 'very_good' }, // Çox yaxşı
+    { min: 7, key: 'good' }, // Yaxşı
+  ],
   // Operator qiymətlərinin yaddaş keşi (dəq). "Yenilə" düyməsi keşi keçir.
   priceCacheMinutes: 30,
+  // Müştəri dəstəyi ("💬 Kömək lazımdır?" paneli). PLACEHOLDER: real nömrələr hələ yoxdur.
+  // null olan seçim UI-da gizlənir (yalnız "Sizə zəng edək" forması qalır). Format: "+994XXXXXXXXX".
+  support: { phone: null, whatsapp: null },
 };

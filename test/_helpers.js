@@ -13,8 +13,8 @@ async function startServer(app) {
 // Yaddaşda (fayla yazmadan) agentlik + istifadəçi yarat
 async function createAccount({ agency, username, password = 'Test-Parol-Uzun-2026', displayName = 'Menecer', role = 'admin' }) {
   const store = getStore();
-  const ag = store.findAgencyByName(agency) || store.createAgency(agency, { persist: false });
-  const user = store.createUser({ agencyId: ag.id, username, displayName, role, passwordHash: await hashPassword(password) }, { persist: false });
+  const ag = (await store.findAgencyByName(agency)) || (await store.createAgency(agency, { persist: false }));
+  const user = await store.createUser({ agencyId: ag.id, username, displayName, role, passwordHash: await hashPassword(password) }, { persist: false });
   return { agency: ag, user, password };
 }
 
@@ -23,7 +23,7 @@ async function login(base, username, password, headers = {}) {
   const res = await fetch(`${base}/api/b2b/login`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify({ username, password }) });
   const body = await res.json();
   const setCookie = res.headers.getSetCookie ? res.headers.getSetCookie() : [res.headers.get('set-cookie')];
-  const cookie = (setCookie.find((c) => c && c.includes('turtap_sid=')) || '').split(';')[0];
+  const cookie = (setCookie.find((c) => c && c.includes('bookingbazzar_sid=')) || '').split(';')[0];
   return { res, body, cookie, csrf: body.csrfToken, setCookie };
 }
 

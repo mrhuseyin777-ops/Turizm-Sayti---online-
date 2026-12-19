@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1d39">
+  <title>BookingBazzar — səyahətini qur: bilet + otel + avtomobil</title>
+  <meta name="description" content="Aviabilet, otel və avtomobili bir axtarışda seçin: ən ucuz variantlar avtomatik birləşdirilir, bir müraciətlə bron edin.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BookingBazzar">
+  <meta property="og:title" content="BookingBazzar — səyahətini qur">
+  <meta property="og:description" content="Aviabilet, otel və avtomobil — bir axtarış, bir müraciət.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/trip.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="/" aria-label="BookingBazzar — ana səhifə"><img class="logo-img logo-light" src="/img/logo.svg" alt="BookingBazzar" width="402" height="80"><img class="logo-img logo-dark" src="/img/logo-dark.svg" alt="" aria-hidden="true" width="402" height="80"></a>
+      <nav class="nav">
+        <a href="/trip.html" class="active nav-trip" data-i18n="nav_trip">🧳 Səyahət qur</a>
+        <a href="/" class="hide-sm" data-i18n="nav_search">Axtarış</a>
+        <a href="/flights.html" class="hide-sm" data-i18n="nav_flights">Aviabilet</a>
+        <a href="/cars.html" class="hide-sm" data-i18n="nav_cars">Avtomobil</a>
+        <a href="/b2b" class="hide-sm" data-i18n="nav_b2b">Agentliklər üçün (B2B)</a>
+        <select id="lang" aria-label="Dil"><option value="az">AZ</option><option value="en">EN</option><option value="ru">RU</option></select>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero trip-hero">
+    <div class="container">
+      <h1 data-i18n="trip_hero_title">Bütün səyahət — bir yerdə</h1>
+      <p data-i18n="trip_hero_sub"></p>
+      <div class="steps">
+        <span><b>1</b><i data-i18n="trip_step1"></i></span>
+        <span><b>2</b><i data-i18n="trip_step2"></i></span>
+        <span><b>3</b><i data-i18n="trip_step3"></i></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <form class="search-card trip-card" id="tripForm" autocomplete="off">
+      <div class="trip-parts" role="group" aria-label="Xidmətlər">
+        <label class="part-chip"><input type="checkbox" name="part" value="flight" checked><span>✈️ <i data-i18n="trip_p_flight"></i></span></label>
+        <label class="part-chip"><input type="checkbox" name="part" value="hotel" checked><span>🏨 <i data-i18n="trip_p_hotel"></i></span></label>
+        <label class="part-chip"><input type="checkbox" name="part" value="car" checked><span>🚗 <i data-i18n="trip_p_car"></i></span></label>
+      </div>
+      <div class="trip-fields">
+        <div class="field"><label for="from" data-i18n="trip_from"></label>
+          <select id="from"><option value="GYD">Bakı (GYD)</option><option value="NAJ">Naxçıvan (NAJ)</option><option value="GNJ">Gəncə (GNJ)</option></select></div>
+        <div class="field f-dest"><label for="dest" data-i18n="trip_to"></label><input id="dest" required data-i18n-ph="trip_to_ph"></div>
+        <div class="field"><label for="checkIn" data-i18n="trip_date"></label><input id="checkIn" type="date" required></div>
+        <div class="field"><label for="nights" data-i18n="trip_nights"></label><select id="nights"></select></div>
+        <div class="field"><label for="adults" data-i18n="trip_adults"></label><select id="adults"></select></div>
+        <div class="field"><label for="children" data-i18n="trip_children"></label><select id="children"></select></div>
+        <button class="btn" type="submit" data-i18n="trip_go">Səyahəti qur</button>
+      </div>
+      <div class="child-ages" id="childAges" hidden></div>
+      <div class="form-err" id="formErr" hidden></div>
+    </form>
+
+    <div id="tripOut" class="trip-out" hidden>
+      <div class="trip-main">
+        <div id="tripNotes"></div>
+        <section class="trip-sec" id="secFlight" hidden></section>
+        <section class="trip-sec" id="secHotel" hidden></section>
+        <section class="trip-sec" id="secCar" hidden></section>
+      </div>
+      <aside class="trip-sum" id="tripSum" aria-live="polite"></aside>
+    </div>
+    <div id="tripEmpty" class="trip-intro">
+      <div><b>✈️ + 🏨 + 🚗</b><p data-i18n="trip_intro1"></p></div>
+      <div><b>🏆</b><p data-i18n="trip_intro2"></p></div>
+      <div><b>📞</b><p data-i18n="trip_intro3"></p></div>
+    </div>
+    <div class="demo-note" data-i18n="trip_demo"></div>
+  </div>
+
+  <div class="modal-bg" id="modal"><div class="modal" id="modalBody" role="dialog" aria-modal="true"></div></div>
+
+  <footer><div class="container">© <span id="year"></span> BookingBazzar<nav class="foot-links" aria-label="Hüquqi məlumat"><a href="/privacy.html" data-i18n="ft_privacy">Məxfilik siyasəti</a><span aria-hidden="true"> · </span><a href="/terms.html" data-i18n="ft_terms">İstifadə şərtləri</a><span aria-hidden="true"> · </span><a href="/how.html" data-i18n="how_link">Necə işləyirik</a></nav></div></footer>
+  <script src="/js/errors.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/trip.js"></script>
+</body>
+</html>

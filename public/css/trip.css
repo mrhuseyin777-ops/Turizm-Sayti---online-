@@ -1,0 +1,91 @@
+/* "Səyahət qur" — bilet + otel + avtomobil bir səhifədə */
+.trip-hero h1 { margin-bottom: 6px; }
+.trip-card { display: grid; gap: 12px; }
+.trip-parts { display: flex; gap: 8px; flex-wrap: wrap; }
+.part-chip { position: relative; cursor: pointer; }
+.part-chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.part-chip span { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 14px; }
+.part-chip span i { font-style: normal; }
+.part-chip input:checked + span { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.part-chip input:focus-visible + span { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+.trip-fields { display: grid; grid-template-columns: 1fr 2fr 1.2fr .7fr .7fr .7fr auto; gap: 10px; align-items: end; }
+.child-ages { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 14px; }
+.child-ages select { height: 36px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); padding: 0 6px; }
+.form-err { color: #b91c1c; font-size: 14px; }
+
+.trip-intro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 10px; }
+.trip-intro > div { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.trip-intro b { font-size: 22px; }
+.trip-intro p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
+.trip-out { display: grid; grid-template-columns: 1fr 320px; gap: 18px; margin: 22px 0 10px; align-items: start; }
+.trip-main { display: grid; gap: 16px; min-width: 0; }
+.trip-loading { display: flex; align-items: center; gap: 10px; padding: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.spin { width: 18px; height: 18px; border: 3px solid var(--border); border-top-color: var(--gold-2); border-radius: 50%; animation: trip-spin .8s linear infinite; }
+@keyframes trip-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+.trip-note { background: var(--warn-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+
+.trip-sec { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.sec-head h2 { font-size: 18px; margin: 0; }
+.sec-note { font-size: 14px; margin: 0 0 8px; }
+.opts { display: grid; gap: 8px; }
+.opt { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 12px; border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer; background: var(--surface); transition: border-color .15s; }
+.opt:hover { border-color: var(--gold-2); }
+.opt:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+.opt.sel { border-color: var(--gold-3); background: var(--primary-soft); }
+.opt-main { min-width: 0; }
+.opt-title { font-weight: 700; margin-bottom: 4px; overflow-wrap: anywhere; }
+.opt-meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+.opt-price { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; text-align: right; white-space: nowrap; }
+.opt-price b { font-size: 18px; }
+.opt-btn { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--text); }
+.opt.sel .opt-btn { background: var(--primary); color: var(--primary-ink); }
+.tag-best { font-size: 12px; font-weight: 700; color: var(--good); background: var(--good-soft); padding: 2px 8px; border-radius: 999px; }
+.stars { color: var(--gold); letter-spacing: 1px; font-size: 13px; }
+.leg { display: grid; grid-template-columns: 64px auto 1fr auto; gap: 8px; align-items: center; font-size: 14px; margin-top: 4px; }
+.leg-l { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+.leg-t i { font-style: normal; color: var(--muted); font-size: 12px; }
+.leg-line { position: relative; text-align: center; border-top: 1px dashed var(--border); padding-top: 2px; color: var(--muted); min-width: 0; }
+.link-btn { background: none; border: 0; color: var(--primary); font-weight: 600; cursor: pointer; padding: 8px 0 0; font-size: 14px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .link-btn { color: var(--gold-2); } }
+:root[data-theme="dark"] .link-btn { color: var(--gold-2); }
+
+.trip-sum { position: sticky; top: 76px; }
+.sum-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+.sum-card h3 { margin: 0 0 4px; }
+.sum-lines { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.sum-lines li { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.sum-lines li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sum-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--border); padding-top: 10px; }
+.sum-total b { font-size: 24px; }
+.sum-pp { margin: 2px 0 0; text-align: right; }
+.sum-book { width: 100%; margin-top: 12px; }
+.sum-book[disabled], .sum-bar .btn[disabled] { opacity: .5; cursor: not-allowed; }
+.sum-safe { color: var(--good); margin: 8px 0 0; }
+.small { font-size: 13px; }
+.sum-bar { display: none; }
+
+@media (max-width: 900px) {
+  .trip-fields { grid-template-columns: 1fr 1fr; }
+  .trip-fields .f-dest { grid-column: 1 / -1; order: -1; }
+  .trip-fields .btn { grid-column: 1 / -1; }
+  .trip-intro { grid-template-columns: 1fr; }
+  .trip-out { grid-template-columns: 1fr; padding-bottom: 76px; }
+  .trip-sum { position: static; }
+  .sum-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(15, 23, 42, .12); }
+  .sum-bar small { display: block; color: var(--muted); font-size: 12px; }
+  .sum-bar b { font-size: 20px; }
+  .leg { grid-template-columns: 54px auto 1fr auto; font-size: 13px; }
+}
+@media (max-width: 480px) {
+  .opt { grid-template-columns: 1fr; }
+  .opt-price { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .leg { grid-template-columns: 1fr 1fr; }
+  .leg-l { grid-column: 1 / -1; }
+  .leg-line { display: none; }
+}
+
+/* Digər səhifələrdə: "Səyahət qur" naviqasiya linki */
+.nav .nav-trip { font-weight: 700; }

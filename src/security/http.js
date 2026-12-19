@@ -1,6 +1,10 @@
 // HTTP təhlükəsizlik qatı: başlıqlar (CSP və s.), sorğu parametrlərinin təhlükəsiz parse-ı,
 // JSON body yoxlaması (prototype pollution), Origin (CSRF) yoxlaması, xəta və 404 handler-ləri.
 const env = require('../env');
+const { maskPhone, maskEmail, maskName, maskIp } = require('./mask');
+const { logger } = require('../observability/logger');
+const { routePath } = require('../observability/http');
+const sentry = require('../observability/sentry');
 
 // ---------------------------------------------------------------- Başlıqlar
 // CSP:
@@ -28,6 +32,15 @@ const CSP = [
 ];
 const cspValue = (env.isProd ? [...CSP, 'upgrade-insecure-requests'] : CSP).join('; ');
 
+// YALNIZ agentlik vidjeti (/w/<publicId>, src/routes/widget.js) üçün: frame-ancestors 'self' + agentliyin
+// icazəli domenləri (src/widget.js → frameAncestors() yoxlanılmış dəyər verir). Qalan direktivlər eynidir.
+function cspForFrame(ancestors) {
+  const fa = String(ancestors || "'self'");
+  if (/[;,\r\n]/.test(fa)) throw new Error('frame-ancestors dəyəri yanlışdır');
+  const list = CSP.map((d) => (d.startsWith('frame-ancestors ') ? `frame-ancestors ${fa}` : d));
+  return (env.isProd ? [...list, 'upgrade-insecure-requests'] : list).join('; ');
+}
+
 const PERMISSIONS = [
   'accelerometer=()', 'autoplay=()', 'camera=()', 'display-capture=()', 'geolocation=()', 'gyroscope=()',
   'magnetometer=()', 'microphone=()', 'midi=()', 'payment=()', 'usb=()', 'serial=()',
@@ -50,7 +63,9 @@ function securityHeaders(req, res, next) {
   // HSTS yalnız production-da və HTTPS üzərindən (dev-də localhost-u "bağlamamaq" üçün)
   if (env.isProd && req.secure) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   // Paylaşılan seçim linki (/s/<id>) və B2B paneli: URL heç bir xarici sayta Referer ilə getməsin
-  if (req.path.startsWith('/s/') || req.path === '/s.html' || req.path.startsWith('/b2b')) res.set('Referrer-Policy', 'no-referrer');
+  // Müştərinin status linki (/r/<token>) də capability URL-dir
+  if (req.path.startsWith('/s/') || req.path === '/s.html' || req.path.startsWith('/b2b') || req.path.startsWith('/r/') || req.path.startsWith('/api/r/')
+    || req.path === '/r.html') res.set('Referrer-Policy', 'no-referrer');
   // API cavabları keşlənmir (sessiya/şəxsi məlumat proxy və brauzer keşinə düşməsin)
   if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store');
   next();
@@ -153,22 +168,7 @@ function honeypot(req, res, next) {
 }
 
 // ---------------------------------------------------------------- Loglarda şəxsi məlumatın maskalanması
-const maskPhone = (p) => {
-  const d = String(p || '').replace(/\D/g, '');
-  return d.length <= 4 ? '***' : `${'*'.repeat(Math.max(3, d.length - 4))}${d.slice(-2)}`;
-};
-const maskEmail = (e) => {
-  const s = String(e || '');
-  const i = s.indexOf('@');
-  return i < 1 ? '***' : `${s[0]}***@${s.slice(i + 1)}`;
-};
-const maskName = (n) => { const s = String(n || ''); return s ? `${s[0]}***` : ''; };
-const maskIp = (ip) => {
-  const s = String(ip || '');
-  if (s.includes('.')) return s.replace(/\.\d+$/, '.x');
-  if (s.includes(':')) return s.split(':').slice(0, 3).join(':') + ':…';
-  return s;
-};
+// Köməkçilər src/security/mask.js-dədir (logger da istifadə edir); geriyə uyğunluq üçün buradan da export olunur.
 
 // ---------------------------------------------------------------- 404 və xəta handler-ləri
 function notFound(req, res) {
@@ -184,11 +184,14 @@ function errorHandler(err, req, res, next) {
   if (status === 413 || err.type === 'entity.too.large') return res.status(413).json({ error: 'Sorğu həddən böyükdür' });
   if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'JSON formatı düzgün deyil' });
   if (status >= 400 && status < 500) return res.status(status).json({ error: err.expose && err.message ? err.message : 'Sorğu düzgün deyil' });
-  console.error('[error]', req.method, req.path, err && err.stack ? err.stack : err);
+  // Logda: metod, yol şablonu (query-siz), request id, xəta (e-poçt/telefon maskalanır); Sentry — DSN varsa
+  const meta = { method: req.method, path: routePath(req), requestId: req.id };
+  logger.error('unhandled error', { ...meta, err });
+  sentry.captureException(err, meta);
   res.status(500).json({ error: 'Daxili xəta' });
 }
 
 module.exports = {
   securityHeaders, parseQueryString, sanitizeBody, requireJson, checkOrigin, originAllowed, honeypot,
-  notFound, errorHandler, maskPhone, maskEmail, maskName, maskIp, checkBody, CSP: cspValue, HONEYPOT_FIELD,
+  notFound, errorHandler, maskPhone, maskEmail, maskName, maskIp, checkBody, CSP: cspValue, cspForFrame, HONEYPOT_FIELD,
 };

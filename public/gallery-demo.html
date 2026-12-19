@@ -3,20 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TurTap — otel qalereyası (dizayn demosu)</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b1d39">
+  <title>BookingBazzar — otel qalereyası (dizayn demosu)</title>
   <meta name="robots" content="noindex">
+  <meta name="description" content="BookingBazzar otel qalereyasının dizayn demosu (nümunə şəkillər).">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BookingBazzar">
+  <meta property="og:title" content="BookingBazzar — otel qalereyası (dizayn demosu)">
+  <meta property="og:description" content="BookingBazzar otel qalereyasının dizayn demosu (nümunə şəkillər).">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/gallery.css">
 </head>
 <body>
   <header class="topbar">
     <div class="container">
-      <a class="logo" href="/"><span class="logo-mark">✈</span><span>Tur<b>Tap</b></span></a>
+      <a class="logo" href="/" aria-label="BookingBazzar — ana səhifə"><img class="logo-img logo-light" src="/img/logo.svg" alt="BookingBazzar" width="402" height="80"><img class="logo-img logo-dark" src="/img/logo-dark.svg" alt="" aria-hidden="true" width="402" height="80"></a>
       <nav class="nav">
+        <a href="/trip.html" class="nav-trip" data-i18n="nav_trip">🧳 Səyahət qur</a>
         <a href="/" data-i18n="nav_search">Axtarış</a>
         <a href="/flights.html" class="hide-sm" data-i18n="nav_flights">Aviabilet</a>
         <a href="/cars.html" class="hide-sm" data-i18n="nav_cars">Avtomobil</a>
         <a href="/b2b" class="hide-sm" data-i18n="nav_b2b">Agentliklər üçün (B2B)</a>
+        <a href="/how.html" class="hide-sm" data-i18n="nav_how">Necə işləyirik</a>
         <select id="currency" aria-label="Valyuta"><option>AZN</option></select>
         <select id="lang" aria-label="Dil"><option value="az">AZ</option><option value="en">EN</option><option value="ru">RU</option></select>
       </nav>
@@ -348,7 +358,8 @@
     <p class="gd-note">Bu səhifə yalnız dizayn yoxlaması üçündür (DEMO kataloq, uydurma otel adları). İllüstrasiyalar mətn/brend ehtiva etmir.</p>
   </main>
 
-  <footer><div class="container">© TurTap · Qalereya demosu</div></footer>
+  <footer><div class="container">© BookingBazzar · Qalereya demosu<nav class="foot-links" aria-label="Hüquqi məlumat"><a href="/privacy.html" data-i18n="ft_privacy">Məxfilik siyasəti</a><span aria-hidden="true"> · </span><a href="/terms.html" data-i18n="ft_terms">İstifadə şərtləri</a><span aria-hidden="true"> · </span><a href="/how.html" data-i18n="how_link">Necə işləyirik</a></nav></div></footer>
+  <script src="/js/errors.js"></script>
   <script src="/js/common.js"></script>
   <script src="/js/hotel-art.js"></script>
   <script src="/js/gallery.js"></script>

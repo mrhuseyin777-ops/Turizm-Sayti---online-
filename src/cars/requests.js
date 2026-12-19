@@ -3,7 +3,12 @@
 // Şəxsiyyət sənədləri (sürücülük vəsiqəsi, pasport və s.) TOPLANMIR — icazəli sahələrdən
 // kənar istənilən sahə rədd edilir.
 
+// Saxlama: src/storage (carRequests — PostgreSQL və ya yaddaş), DATA_RETENTION_DAYS gündən sonra silinir.
+// Yeni müraciət → Telegram/e-poçt bildirişi (src/notify, asinxron).
+
 const { searchRentals, searchTransfers, InputError } = require('./search');
+const storage = require('../storage');
+const notify = require('../notify');
 
 const ALLOWED_KEYS = new Set(['name', 'phone', 'note', 'kind', 'query', 'offerId']);
 const QUERY_KEYS = {
@@ -13,6 +18,7 @@ const QUERY_KEYS = {
 const NAME_RE = /^\p{L}[\p{L}\p{M} .'’-]{1,79}$/u;
 const PHONE_RE = /^\+?[0-9][0-9 ()-]{5,22}$/;
 const OFFER_RE = /^[a-z0-9-]{1,40}\|[a-z0-9-]{1,40}$/;
+// eslint-disable-next-line no-control-regex -- qəsdən: idarəetmə simvollarını təmizləmək üçün
 const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
 
 function validateRequest(body) {
@@ -50,9 +56,6 @@ function validateRequest(body) {
   return { errors, value: { name, phone, note, kind, offerId: body.offerId, query } };
 }
 
-const requests = [];
-let seq = 0;
-
 async function createRequest(body) {
   const { errors, value } = validateRequest(body);
   if (errors.length) throw new InputError(errors.join('; '));
@@ -79,13 +82,12 @@ async function createRequest(body) {
     };
   }
 
-  const rec = {
-    id: ++seq, kind: value.kind, name: value.name, phone: value.phone, note: value.note,
+  const saved = await storage.get().carRequests.insert({
+    kind: value.kind, name: value.name, phone: value.phone, note: value.note,
     offerId: value.offerId, summary, status: 'new', createdAt: new Date().toISOString(),
-  };
-  requests.push(rec);
-  if (requests.length > 1000) requests.shift(); // demo yaddaş limiti; real versiyada DB
-  return rec;
+  });
+  notify.leadCreated('car', saved); // asinxron (admin chat-ına), cavabı gecikdirmir
+  return saved;
 }
 
-module.exports = { validateRequest, createRequest, requests };
+module.exports = { validateRequest, createRequest };

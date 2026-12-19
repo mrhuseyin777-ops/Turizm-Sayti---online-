@@ -1,0 +1,63 @@
+/* B2B: "Müraciətlər" (CRM) və "Ayarlar" bölmələri — public/js/b2b-leads.js */
+.crm-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.crm-filter { width: 100%; height: 34px; margin: 8px 0 4px; border: 1px solid var(--border); border-radius: 8px; padding: 0 8px; background: var(--surface); color: var(--text); }
+.badge.new-count { background: var(--primary); color: var(--primary-ink); font-weight: 700; }
+.badge.new-count.zero { background: var(--surface-2); color: var(--muted); }
+.lead-list .lead.crm-lead { cursor: pointer; border-radius: 8px; padding: 8px 6px; overflow-wrap: anywhere; }
+.lead-list .lead.crm-lead:hover, .lead-list .lead.crm-lead:focus-visible { background: var(--surface-2); outline: none; }
+.crm-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.crm-contacts { display: inline-flex; gap: 6px; flex-wrap: wrap; margin: 4px 0; }
+.crm-contacts a { font-size: 13px; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; white-space: nowrap; }
+.st { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.st-new { background: var(--primary); color: var(--primary-ink); }
+.st-in_progress { background: var(--warn-soft); color: var(--accent); }
+.st-sold { background: var(--good-soft); color: var(--good); }
+.st-cancelled { background: var(--surface-2); color: var(--muted); text-decoration: line-through; }
+.crm-modal dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0 0 12px; font-size: 14px; }
+.crm-modal dt { color: var(--muted); }
+.crm-modal dd { margin: 0; overflow-wrap: anywhere; }
+.crm-modal select, .crm-settings input { width: 100%; height: 40px; border: 1px solid var(--border); border-radius: 10px; padding: 0 10px; margin-bottom: 10px; background: var(--surface); color: var(--text); }
+.crm-modal textarea { min-height: 110px; resize: vertical; color: var(--text); }
+.crm-modal label, .crm-settings label { display: block; font-size: 13px; font-weight: 600; margin: 0 0 4px; }
+.crm-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.crm-err { color: #dc2626; font-size: 13px; min-height: 18px; }
+.crm-settings { margin-top: 16px; }
+.crm-settings h2 { margin: 0 0 6px; font-size: 20px; }
+.crm-settings .crm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.crm-settings .crm-inline { display: flex; gap: 8px; align-items: flex-start; }
+.crm-settings .crm-inline input { flex: 1; min-width: 0; }
+.crm-settings ol { margin: 6px 0 0; padding-left: 20px; font-size: 14px; color: var(--muted); }
+.crm-settings ol li { margin-bottom: 4px; }
+.crm-chan { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 6px; margin-right: 6px; background: var(--surface-2); color: var(--muted); }
+.crm-chan.on { background: var(--good-soft); color: var(--good); font-weight: 600; }
+@media (max-width: 760px) {
+  .crm-settings .crm-grid { grid-template-columns: 1fr; }
+  .crm-settings .crm-inline { flex-direction: column; align-items: stretch; }
+}
+
+/* "⚡ Tez cavab" (public/js/b2b-reply.js) və gözləmə taymeri */
+.wait { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+.wait-ok { background: var(--good-soft); color: var(--good); }
+.wait-warn { background: #fef3c7; color: #92400e; }
+.wait-late { background: #fee2e2; color: #b91c1c; }
+.inbox-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: var(--good-soft); border: 1px solid var(--border); }
+.inbox-bar.warn { background: #fef3c7; color: #78350f; }
+.inbox-bar.late { background: #fee2e2; color: #7f1d1d; }
+.crm-modal { max-width: 640px; }
+.lq { border: 1.5px solid var(--gold-2); border-radius: 12px; padding: 12px; margin: 0 0 12px; background: var(--surface); }
+.lq-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.lq-best { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--primary-soft); border-radius: 10px; padding: 10px; margin-bottom: 4px; }
+.lq-save { display: block; color: var(--good); font-weight: 600; }
+.lq-nums { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; margin-top: 4px; }
+.lq-profit b { color: var(--good); }
+.lq-ops { margin: 6px 0 0; padding-left: 0; list-style: none; display: grid; gap: 4px; font-size: 14px; }
+.lq-ops li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--border); padding: 3px 0; }
+.lq-diff { color: #b91c1c; }
+.lq-tpls { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 8px; }
+.lq-tpl { height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 13px; font-weight: 600; }
+.lq-tpl.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.lq textarea { width: 100%; min-height: 170px; font: inherit; font-size: 14px; }
+.lq-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+.lq-wa { background: #25d366; color: #fff; display: inline-flex; align-items: center; text-decoration: none; }
+.link-btn { background: none; border: 0; color: var(--primary); font-weight: 600; cursor: pointer; padding: 6px 0 0; font-size: 14px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .link-btn { color: var(--gold-2); } :root:not([data-theme="light"]) .wait-warn, :root:not([data-theme="light"]) .inbox-bar.warn { background: #3a2a0c; color: #fcd34d; } :root:not([data-theme="light"]) .wait-late, :root:not([data-theme="light"]) .inbox-bar.late { background: #3b1111; color: #fca5a5; } }

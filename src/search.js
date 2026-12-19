@@ -1,7 +1,8 @@
 const config = require('./config');
-const { destinations, hotels, tours, boardLabels, HOTEL_ATTRS } = require('./data/catalog');
+const { destinations, hotels, tours, boardLabels, HOTEL_ATTRS, hotelById, keyDistance, hotelRules } = require('./data/catalog');
 const { providers } = require('./providers');
 const { parseChildAges, paymentPlan, QueryError } = require('./pricing');
+const { inclusions } = require('./includes');
 
 const norm = (s) => String(s || '').toLocaleLowerCase('az').normalize('NFKD').replace(/[̀-ͯ]/g, '').trim();
 
@@ -15,10 +16,30 @@ function resolveDestinations(text) {
 
 function suggest(text) {
   const t = norm(typeof text === 'string' ? text.slice(0, 60) : '');
-  return destinations
+  const dests = destinations
     .filter((d) => !t || [d.name, d.country, ...d.aliases].some((a) => norm(a).startsWith(t) || norm(a).includes(t)))
     .slice(0, 8)
-    .map((d) => ({ id: d.id, name: d.name, country: d.country, region: d.region }));
+    .map((d) => ({ kind: 'dest', id: d.id, name: d.name, country: d.country, region: d.region }));
+  // Otel adı ilə axtarış (B2B ssenarisi: "Rixos Park-ın qiymətini ver"): ən azı 2 simvol
+  if (t.length < 2) return dests;
+  const words = t.split(/\s+/).filter(Boolean);
+  const hotelHits = hotels
+    .filter((h) => { const n = norm(h.name); return words.every((w) => n.includes(w)); })
+    .sort((a, b) => (norm(a.name).startsWith(t) ? 0 : 1) - (norm(b.name).startsWith(t) ? 0 : 1) || b.stars - a.stars)
+    .slice(0, 6)
+    .map((h) => {
+      const d = destinations.find((x) => x.id === h.destinationId);
+      return { kind: 'hotel', id: h.id, name: h.name, stars: h.stars, destinationId: d.id, country: `${d.name}, ${d.country}`, region: d.region };
+    });
+  return [...dests.slice(0, hotelHits.length ? 4 : 8), ...hotelHits];
+}
+
+// Reytinq sözü açarı (config.ratingWords): 9.2 → 'superb'. 7-dən aşağı və ya reytinqsiz → null.
+function ratingWord(rating) {
+  const r = Number(rating);
+  if (rating == null || !Number.isFinite(r)) return null;
+  const w = config.ratingWords.find((x) => r >= x.min);
+  return w ? w.key : null;
 }
 
 const clampInt = (v, min, max, def) => {
@@ -107,6 +128,11 @@ function parseQuery(raw, { anywhere = false } = {}) {
     districts: list(raw.districts, 1200, 40).filter((x) => /^[a-z0-9-]{1,20}\.[a-z0-9-]{1,30}$/.test(x)),
     hotels: list(raw.hotels, 1200, 60).filter((x) => /^[a-z0-9-]{1,40}$/.test(x)),
     attrs: list(raw.attrs, 100, 4).filter((a) => HOTEL_ATTRS.includes(a)),
+    // Reytinq həddi (məs. 8 → "8+"), çimərlik xətti (1,2,3 = "3-cü xətt+") və əsas məsafəyə maks. hədd (m):
+    // dəniz → dənizə, dağ → kanata, şəhər → mərkəzə. Yanlış dəyər nəzərə alınmır (digər filtrlər kimi).
+    minRating: /^(10|[1-9](\.\d)?)$/.test(String(raw.minRating ?? '')) ? Number(raw.minRating) : null,
+    beachLines: [...new Set(list(raw.beachLines, 20, 10).filter((x) => ['1', '2', '3'].includes(x)).map(Number))],
+    maxDist: /^\d{1,6}$/.test(String(raw.maxDist ?? '')) && Number(raw.maxDist) > 0 ? Number(raw.maxDist) : null,
     earlyOnly: flag(raw.earlyOnly),
     // Ödəniş/ləğv filtrləri: prepay=none (ilkin ödənişsiz) | upto50 (ən çox 50% ilkin)
     prepay: ['none', 'upto50'].includes(raw.prepay) ? raw.prepay : null,
@@ -119,7 +145,7 @@ function parseQuery(raw, { anywhere = false } = {}) {
     refresh: flag(raw.refresh),
     limit: clampInt(raw.limit, 1, L.maxFlatOffers, L.maxFlatOffers),
     currency: config.rates[raw.currency] ? raw.currency : config.defaultCurrency,
-    sort: ['price', 'price_desc', 'rating', 'stars', 'savings'].includes(raw.sort) ? raw.sort : 'price',
+    sort: ['price', 'price_desc', 'rating', 'stars', 'savings', 'distance'].includes(raw.sort) ? raw.sort : 'price',
   };
   checkCombos(out);
   return out;
@@ -184,8 +210,16 @@ async function collectOffers(q) {
     .flatMap((r) => r.value.offers)
     .map((o) => {
       const days = daysUntil(o.checkIn);
+      // Kataloqdan reytinq/rəy sayı/məkan (real adapter bu sahələri verməsə də nişan və filtrlər işləsin)
+      const h = o.itemType === 'hotel' ? hotelById.get(o.itemId) : null;
+      const dest = slimDest[o.destinationId];
       return {
         ...o,
+        // "Qiymətə nə daxildir" (DEMO, deterministik): src/includes.js
+        ...inclusions(o, dest && dest.region),
+        reviewCount: o.reviewCount ?? (h ? h.reviewCount : null),
+        location: o.location || (h ? h.location : null),
+        ratingWord: ratingWord(o.rating),
         price: Math.round(o.price * rate),
         oldPrice: o.oldPrice ? Math.round(o.oldPrice * rate) : null,
         currency: q.currency,
@@ -226,6 +260,10 @@ function activePredicates(q) {
   add('instantOnly', q.instantOnly, (o) => o.availability === 'instant');
   add('districts', q.districts.length, (o) => q.districts.includes(o.districtId), true);
   add('hotels', q.hotels.length, (o) => q.hotels.includes(o.itemId), true);
+  add('minRating', q.minRating != null, (o) => o.rating != null && o.rating >= q.minRating);
+  // Çimərlik xətti yalnız dəniz otellərinə aiddir: filtr aktivdirsə, xətti olmayan (şəhər/dağ) otellər çıxır
+  add('beachLines', q.beachLines.length, (o) => !!(o.location && o.location.line) && q.beachLines.includes(Math.min(3, o.location.line)));
+  add('maxDist', q.maxDist != null, (o) => { const d = keyDistance(o.location); return d != null && d <= q.maxDist; });
   add('attrs', q.attrs.length, (o) => q.attrs.every((a) => (o.attrs || []).includes(a)), true);
   return P;
 }
@@ -331,7 +369,7 @@ async function search(raw, opts = {}) {
   for (const o of offers) {
     if (!map.has(o.itemId)) {
       map.set(o.itemId, {
-        itemId: o.itemId, itemType: o.itemType, name: o.name, stars: o.stars, rating: o.rating,
+        itemId: o.itemId, itemType: o.itemType, name: o.name, stars: o.stars, rating: o.rating, ratingWord: o.ratingWord, reviewCount: o.reviewCount, location: o.location,
         tags: o.tags, attrs: o.attrs, district: o.district, districtId: o.districtId, destination: o.destination, includesFlight: o.includesFlight, nights: o.nights,
         best: o, byProvider: {}, offerCount: 0, earlyBooking: false, lastMinute: false,
       });
@@ -353,7 +391,10 @@ async function search(raw, opts = {}) {
   const sorters = {
     price: (a, b) => a.best.price - b.best.price,
     price_desc: (a, b) => b.best.price - a.best.price,
-    rating: (a, b) => (b.rating || 0) - (a.rating || 0) || a.best.price - b.best.price,
+    // Reytinq: bal → rəy sayı → qiymət (reytinqsiz turlar sonda)
+    rating: (a, b) => (b.rating || 0) - (a.rating || 0) || (b.reviewCount || 0) - (a.reviewCount || 0) || a.best.price - b.best.price,
+    // Ən yaxın: dənizə (dəniz kurortu) / kanata (dağ) / mərkəzə (şəhər); məsafəsi bilinməyənlər sonda
+    distance: (a, b) => (keyDistance(a.location) ?? Infinity) - (keyDistance(b.location) ?? Infinity) || a.best.price - b.best.price,
     stars: (a, b) => b.stars - a.stars || a.best.price - b.best.price,
     savings: (a, b) => b.savings - a.savings,
   };
@@ -412,10 +453,159 @@ async function explore(raw) {
   };
 }
 
+// Otel detal pəncərəsi: bir otelin bütün təklifləri (otaq × qidalanma × operator), ucuzdan bahalıya.
+// Yalnız qiymətə təsir edən axtarış parametrləri qəbul olunur; filtrlər (ulduz, büdcə və s.) tətbiq edilmir —
+// pəncərə otelin tam qiymət cədvəlini göstərir (istisna: noStopSale=1 — satışı dayandırılmış təklif "ən ucuz" kimi
+// göstərilməsin). Hər (otaq, qidalanma, operator) üçün ən ucuz tarix/gecə.
+const HOTEL_QUERY_KEYS = ['type', 'checkIn', 'checkInTo', 'flex', 'nights', 'nightsTo', 'adults', 'children', 'childAges', 'currency', 'providers', 'noStopSale', 'refresh'];
+const HOTEL_ID_RE = /^[a-z0-9-]{1,40}$/;
+const HOTEL_ROWS_MAX = 200;
+async function hotelOffers(id, rawIn) {
+  if (typeof id !== 'string' || !HOTEL_ID_RE.test(id)) throw new QueryError('Otel id-si düzgün deyil');
+  const h = hotelById.get(id);
+  if (!h) return null;
+  const src = rawIn && typeof rawIn === 'object' ? rawIn : {};
+  const raw = {};
+  for (const k of HOTEL_QUERY_KEYS) if (typeof src[k] === 'string') raw[k] = src[k];
+  if (raw.type === 'tour') throw new QueryError('Ekskursiya turu üçün otel cədvəli yoxdur');
+  const dest = destinations.find((d) => d.id === h.destinationId);
+  // Daxili istiqamətlərdə aviabiletli paket yoxdur → yalnız otel
+  raw.type = raw.type === 'package' && dest.region !== 'domestic' ? 'package' : 'hotel';
+  raw.destinationId = h.destinationId;
+  raw.hotels = h.id;
+  const q = parseQuery(raw);
+  const { offers, sources } = await collectOffers(q);
+  const seen = new Set();
+  const rows = [];
+  for (const o of offers) { // ucuzdan sıralanıb → hər açar üçün ilk rast gəlinən ən ucuzdur
+    const key = `${o.room}|${o.board}|${o.providerId}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    rows.push(o);
+    if (rows.length >= HOTEL_ROWS_MAX) break;
+  }
+  const { priceFactor, ...pub } = h;
+  return {
+    hotel: { ...pub, ratingWord: ratingWord(h.rating), destination: slimDest[h.destinationId], rules: hotelRules(h) },
+    rows,
+    stats: offers.length ? { offers: offers.length, rows: rows.length, min: offers[0].price, max: offers[offers.length - 1].price } : null,
+    query: publicQuery(q),
+    sources,
+    serverTime: new Date().toISOString(),
+  };
+}
+
+// ---- Qiymət təqvimi (tur paketi / otel): seçilmiş istiqamət + gecə + nəfər üçün hər gediş günü ən ucuz qiymət.
+// Rejimlər: span (mərkəz tarix ± N gün, N ≤ 7) və ya mode=month (mərkəz tarixin ayı). Keçmiş günlər atılır.
+// Performans: pəncərə ≤ 15 günlük hissələrə bölünür (parseQuery limitləri), hər hissə provayder başına BİR sorğu
+// (queryProvider keşi) + təqvimin öz yaddaş keşi. Cavabda yalnız gün xülasəsi qaytarılır.
+const CAL_KEYS = ['type', 'destinationId', 'q', 'checkIn', 'span', 'mode', 'nights', 'adults', 'children', 'childAges', 'currency', 'noStopSale'];
+const CAL_CACHE_MAX = 100;
+const calCache = new Map();
+async function calendar(rawIn) {
+  const src = rawIn && typeof rawIn === 'object' ? rawIn : {};
+  const raw = {};
+  for (const k of CAL_KEYS) if (typeof src[k] === 'string') raw[k] = src[k];
+  const type = raw.type === undefined || raw.type === '' ? 'package' : raw.type;
+  if (!['package', 'hotel'].includes(type)) throw new QueryError('Təqvim yalnız tur paketi (package) və otel (hotel) üçündür');
+  if (raw.nights !== undefined && !/^\d{1,2}$/.test(raw.nights)) throw new QueryError('Gecə sayı (nights) düzgün deyil');
+  if (raw.span !== undefined && raw.span !== '' && !/^[1-7]$/.test(raw.span)) throw new QueryError('span 1–7 arası olmalıdır');
+  if (raw.mode !== undefined && raw.mode !== '' && !['span', 'month'].includes(raw.mode)) throw new QueryError('mode: span | month');
+  // İstiqamət: destinationId (ağ siyahı) və ya q mətni — dəqiq BİR istiqamət olmalıdır
+  let destId = null;
+  if (raw.destinationId) {
+    if (!/^[a-z0-9-]{1,30}$/.test(raw.destinationId) || !destinations.some((d) => d.id === raw.destinationId)) throw new QueryError('İstiqamət (destinationId) tapılmadı');
+    destId = raw.destinationId;
+  } else {
+    const ids = resolveDestinations(typeof raw.q === 'string' ? raw.q.slice(0, 80) : '');
+    if (ids.length !== 1) throw new QueryError('Təqvim üçün bir istiqamət seçin');
+    destId = ids[0];
+  }
+  const dest = destinations.find((d) => d.id === destId);
+  const effType = type === 'package' && dest.region === 'domestic' ? 'hotel' : type;
+  const center = parseDate(raw.checkIn, 'Tarix (checkIn)');
+  const today = todayUTC();
+  if ((center - today) / DAY > config.searchLimits.maxDaysAhead) throw new QueryError(`Gediş tarixi ən çox ${config.searchLimits.maxDaysAhead} gün sonra ola bilər`);
+  const mode = raw.mode === 'month' ? 'month' : 'span';
+  const span = raw.span ? Number(raw.span) : 7;
+  let from;
+  let to;
+  if (mode === 'month') {
+    from = new Date(Date.UTC(center.getUTCFullYear(), center.getUTCMonth(), 1));
+    to = new Date(Date.UTC(center.getUTCFullYear(), center.getUTCMonth() + 1, 0));
+  } else {
+    from = addDaysUTC(center, -span);
+    to = addDaysUTC(center, span);
+  }
+  if (from < today) from = today;
+  if (to < from) throw new QueryError('Təqvim pəncərəsi keçmişdədir');
+  const base = {
+    type: effType, destinationId: destId, nights: String(clampInt(raw.nights, 1, 21, 7)), adults: raw.adults, children: raw.children,
+    childAges: raw.childAges, currency: raw.currency, noStopSale: raw.noStopSale === '0' ? '' : '1',
+  };
+  const started = Date.now();
+  const probe = parseQuery({ ...base, checkIn: from.toISOString().slice(0, 10) });
+  const key = [effType, destId, from.toISOString().slice(0, 10), to.toISOString().slice(0, 10), probe.nights, probe.adults,
+    probe.childAges.map((a) => (a == null ? 'x' : a)).join('.'), probe.currency, base.noStopSale].join('|');
+  const hit = calCache.get(key);
+  const ttl = config.priceCacheMinutes * 60000;
+  let days;
+  if (hit && Date.now() - hit.at < ttl) {
+    days = hit.days;
+  } else {
+    const byDate = new Map();
+    const CHUNK = config.searchLimits.maxDateRangeDays; // ≤ 15 gün bir sorğuda
+    const chunks = [];
+    for (let s = from; s <= to; s = addDaysUTC(s, CHUNK + 1)) {
+      const e = addDaysUTC(s, CHUNK) > to ? to : addDaysUTC(s, CHUNK);
+      chunks.push(parseQuery({ ...base, checkIn: s.toISOString().slice(0, 10), checkInTo: e.toISOString().slice(0, 10), nightsTo: base.nights }));
+    }
+    const results = await Promise.all(chunks.map((q) => collectOffers(q)));
+    for (const { offers } of results) {
+      for (const o of offers) { // ucuzdan sıralanıb → gün üçün ilk rast gəlinən ən ucuzdur
+        const d = byDate.get(o.checkIn);
+        if (!d) byDate.set(o.checkIn, { price: o.price, providerName: o.providerName, hotel: o.name, offers: 1 });
+        else d.offers++;
+      }
+    }
+    days = [];
+    for (let d = from; d <= to; d = addDaysUTC(d, 1)) {
+      const iso = d.toISOString().slice(0, 10);
+      const x = byDate.get(iso);
+      days.push(x ? { date: iso, price: x.price, providerName: x.providerName, hotel: x.hotel, offers: x.offers } : { date: iso, price: null, offers: 0 });
+    }
+    // "Ən ucuz" günlər: ən aşağı qiymətdən ≤ 5% baha olanlar (ən azı 1, ən çox 3 gün)
+    const priced = days.filter((x) => x.price != null).sort((a, b) => a.price - b.price);
+    if (priced.length) {
+      const lim = priced[0].price * 1.05;
+      priced.filter((x, i) => i < 3 && x.price <= lim).forEach((x) => { x.cheapest = true; });
+      const max = priced[priced.length - 1].price;
+      const step = (max - priced[0].price) / 3;
+      for (const x of priced) x.level = step <= 0 ? 'low' : x.price <= priced[0].price + step ? 'low' : x.price <= priced[0].price + 2 * step ? 'mid' : 'high';
+    }
+    calCache.delete(key);
+    calCache.set(key, { at: Date.now(), days });
+    while (calCache.size > CAL_CACHE_MAX) calCache.delete(calCache.keys().next().value);
+  }
+  const prices = days.filter((x) => x.price != null).map((x) => x.price);
+  return {
+    query: {
+      type: effType, destinationId: destId, destination: slimDest[destId], mode, span: mode === 'span' ? span : null, center: center.toISOString().slice(0, 10),
+      from: from.toISOString().slice(0, 10), to: to.toISOString().slice(0, 10), nights: probe.nights, adults: probe.adults, childAges: probe.childAges, currency: probe.currency,
+    },
+    days,
+    min: prices.length ? Math.min(...prices) : null,
+    max: prices.length ? Math.max(...prices) : null,
+    cached: !!hit && Date.now() - hit.at < ttl,
+    tookMs: Date.now() - started,
+    note: 'DEMO',
+  };
+}
+
 function publicQuery(q) {
   const { refresh, ...rest } = q;
   const d = (x) => (x ? x.toISOString().slice(0, 10) : null);
   return { ...rest, checkIn: d(q.checkIn), checkInTo: d(q.checkInTo), dateFrom: d(q.dateFrom), dateTo: d(q.dateTo) };
 }
 
-module.exports = { QueryError, search, explore, suggest, resolveDestinations, parseQuery, activePredicates, _cache: cache };
+module.exports = { QueryError, search, explore, suggest, resolveDestinations, parseQuery, activePredicates, ratingWord, hotelOffers, calendar, _cache: cache, _calCache: calCache };

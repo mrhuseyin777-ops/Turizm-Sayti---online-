@@ -1,5 +1,5 @@
 {
-  "name": "turtap",
+  "name": "bookingbazzar",
   "version": "1.0.0",
   "description": "Tur operatorları və otellər üçün qiymət müqayisə platforması (B2C + B2B)",
   "main": "server.js",
@@ -11,7 +11,14 @@
     "start": "node server.js",
     "dev": "node --watch server.js",
     "test": "node --test \"test/**/*.test.js\"",
+    "test:db": "node --test test/db.test.js",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.spec.js\"",
+    "lint": "eslint .",
+    "check": "npm run lint && npm test",
     "create-agency": "node scripts/create-agency.js",
+    "migrate": "node scripts/migrate.js",
+    "backup": "node scripts/backup.js",
+    "restore": "node scripts/restore.js",
     "audit": "npm audit --omit=dev"
   },
   "repository": {
@@ -24,10 +31,18 @@
   },
   "homepage": "https://github.com/mrhuseyin777-ops/Turizm-Sayti---online-#readme",
   "dependencies": {
-    "express": "4.22.3"
+    "@sentry/node": "11.16.0",
+    "express": "4.22.3",
+    "nodemailer": "10.3.1",
+    "pg": "8.16.3"
   },
   "private": true,
   "engines": {
     "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.15.0",
+    "globals": "17.14.0"
   }
 }
