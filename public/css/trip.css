@@ -72,7 +72,7 @@
   .trip-fields .f-dest { grid-column: 1 / -1; order: -1; }
   .trip-fields .btn { grid-column: 1 / -1; }
   .trip-intro { grid-template-columns: 1fr; }
-  .trip-out { grid-template-columns: 1fr; padding-bottom: 76px; }
+  .trip-out { grid-template-columns: minmax(0, 1fr); padding-bottom: 76px; }
   .trip-sum { position: static; }
   .sum-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 18px rgba(15, 23, 42, .12); }
   .sum-bar small { display: block; color: var(--muted); font-size: 12px; }
@@ -89,3 +89,14 @@
 
 /* Digər səhifələrdə: "Səyahət qur" naviqasiya linki */
 .nav .nav-trip { font-weight: 700; }
+
+/* Yaxın tarixlər zolağı və taksit */
+.trip-dates { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; }
+.dates-row { display: flex; gap: 6px; overflow-x: auto; padding-top: 6px; scrollbar-width: thin; }
+.date-chip { flex: 0 0 auto; display: grid; gap: 1px; text-align: center; min-width: 88px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-size: 13px; }
+.date-chip small { color: var(--good); font-weight: 600; font-size: 11px; }
+.date-chip.best { border-color: var(--good); }
+.date-chip.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); cursor: default; }
+.date-chip.on small { color: inherit; }
+.date-chip[disabled]:not(.on) { opacity: .5; cursor: not-allowed; }
+.sum-inst { margin: 4px 0 0; color: var(--muted); }

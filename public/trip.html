@@ -48,6 +48,7 @@
         <label class="part-chip"><input type="checkbox" name="part" value="flight" checked><span>✈️ <i data-i18n="trip_p_flight"></i></span></label>
         <label class="part-chip"><input type="checkbox" name="part" value="hotel" checked><span>🏨 <i data-i18n="trip_p_hotel"></i></span></label>
         <label class="part-chip"><input type="checkbox" name="part" value="car" checked><span>🚗 <i data-i18n="trip_p_car"></i></span></label>
+        <label class="part-chip"><input type="checkbox" name="part" value="transfer"><span>🚐 <i data-i18n="trip_p_transfer"></i></span></label>
       </div>
       <div class="trip-fields">
         <div class="field"><label for="from" data-i18n="trip_from"></label>
@@ -65,10 +66,12 @@
 
     <div id="tripOut" class="trip-out" hidden>
       <div class="trip-main">
+        <div id="tripDates" class="trip-dates" hidden></div>
         <div id="tripNotes"></div>
         <section class="trip-sec" id="secFlight" hidden></section>
         <section class="trip-sec" id="secHotel" hidden></section>
         <section class="trip-sec" id="secCar" hidden></section>
+        <section class="trip-sec" id="secTransfer" hidden></section>
       </div>
       <aside class="trip-sum" id="tripSum" aria-live="polite"></aside>
     </div>

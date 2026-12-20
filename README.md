@@ -5,11 +5,13 @@ qiymətlərini bir axtarışda toplayıb **ən ucuzdan bahalıya** düzən platf
 
 - **B2C** (`/`) — müştəri istiqamət, tarix və büdcə seçir, bütün operatorların təklifləri müqayisə olunur.
 - **B2B** (`/b2b`) — tur menecerləri üçün: otel × operator matrisi, komissiya hesabı, müştəriyə hazır təklif mətni, CSV.
-- **Səyahət qur** (`/trip.html`) — B2C: aviabilet + otel + avtomobil bir axtarışda. Hər hissədə ən ucuz variant
-  avtomatik seçilir (avtomobil reysə uyğunlaşdırılır), müştəri istəsə dəyişir və bir müraciətlə bron edir.
+- **Səyahət qur** (`/trip.html`) — B2C: aviabilet + otel + avtomobil + transfer bir axtarışda. Hər hissədə ən ucuz
+  variant avtomatik seçilir (avtomobil və transfer reysə uyğunlaşdırılır), müştəri istəsə dəyişir və bir müraciətlə
+  bron edir. «Yaxın tarixlərdə eyni paket» (±3 gün, ən ucuz gün), otelin pulsuz ləğv tarixi və taksit (ayda ~X ₼).
 - **⚡ Tez cavab** (B2B → Müraciətlər) — müraciət açılanda otelin bütün operatorlardakı canlı qiyməti ucuzdan
   bahalıya, ən ucuz operatorun linki və müştəriyə hazır WhatsApp mesajı (5 şablon); «N yeni müraciət gözləyir»
-  zolağı, gözləmə taymeri, avtomatik yeniləmə. Sayt admini agentliksiz B2C müraciətlərini «Sayt müraciətləri»-ndə görür.
+  zolağı, gözləmə taymeri, avtomatik yeniləmə, KPI (bu gün, orta reaksiya, aylıq satış) və «İşdə» statusunda
+  24 saatdan çox yenilənməyən müraciətlər üçün xatırlatma. Sayt admini agentliksiz B2C müraciətlərini «Sayt müraciətləri»-ndə görür.
 
 > **Operator linki necə işləyir:** «Operatorda aç ↗» operatorun öz saytında (SAMO `search_tour`) axtarışı istiqamət,
 > tarix, gecə və nəfər sayı ilə açır. Operatorun daxili otel id-si API olmadan məlum olmadığı üçün otel orada filtrdə

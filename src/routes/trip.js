@@ -2,7 +2,7 @@
 //   GET  /api/trip/plan      → variantlar (ucuzdan bahalıya) + ən ucuz cəmi
 //   POST /api/trip/requests  → bir müraciət (qiymətlər serverdə yenidən hesablanır) → statusUrl
 const express = require('express');
-const { plan, TripError } = require('../trip');
+const { plan, dateOptions, TripError } = require('../trip');
 const { InputError, createTripLead } = require('../leads');
 const { rateLimit } = require('../security/rateLimit');
 const { honeypot } = require('../security/http');
@@ -12,6 +12,15 @@ const router = express.Router();
 router.get('/api/trip/plan', rateLimit({ name: 'trip-plan', windowMs: 60 * 1000, max: 30 }), async (req, res, next) => {
   try {
     res.json(await plan(req.query));
+  } catch (e) {
+    if (e instanceof TripError) return res.status(400).json({ error: e.message });
+    next(e);
+  }
+});
+
+router.get('/api/trip/dates', rateLimit({ name: 'trip-dates', windowMs: 60 * 1000, max: 15 }), async (req, res, next) => {
+  try {
+    res.json(await dateOptions(req.query));
   } catch (e) {
     if (e instanceof TripError) return res.status(400).json({ error: e.message });
     next(e);
