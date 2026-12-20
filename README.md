@@ -11,7 +11,7 @@ qiymətlərini bir axtarışda toplayıb **ən ucuzdan bahalıya** düzən platf
   🛡 Səyahət sığortası (Əsas / Standart / Plus — səfərin ləğvi daxil; DEMO tariflər).
 - **İstiqamət kartı** (axtarış nəticələri və «Səyahət qur») — Azərbaycan pasportu üçün viza, uçuş/yol müddəti, saat
   fərqi, valyuta, ayın havası və dəniz temperaturu, ən yaxşı aylar (`src/destInfo.js`; viza qaydaları dəyişə bilər —
-  kartda yoxlama tarixi və xəbərdarlıq var).
+  kartda yoxlama tarixi və xəbərdarlıq var; mənbələri ziddiyyətli olan BƏƏ və Misir üçün «Dəqiqləşdirin» göstərilir).
 - **⚡ Tez cavab** (B2B → Müraciətlər) — müraciət açılanda otelin bütün operatorlardakı canlı qiyməti ucuzdan
   bahalıya, ən ucuz operatorun linki və müştəriyə hazır WhatsApp mesajı (5 şablon); «N yeni müraciət gözləyir»
   zolağı, gözləmə taymeri, avtomatik yeniləmə, KPI (bu gün, orta reaksiya, aylıq satış) və «İşdə» statusunda

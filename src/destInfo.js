@@ -5,13 +5,16 @@ const { destinations } = require('./data/catalog');
 
 const CHECKED = '2026-12';
 
-// viza: kind = free | arrival | evisa | none(daxili); days = icazə verilən müddət
+// viza: kind = free | arrival | check (mənbələr ziddiyyətlidir — menecer dəqiqləşdirir) | none (daxili); days = müddət
+// Yoxlama (2026-12): Türkiyə 90 gün vizasız + Azərbaycandan birbaşa səfərdə biometrik ŞV (DMX, 01.04.2021 protokolu);
+// Gürcüstan 1 il vizasız; Maldiv gəlişdə pulsuz 30 gün + IMUGA 96 saat (ABŞ DD). BƏƏ və Misir (Sinay möhürü) üzrə
+// mənbələr bir-birinə ziddir — kartda qəti cavab yox, "dəqiqləşdirin" göstərilir.
 const COUNTRY = {
   'Türkiyə': {
     visa: { kind: 'free', days: 90, note: 'visa_tr' }, tz: -1, currency: 'TRY', plug: 'C/F · 230V', lang: 'tr',
   },
   'BƏƏ': {
-    visa: { kind: 'evisa', note: 'visa_ae' }, tz: 0, currency: 'AED', plug: 'G · 230V', lang: 'ar',
+    visa: { kind: 'check', note: 'visa_ae' }, tz: 0, currency: 'AED', plug: 'G · 230V', lang: 'ar',
   },
   'Misir': {
     visa: { kind: 'arrival', note: 'visa_eg' }, tz: -2, tzSummer: -1, currency: 'EGP', plug: 'C/F · 220V', lang: 'ar',

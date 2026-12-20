@@ -3,10 +3,10 @@
 // Bütün dinamik mətn esc() ilə (CSP: inline JS yox). Viza məlumatı dəyişə bilər — kartda xəbərdarlıq var.
 Object.assign(I18N.az, {
   di_title: '{name} haqqında', di_visa: 'Viza', di_fly: 'Uçuş', di_drive: 'Yol', di_tz: 'Saat', di_cur: 'Valyuta', di_weather: 'Hava', di_sea: 'dəniz',
-  di_visa_free: 'Vizasız · {d} günə qədər', di_visa_arrival: 'Gəlişdə viza', di_visa_arrival_d: 'Gəlişdə pulsuz · {d} gün', di_visa_evisa: 'Əvvəlcədən viza (e-viza)', di_visa_none: 'Lazım deyil (ölkə daxili)',
-  visa_tr: 'Pasportun gəlişdən sonra ən az 150 gün etibarlı olması tələb olunur.',
-  visa_ae: 'Vizanı adətən aviaşirkət, otel və ya turoperator rəsmiləşdirir — menecerimiz kömək edər.',
-  visa_eg: 'Şarm-əl-Şeyx: Sinay bölgəsində 15 günədək qalış üçün möhür kifayət edə bilər; Qahirə/Luksor səfəri üçün viza lazımdır.',
+  di_visa_free: 'Vizasız · {d} günə qədər', di_visa_arrival: 'E-viza və ya gəlişdə viza', di_visa_arrival_d: 'Gəlişdə pulsuz · {d} gün', di_visa_check: 'Dəqiqləşdirin', di_visa_none: 'Lazım deyil (ölkə daxili)',
+  visa_tr: 'Azərbaycandan birbaşa səfərdə biometrik şəxsiyyət vəsiqəsi ilə də giriş mümkündür; üçüncü ölkəyə tranzit üçün pasport lazımdır.',
+  visa_ae: 'Azərbaycan pasportu üçün mənbələrdə məlumat ziddiyyətlidir (vizasız / əvvəlcədən viza). Bron zamanı menecerimiz cari qaydanı təsdiqləyəcək; lazım olsa vizanı rəsmiləşdirməyə kömək edər.',
+  visa_eg: 'Viza onlayn (e-viza) və ya hava limanında alınır. Şarm-əl-Şeyxdə pulsuz «yalnız Sinay» möhürünün Azərbaycan pasportuna şamil olunub-olunmadığı barədə mənbələr ziddiyyətlidir — menecerimiz təsdiqləyəcək.',
   visa_ge: 'Pasport kifayətdir.',
   visa_mv: 'Uçuşdan 96 saat əvvəl onlayn IMUGA formu doldurulmalıdır; geri bilet və otel bronu yoxlanılır.',
   di_tz_same: 'Bakı ilə eyni', di_tz_diff: 'Bakıdan {n} saat', di_h: '~{h} s {m} dəq', di_h0: '~{h} saat', di_city: 'şəhərdə',
@@ -15,10 +15,10 @@ Object.assign(I18N.az, {
 });
 Object.assign(I18N.en, {
   di_title: 'About {name}', di_visa: 'Visa', di_fly: 'Flight', di_drive: 'Drive', di_tz: 'Time', di_cur: 'Currency', di_weather: 'Weather', di_sea: 'sea',
-  di_visa_free: 'Visa-free · up to {d} days', di_visa_arrival: 'Visa on arrival', di_visa_arrival_d: 'Free on arrival · {d} days', di_visa_evisa: 'Visa in advance (e-visa)', di_visa_none: 'Not needed (domestic)',
-  visa_tr: 'Passport must be valid for at least 150 days after arrival.',
-  visa_ae: 'The visa is usually arranged by the airline, hotel or tour operator — our manager will help.',
-  visa_eg: 'Sharm el-Sheikh: a free Sinai stamp may suffice for stays up to 15 days; a visa is needed for trips to Cairo/Luxor.',
+  di_visa_free: 'Visa-free · up to {d} days', di_visa_arrival: 'E-visa or visa on arrival', di_visa_arrival_d: 'Free on arrival · {d} days', di_visa_check: 'Please confirm', di_visa_none: 'Not needed (domestic)',
+  visa_tr: 'On direct trips from Azerbaijan a biometric ID card is also accepted; a passport is needed for transit to third countries.',
+  visa_ae: 'Sources conflict for Azerbaijani passports (visa-free vs. visa in advance). Our manager will confirm the current rule when booking and help with the visa if needed.',
+  visa_eg: 'The visa is obtained online (e-visa) or at the airport. Sources conflict on whether the free "Sinai only" stamp in Sharm el-Sheikh applies to Azerbaijani passports — our manager will confirm.',
   visa_ge: 'A passport is enough.',
   visa_mv: 'Fill in the online IMUGA form within 96 hours before the flight; return ticket and hotel booking are checked.',
   di_tz_same: 'Same as Baku', di_tz_diff: '{n} h from Baku', di_h: '~{h} h {m} min', di_h0: '~{h} h', di_city: 'in town',
@@ -27,10 +27,10 @@ Object.assign(I18N.en, {
 });
 Object.assign(I18N.ru, {
   di_title: 'О направлении: {name}', di_visa: 'Виза', di_fly: 'Перелёт', di_drive: 'Дорога', di_tz: 'Время', di_cur: 'Валюта', di_weather: 'Погода', di_sea: 'море',
-  di_visa_free: 'Без визы · до {d} дней', di_visa_arrival: 'Виза по прилёте', di_visa_arrival_d: 'Бесплатно по прилёте · {d} дней', di_visa_evisa: 'Виза заранее (e-visa)', di_visa_none: 'Не нужна (внутри страны)',
-  visa_tr: 'Паспорт должен быть действителен не менее 150 дней после въезда.',
-  visa_ae: 'Визу обычно оформляет авиакомпания, отель или туроператор — менеджер поможет.',
-  visa_eg: 'Шарм-эль-Шейх: для отдыха до 15 дней на Синае может хватить бесплатного штампа; для поездки в Каир/Луксор нужна виза.',
+  di_visa_free: 'Без визы · до {d} дней', di_visa_arrival: 'E-visa или виза по прилёте', di_visa_arrival_d: 'Бесплатно по прилёте · {d} дней', di_visa_check: 'Уточняйте', di_visa_none: 'Не нужна (внутри страны)',
+  visa_tr: 'При прямой поездке из Азербайджана можно въехать и по биометрическому удостоверению личности; для транзита в третьи страны нужен паспорт.',
+  visa_ae: 'Для паспорта Азербайджана источники расходятся (без визы / виза заранее). Менеджер подтвердит актуальное правило при бронировании и при необходимости поможет с визой.',
+  visa_eg: 'Виза оформляется онлайн (e-visa) или в аэропорту. Распространяется ли бесплатный штамп «только Синай» в Шарм-эль-Шейхе на паспорт Азербайджана — источники расходятся, менеджер подтвердит.',
   visa_ge: 'Достаточно паспорта.',
   visa_mv: 'За 96 часов до вылета нужно заполнить онлайн-форму IMUGA; проверяют обратный билет и бронь отеля.',
   di_tz_same: 'Как в Баку', di_tz_diff: '{n} ч от Баку', di_h: '~{h} ч {m} мин', di_h0: '~{h} ч', di_city: 'в городе',
@@ -58,13 +58,13 @@ window.DestInfo = (function () {
   function visaText(v) {
     if (v.kind === 'free') return t('di_visa_free', { d: v.days });
     if (v.kind === 'arrival') return v.days ? t('di_visa_arrival_d', { d: v.days }) : t('di_visa_arrival');
-    if (v.kind === 'evisa') return t('di_visa_evisa');
+    if (v.kind === 'check') return t('di_visa_check');
     return t('di_visa_none');
   }
   function html(d) {
     const cell = (icon, k, v, cls = '') => `<div class="di-cell${cls}"><span aria-hidden="true">${icon}</span><div><small>${esc(t(k))}</small><b>${esc(v)}</b></div></div>`;
     const cells = [
-      cell('🛂', 'di_visa', visaText(d.visa), d.visa.kind === 'evisa' ? ' warn' : d.visa.kind === 'free' || d.visa.kind === 'none' ? ' ok' : ''),
+      cell('🛂', 'di_visa', visaText(d.visa), d.visa.kind === 'check' ? ' warn' : d.visa.kind === 'free' || d.visa.kind === 'none' ? ' ok' : ''),
       d.flyMin ? cell('✈️', 'di_fly', dur(d.flyMin)) : d.driveMin ? cell('🚗', 'di_drive', dur(d.driveMin)) : '',
       d.domestic ? '' : cell('🕐', 'di_tz', d.tz ? t('di_tz_diff', { n: d.tz > 0 ? `+${d.tz}` : String(d.tz) }) : t('di_tz_same')),
       d.domestic ? '' : cell('💱', 'di_cur', d.currency),
