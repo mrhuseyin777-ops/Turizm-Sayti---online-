@@ -53,6 +53,12 @@ test('Sayt müraciətləri: yalnız sayt admini görür və yeniləyir; agentlik
   assert.strictEqual((await patch(ownerS, offer.id, { status: 'sold' }, '')).status, 404);
   // yanlış sahə → 400
   assert.strictEqual((await patch(ownerS, offer.id, { agencyId: 'x' })).status, 400);
+  // "Niyə satılmadı?": yalnız ləğvdə saxlanılır, yanlış səbəb 400, başqa statusa keçəndə silinir
+  assert.strictEqual((await patch(ownerS, offer.id, { status: 'cancelled', lostReason: 'hack' })).status, 400);
+  const lc = (await (await patch(ownerS, offer.id, { status: 'cancelled', lostReason: 'price' })).json()).lead;
+  assert.strictEqual(lc.lostReason, 'price');
+  assert.strictEqual((await (await patch(ownerS, offer.id, { note: 'yenə' })).json()).lead.lostReason, 'price');
+  assert.strictEqual((await (await patch(ownerS, offer.id, { status: 'in_progress', lostReason: 'dates' })).json()).lead.lostReason, null);
 
   // Eyni agentliyin MENECERİ və başqa agentliyin admini → 403
   for (const u of ['sitemanager1', 'otheradmin1']) {

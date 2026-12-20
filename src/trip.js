@@ -26,7 +26,7 @@ const DEST_AIRPORT = {
   antalya: 'AYT', alanya: 'AYT', kemer: 'AYT', side: 'AYT', istanbul: 'IST', dubai: 'DXB', sharm: 'SSH',
   batumi: 'BUS', tbilisi: 'TBS', maldives: 'MLE', qabala: 'GBB', lankaran: 'LLK',
 };
-const PARTS = ['flight', 'hotel', 'car', 'transfer'];
+const PARTS = ['flight', 'hotel', 'car', 'transfer', 'insurance'];
 const LIMIT = { flight: 6, hotel: 8, car: 6, transfer: 5 };
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const AIRPORT_RE = /^[A-Z]{3}$/;
@@ -205,6 +205,26 @@ async function transferPart(q, flight) {
   };
 }
 
+// Səyahət sığortası (Jolly / Etstur / Coral-dakı kimi ödəniş addımında əlavə). DEMO tariflər:
+// nəfər × gün (gecə + 1); 18 yaşadək uşaq 50%. Daxili istiqamətdə təklif olunmur.
+const INSURANCE = [
+  { id: 'ins-basic', tier: 'basic', medical: 30000, rate: 1.2, baggage: 0, delay: false, cancel: 0 },
+  { id: 'ins-standard', tier: 'standard', medical: 50000, rate: 2, baggage: 500, delay: true, cancel: 0, recommended: true },
+  { id: 'ins-plus', tier: 'plus', medical: 100000, rate: 3.4, baggage: 1000, delay: true, cancel: 3000 },
+];
+function insurancePart(q) {
+  const dest = destinations.find((d) => d.id === q.destinationId);
+  if (dest && dest.region === 'domestic') return { available: false, reason: 'domestic', options: [] };
+  const days = q.nights + 1;
+  const persons = q.adults + q.childAges.length * 0.5;
+  const options = INSURANCE.map((o) => ({
+    id: o.id, tier: o.tier, medical: o.medical, medicalCurrency: 'EUR', baggage: o.baggage, delay: o.delay, cancel: o.cancel,
+    recommended: !!o.recommended, company: 'Partnyor sığorta (DEMO)', days,
+    price: Math.ceil(o.rate * days * persons), currency: 'AZN',
+  }));
+  return { available: true, reason: null, days, options };
+}
+
 async function plan(raw) {
   const q = parseTripQuery(raw);
   const want = (p) => q.parts.includes(p);
@@ -227,8 +247,9 @@ async function plan(raw) {
   if (want('hotel')) out.hotel = hotel;
   if (want('car')) out.car = car;
   if (want('transfer')) out.transfer = transfer;
+  if (want('insurance')) out.insurance = insurancePart(q);
   const first = (p) => (p && p.available ? p.options[0].price : 0);
-  out.cheapestTotal = first(out.flight) + first(out.hotel) + first(out.car) + first(out.transfer);
+  out.cheapestTotal = first(out.flight) + first(out.hotel) + first(out.car) + first(out.transfer) + first(out.insurance);
   out.currency = 'AZN';
   // Xəbərdarlıqlar: reys gecə enirsə (otelə giriş növbəti gün) və s.
   out.notes = [];
@@ -255,7 +276,8 @@ async function resolveSelection(body) {
   const hotel = pick('hotel', b.hotelId);
   const car = pick('car', b.carId);
   const transfer = pick('transfer', b.transferId);
-  if (!flight && !hotel && !car && !transfer) fail('Ən azı bir xidmət seçin');
+  const insurance = pick('insurance', b.insuranceId);
+  if (!flight && !hotel && !car && !transfer && !insurance) fail('Ən azı bir xidmət seçin');
   const q = p.query;
   const parts = [];
   if (flight) {
@@ -286,6 +308,14 @@ async function resolveSelection(body) {
       detail: `${transfer.company} · gəliş ${tp.there.date} ${tp.there.time} (${transfer.priceThere} ₼) · qayıdış ${tp.back.date} ${tp.back.time} (${transfer.priceBack} ₼)`,
     });
   }
+  if (insurance) {
+    const TIER = { basic: 'Əsas', standard: 'Standart', plus: 'Plus (ləğv daxil)' };
+    parts.push({
+      kind: 'insurance', price: insurance.price,
+      label: `Səyahət sığortası — ${TIER[insurance.tier]}`,
+      detail: `tibbi ${insurance.medical.toLocaleString('en').replace(/,/g, ' ')} € · ${insurance.days} gün${insurance.baggage ? ` · baqaj ${insurance.baggage} €` : ''}${insurance.cancel ? ` · səfərin ləğvi ${insurance.cancel} ₼-dək` : ''} · ${insurance.company}`,
+    });
+  }
   const total = parts.reduce((s, x) => s + x.price, 0);
   const pax = `${q.adults}+${q.childAges ? q.childAges.split(',').filter(Boolean).length : 0}`;
   const item = {
@@ -293,7 +323,7 @@ async function resolveSelection(body) {
     board: hotel ? hotel.board : '', clientPrice: total, currency: 'AZN', providerName: hotel ? hotel.operator : '', parts, pax, from: q.from,
     hotelId: hotel ? hotel.hotelId : null,
   };
-  const icons = { flight: '✈️', hotel: '🏨', car: '🚗', transfer: '🚐' };
+  const icons = { flight: '✈️', hotel: '🏨', car: '🚗', transfer: '🚐', insurance: '🛡' };
   const context = `${parts.map((x) => icons[x.kind]).join('')} ${q.destination} · ${q.checkIn} · ${q.nights} gecə · ${pax}`.slice(0, 300);
   return { item, context, total };
 }
