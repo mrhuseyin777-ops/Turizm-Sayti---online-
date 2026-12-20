@@ -11,7 +11,7 @@ Object.assign(I18N.az, {
   crm_email: 'Bildiriş e-poçtu (istəyə görə)', crm_email_hint: 'E-poçt bildirişi yalnız serverdə SMTP qoşulubsa göndərilir.',
   crm_chan_tg: 'Telegram', crm_chan_email: 'E-poçt', crm_chan_on: 'serverdə qoşulub', crm_chan_off: 'serverdə qoşulmayıb',
   crm_updated_by: 'Son dəyişiklik: {at} · {by}', crm_new_count: 'Yeni müraciətlər',
-  crm_all: 'Hamısı', crm_st_new: 'Yeni', crm_st_in_progress: 'İşdə', crm_st_sold: 'Satıldı', crm_st_cancelled: 'Ləğv',
+  crm_all: 'Hamısı', crm_st_new: 'Yeni', crm_st_in_progress: 'İşdə', crm_st_sold: 'Satıldı', crm_st_cancelled: 'Ləğv', crm_lost: 'Niyə satılmadı?', crm_lost_pick: '— səbəbi seçin —', crm_lost_need: 'Ləğv səbəbini seçin — hesabatda lazımdır', lost_price: 'Qiymət baha gəldi', lost_competitor: 'Başqa agentlikdən aldı', lost_dates: 'Tarix / yer uyğun gəlmədi', lost_no_answer: 'Cavab vermir', lost_visa: 'Viza / sənəd problemi', lost_changed_mind: 'Fikrini dəyişdi', lost_other: 'Digər',
   crm_status: 'Status', crm_note: 'Menecer qeydi', crm_note_ph: 'Daxili qeyd (müştəri görmür), maks. 1000 simvol', crm_call: 'Zəng', crm_wa: 'WhatsApp',
   crm_open: 'Ətraflı', crm_lead: 'Müraciət #{id}', crm_hotel: 'Otel', crm_date: 'Tarix', crm_price: 'Qiymət', crm_operator: 'Operator', crm_client: 'Müştəri/sorğu',
   crm_client_note: 'Müştərinin qeydi', crm_created: 'Daxil olub', crm_updated: 'Son yeniləmə', crm_changed: 'Statusu dəyişib', crm_no_match: 'Bu statusda müraciət yoxdur.',
@@ -30,7 +30,7 @@ Object.assign(I18N.en, {
   crm_email: 'Notification e-mail (optional)', crm_email_hint: 'E-mail notifications are sent only if SMTP is configured on the server.',
   crm_chan_tg: 'Telegram', crm_chan_email: 'E-mail', crm_chan_on: 'connected on server', crm_chan_off: 'not connected on server',
   crm_updated_by: 'Last change: {at} · {by}', crm_new_count: 'New requests',
-  crm_all: 'All', crm_st_new: 'New', crm_st_in_progress: 'In progress', crm_st_sold: 'Sold', crm_st_cancelled: 'Cancelled',
+  crm_all: 'All', crm_st_new: 'New', crm_st_in_progress: 'In progress', crm_st_sold: 'Sold', crm_st_cancelled: 'Cancelled', crm_lost: 'Why was it lost?', crm_lost_pick: '— choose a reason —', crm_lost_need: 'Choose a reason — it is used in reports', lost_price: 'Price too high', lost_competitor: 'Bought elsewhere', lost_dates: 'Dates / availability', lost_no_answer: 'No answer', lost_visa: 'Visa / documents', lost_changed_mind: 'Changed their mind', lost_other: 'Other',
   crm_status: 'Status', crm_note: 'Manager note', crm_note_ph: 'Internal note (not visible to the client), max 1000 chars', crm_call: 'Call', crm_wa: 'WhatsApp',
   crm_open: 'Details', crm_lead: 'Request #{id}', crm_hotel: 'Hotel', crm_date: 'Date', crm_price: 'Price', crm_operator: 'Operator', crm_client: 'Client/request',
   crm_client_note: 'Client’s note', crm_created: 'Received', crm_updated: 'Last update', crm_changed: 'Status changed', crm_no_match: 'No requests with this status.',
@@ -49,7 +49,7 @@ Object.assign(I18N.ru, {
   crm_email: 'E-mail для уведомлений (необязательно)', crm_email_hint: 'E-mail уведомления отправляются, только если на сервере настроен SMTP.',
   crm_chan_tg: 'Telegram', crm_chan_email: 'E-mail', crm_chan_on: 'подключён на сервере', crm_chan_off: 'не подключён на сервере',
   crm_updated_by: 'Последнее изменение: {at} · {by}', crm_new_count: 'Новые заявки',
-  crm_all: 'Все', crm_st_new: 'Новая', crm_st_in_progress: 'В работе', crm_st_sold: 'Продано', crm_st_cancelled: 'Отменена',
+  crm_all: 'Все', crm_st_new: 'Новая', crm_st_in_progress: 'В работе', crm_st_sold: 'Продано', crm_st_cancelled: 'Отменена', crm_lost: 'Почему не купили?', crm_lost_pick: '— выберите причину —', crm_lost_need: 'Выберите причину — она нужна для отчёта', lost_price: 'Дорого', lost_competitor: 'Купили в другом агентстве', lost_dates: 'Даты / нет мест', lost_no_answer: 'Не отвечает', lost_visa: 'Виза / документы', lost_changed_mind: 'Передумали', lost_other: 'Другое',
   crm_status: 'Статус', crm_note: 'Заметка менеджера', crm_note_ph: 'Внутренняя заметка (клиент не видит), макс. 1000 символов', crm_call: 'Звонок', crm_wa: 'WhatsApp',
   crm_open: 'Подробнее', crm_lead: 'Заявка #{id}', crm_hotel: 'Отель', crm_date: 'Дата', crm_price: 'Цена', crm_operator: 'Оператор', crm_client: 'Клиент/запрос',
   crm_client_note: 'Комментарий клиента', crm_created: 'Получена', crm_updated: 'Обновлена', crm_changed: 'Статус изменил', crm_no_match: 'Нет заявок с этим статусом.',
@@ -73,6 +73,7 @@ function crmNormPhone(p) {
 const B2BLeads = (() => {
   const $ = (s) => document.querySelector(s);
   const STATUSES = ['new', 'in_progress', 'sold', 'cancelled'];
+  const LOST = ['price', 'competitor', 'dates', 'no_answer', 'visa', 'changed_mind', 'other'];
   let me = null;
   let onAuthError = () => false;
   let leads = [];
@@ -189,7 +190,7 @@ const B2BLeads = (() => {
       <p><b>${esc(l.name)}</b><br>${contacts(l.phone)}</p>
       <div id="leadQuick" class="lq"></div>
       <dl>
-        ${row('crm_trip', Array.isArray(it.parts) ? it.parts.map((x) => `${{ flight: '✈️', hotel: '🏨', car: '🚗' }[x.kind] || ''} ${esc(x.label || '')} — <b>${esc(money(x.price, it.currency || 'AZN'))}</b><br><small class="muted">${esc(x.detail || '')}</small>`).join('<br>') : '')}
+        ${row('crm_trip', Array.isArray(it.parts) ? it.parts.map((x) => `${{ flight: '✈️', hotel: '🏨', car: '🚗', transfer: '🚐', insurance: '🛡' }[x.kind] || ''} ${esc(x.label || '')} — <b>${esc(money(x.price, it.currency || 'AZN'))}</b><br><small class="muted">${esc(x.detail || '')}</small>`).join('<br>') : '')}
         ${row('crm_context', l.type === 'trip' && l.context ? esc(l.context) : '')}
         ${row('crm_hotel', esc([it.name, it.destination].filter(Boolean).join(', ')))}
         ${row('crm_date', esc([it.checkIn ? fmtDate(it.checkIn) : '', it.nights ? t('nights_n', { n: it.nights }) : '', it.board || ''].filter(Boolean).join(' · ')))}
@@ -205,6 +206,8 @@ const B2BLeads = (() => {
       <form id="leadForm">
         <label for="leadStatus">${esc(t('crm_status'))}</label>
         <select id="leadStatus">${STATUSES.map((s) => `<option value="${s}"${s === l.status ? ' selected' : ''}>${esc(t('crm_st_' + s))}</option>`).join('')}</select>
+        <div id="leadLostWrap"${l.status === 'cancelled' ? '' : ' hidden'}><label for="leadLost">${esc(t('crm_lost'))}</label>
+        <select id="leadLost"><option value="">${esc(t('crm_lost_pick'))}</option>${LOST.map((r) => `<option value="${r}"${r === l.lostReason ? ' selected' : ''}>${esc(t('lost_' + r))}</option>`).join('')}</select></div>
         <label for="leadNote">${esc(t('crm_note'))} <small class="muted" id="leadNoteCount"></small></label>
         <textarea id="leadNote" maxlength="1000" placeholder="${esc(t('crm_note_ph'))}">${esc(l.managerNote || '')}</textarea>
         <div class="crm-err" id="leadErr" role="alert"></div>
@@ -213,6 +216,7 @@ const B2BLeads = (() => {
     const note = $('#leadNote');
     const cnt = () => { $('#leadNoteCount').textContent = `${note.value.length}/1000`; };
     note.addEventListener('input', cnt); cnt();
+    $('#leadStatus').addEventListener('change', (ev) => { $('#leadLostWrap').hidden = ev.target.value !== 'cancelled'; });
     $('#leadForm').addEventListener('submit', saveLead);
     $('#leadModal').classList.add('open');
     $('#leadStatus').focus();
@@ -229,10 +233,13 @@ const B2BLeads = (() => {
     e.preventDefault();
     if (openId == null) return;
     const btn = $('#leadSave');
+    const status = $('#leadStatus').value;
+    const lostReason = status === 'cancelled' ? $('#leadLost').value : '';
+    if (status === 'cancelled' && !lostReason) { $('#leadErr').textContent = t('crm_lost_need'); $('#leadLost').focus(); return; }
     btn.disabled = true;
     $('#leadErr').textContent = '';
     try {
-      const r = await req('PATCH', `/api/b2b/leads/${encodeURIComponent(openId)}${scope === 'site' ? '?scope=site' : ''}`, { status: $('#leadStatus').value, note: $('#leadNote').value });
+      const r = await req('PATCH', `/api/b2b/leads/${encodeURIComponent(openId)}${scope === 'site' ? '?scope=site' : ''}`, { status, note: $('#leadNote').value, lostReason });
       toast(t('crm_lead_saved'));
       closeLead();
       if (r && r.lead) { const i = leads.findIndex((x) => x.id === r.lead.id); if (i >= 0) leads[i] = r.lead; }

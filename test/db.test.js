@@ -501,3 +501,19 @@ test('007 (DB): "trip" müraciəti saxlanılır (item jsonb, kontekst) və sayt 
   const [chk] = await sql("SELECT pg_get_constraintdef(oid) AS d FROM pg_constraint WHERE conname = 'leads_type_check' AND connamespace = $1::regnamespace", [SCHEMA]);
   assert.match(chk.d, /trip/);
 });
+
+test('008 (DB): lost_reason yalnız ləğvdə, CHECK məhdudiyyəti', async () => {
+  const { createTripLead, updateSiteLead } = require('../src/leads');
+  const { plan } = require('../src/trip');
+  const query = { destinationId: 'kemer', checkIn: future(52), nights: '4', adults: '2', parts: 'hotel,insurance' };
+  const p = await plan(query);
+  const l = await createTripLead({ query, hotelId: p.hotel.options[0].id, insuranceId: 'ins-standard', name: 'Lost DB', phone: '+994501119977' });
+  assert.ok(l.item.parts.some((x) => x.kind === 'insurance'));
+  let u = await updateSiteLead(String(l.id), { status: 'cancelled', lostReason: 'competitor' });
+  assert.strictEqual(u.lostReason, 'competitor');
+  u = await updateSiteLead(String(l.id), { note: 'qeyd' });
+  assert.strictEqual(u.lostReason, 'competitor');
+  u = await updateSiteLead(String(l.id), { status: 'sold' });
+  assert.strictEqual(u.lostReason, null);
+  await assert.rejects(sql("UPDATE leads SET lost_reason = 'bad' WHERE id = $1", [l.id]), /lost_reason/);
+});

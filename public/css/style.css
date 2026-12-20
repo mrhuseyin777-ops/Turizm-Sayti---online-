@@ -688,3 +688,18 @@ body.has-cmp .help-panel { bottom: 144px; }
 .trip-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 18px 0 0; padding: 14px 18px; border-radius: var(--radius); background: linear-gradient(135deg, #0b1d39, #163a6b); color: #fff; border: 1px solid rgba(233, 196, 106, .35); }
 .trip-cta b { font-size: 17px; }
 .trip-cta p { margin: 2px 0 0; color: #cdd6e6; font-size: 14px; }
+
+/* İstiqamət kartı: viza · uçuş · saat · valyuta · hava (dest-info.js) */
+.dest-info { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 14px; min-width: 0; }
+.dest-info h3 { margin: 0 0 10px; font-size: 16px; }
+.di-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.di-cell { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); }
+.di-cell > span { font-size: 18px; line-height: 1.2; }
+.di-cell small { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+.di-cell b { font-size: 14px; font-weight: 600; }
+.di-cell.ok b { color: var(--good); }
+.di-cell.warn b { color: #b45309; }
+.di-visa-note { margin: 10px 0 4px; font-size: 13px; }
+.di-note { margin: 4px 0 0; font-size: 12px; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .di-cell.warn b { color: #fcd34d; } }
+:root[data-theme="dark"] .di-cell.warn b { color: #fcd34d; }

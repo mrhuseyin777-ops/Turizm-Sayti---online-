@@ -100,3 +100,6 @@
 .date-chip.on small { color: inherit; }
 .date-chip[disabled]:not(.on) { opacity: .5; cursor: not-allowed; }
 .sum-inst { margin: 4px 0 0; color: var(--muted); }
+
+/* İstiqamət kartı (dest-info.js) */
+.di-wrap { padding: 0; border: 0; background: none; box-shadow: none; }

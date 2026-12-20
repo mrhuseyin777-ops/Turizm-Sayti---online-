@@ -4,7 +4,7 @@ Object.assign(I18N.az, {
   trip_hero_title: 'Bütün səyahət — bir yerdə',
   trip_hero_sub: 'Aviabilet, otel və avtomobil — bir axtarış, bir müraciət. Ən ucuz variantları özümüz birləşdiririk.',
   trip_step1: 'Hara və nə vaxt', trip_step2: 'Ən ucuz paket hazırdır — istəsən dəyiş', trip_step3: 'Bir düymə ilə bron',
-  trip_p_flight: 'Aviabilet', trip_p_hotel: 'Otel', trip_p_car: 'Avtomobil icarəsi', trip_p_transfer: 'Transfer',
+  trip_p_flight: 'Aviabilet', trip_p_hotel: 'Otel', trip_p_car: 'Avtomobil icarəsi', trip_p_transfer: 'Transfer', trip_p_insurance: 'Sığorta', trip_sec_insurance: 'Səyahət sığortası', trip_ins_basic: 'Əsas', trip_ins_standard: 'Standart', trip_ins_plus: 'Plus — səfərin ləğvi daxil', trip_ins_med: 'Tibbi xərclər {n} €-dək · {d} gün', trip_ins_bag: 'baqaj {n} €', trip_ins_delay: 'reys gecikməsi', trip_ins_cancel: 'səfərin ləğvi {n}-dək (xəstəlik, viza imtinası)', trip_ins_note: 'DEMO: tariflər nümunədir. Polis menecer təsdiqindən sonra e-poçt/WhatsApp ilə göndərilir; dəqiq şərtlər polisdə göstərilir.', trip_n_domestic: 'Ölkə daxili səyahət üçün sığorta tələb olunmur.',
   trip_sec_transfer: 'Transfer (hava limanı ⇄ otel)', trip_tr_meta: '{cap} nəfər · {bags} çamadan · {company}', trip_tr_way: '📍 {from} ⇄ {to} · ~{km} km', trip_tr_when: 'Gəliş {a} ({pa}) · qayıdış {b} ({pb})', trip_tr_meet: 'adla qarşılama', trip_tr_cancel: 'pulsuz ləğv {h} saat əvvəlinə qədər', trip_tr_sync: 'Transfer reysinizə uyğunlaşdırılıb.', trip_recommended: 'Tövsiyə',
   trip_dates_t: '📅 Yaxın tarixlərdə eyni paket:', trip_dates_cheaper: '{n} ucuz', trip_inst: '💳 Taksitlə: ayda ~{m} ({n} ay, faizsiz)', trip_fc: '✓ Otel: pulsuz ləğv {d}-dək', trip_n_no_location: 'Bu istiqamət üçün transfer tapılmadı.',
   trip_from: 'Haradan', trip_to: 'Hara', trip_to_ph: 'Ölkə, şəhər və ya otel', trip_date: 'Gediş', trip_nights: 'Gecə', trip_adults: 'Böyüklər', trip_children: 'Uşaqlar',
@@ -37,7 +37,7 @@ Object.assign(I18N.en, {
   trip_hero_title: 'Your whole trip — in one place',
   trip_hero_sub: 'Flights, hotel and car — one search, one request. We combine the cheapest options for you.',
   trip_step1: 'Where and when', trip_step2: 'Cheapest package is ready — change anything', trip_step3: 'Book with one button',
-  trip_p_flight: 'Flights', trip_p_hotel: 'Hotel', trip_p_car: 'Car rental', trip_p_transfer: 'Transfer',
+  trip_p_flight: 'Flights', trip_p_hotel: 'Hotel', trip_p_car: 'Car rental', trip_p_transfer: 'Transfer', trip_p_insurance: 'Insurance', trip_sec_insurance: 'Travel insurance', trip_ins_basic: 'Basic', trip_ins_standard: 'Standard', trip_ins_plus: 'Plus — trip cancellation included', trip_ins_med: 'Medical up to €{n} · {d} days', trip_ins_bag: 'baggage €{n}', trip_ins_delay: 'flight delay', trip_ins_cancel: 'trip cancellation up to {n} (illness, visa refusal)', trip_ins_note: 'DEMO: sample rates. The policy is sent by e-mail/WhatsApp after manager confirmation; exact terms are stated in the policy.', trip_n_domestic: 'No insurance needed for domestic trips.',
   trip_sec_transfer: 'Transfer (airport ⇄ hotel)', trip_tr_meta: '{cap} people · {bags} suitcases · {company}', trip_tr_way: '📍 {from} ⇄ {to} · ~{km} km', trip_tr_when: 'Arrival {a} ({pa}) · return {b} ({pb})', trip_tr_meet: 'meet & greet', trip_tr_cancel: 'free cancellation up to {h} h before', trip_tr_sync: 'The transfer is matched to your flight.', trip_recommended: 'Recommended',
   trip_dates_t: '📅 Same package on nearby dates:', trip_dates_cheaper: '{n} cheaper', trip_inst: '💳 In installments: ~{m}/month ({n} months, 0%)', trip_fc: '✓ Hotel: free cancellation until {d}', trip_n_no_location: 'No transfer found for this destination.',
   trip_from: 'From', trip_to: 'To', trip_to_ph: 'Country, city or hotel', trip_date: 'Departure', trip_nights: 'Nights', trip_adults: 'Adults', trip_children: 'Children',
@@ -70,7 +70,7 @@ Object.assign(I18N.ru, {
   trip_hero_title: 'Всё путешествие — в одном месте',
   trip_hero_sub: 'Авиабилеты, отель и авто — один поиск, одна заявка. Мы сами соберём самые дешёвые варианты.',
   trip_step1: 'Куда и когда', trip_step2: 'Самый дешёвый пакет готов — меняйте что угодно', trip_step3: 'Бронь одной кнопкой',
-  trip_p_flight: 'Авиабилеты', trip_p_hotel: 'Отель', trip_p_car: 'Прокат авто', trip_p_transfer: 'Трансфер',
+  trip_p_flight: 'Авиабилеты', trip_p_hotel: 'Отель', trip_p_car: 'Прокат авто', trip_p_transfer: 'Трансфер', trip_p_insurance: 'Страховка', trip_sec_insurance: 'Туристическая страховка', trip_ins_basic: 'Базовая', trip_ins_standard: 'Стандарт', trip_ins_plus: 'Плюс — с отменой поездки', trip_ins_med: 'Медрасходы до {n} € · {d} дн.', trip_ins_bag: 'багаж {n} €', trip_ins_delay: 'задержка рейса', trip_ins_cancel: 'отмена поездки до {n} (болезнь, отказ в визе)', trip_ins_note: 'DEMO: тарифы примерные. Полис отправляется по e-mail/WhatsApp после подтверждения менеджера; точные условия указаны в полисе.', trip_n_domestic: 'Для поездок внутри страны страховка не нужна.',
   trip_sec_transfer: 'Трансфер (аэропорт ⇄ отель)', trip_tr_meta: '{cap} чел. · {bags} чемодана · {company}', trip_tr_way: '📍 {from} ⇄ {to} · ~{km} км', trip_tr_when: 'Прилёт {a} ({pa}) · обратно {b} ({pb})', trip_tr_meet: 'встреча с табличкой', trip_tr_cancel: 'бесплатная отмена за {h} ч', trip_tr_sync: 'Трансфер подобран под рейс.', trip_recommended: 'Рекомендуем',
   trip_dates_t: '📅 Тот же пакет в соседние даты:', trip_dates_cheaper: 'на {n} дешевле', trip_inst: '💳 В рассрочку: ~{m}/мес ({n} мес., 0%)', trip_fc: '✓ Отель: бесплатная отмена до {d}', trip_n_no_location: 'Трансфер для этого направления не найден.',
   trip_from: 'Откуда', trip_to: 'Куда', trip_to_ph: 'Страна, город или отель', trip_date: 'Вылет', trip_nights: 'Ночей', trip_adults: 'Взрослые', trip_children: 'Дети',
@@ -103,9 +103,9 @@ Object.assign(I18N.ru, {
 (function () {
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
-  const PARTS = ['flight', 'hotel', 'car', 'transfer'];
-  const SEC = { flight: '#secFlight', hotel: '#secHotel', car: '#secCar', transfer: '#secTransfer' };
-  const ICON = { flight: '✈️', hotel: '🏨', car: '🚗', transfer: '🚐' };
+  const PARTS = ['flight', 'hotel', 'car', 'transfer', 'insurance'];
+  const SEC = { flight: '#secFlight', hotel: '#secHotel', car: '#secCar', transfer: '#secTransfer', insurance: '#secInsurance' };
+  const ICON = { flight: '✈️', hotel: '🏨', car: '🚗', transfer: '🚐', insurance: '🛡' };
   let inst = null;
   api('/api/config').then((c) => { inst = c.installment || null; if (state.data) renderSum(); }).catch(() => {});
   const BOARD = { az: { RO: 'yalnız otaq', BB: 'səhər yeməyi', HB: 'yarım pansion', FB: 'tam pansion', AI: 'hər şey daxil', UAI: 'ultra hər şey daxil' }, en: { RO: 'room only', BB: 'breakfast', HB: 'half board', FB: 'full board', AI: 'all inclusive', UAI: 'ultra all inclusive' }, ru: { RO: 'без питания', BB: 'завтрак', HB: 'полупансион', FB: 'полный пансион', AI: 'всё включено', UAI: 'ультра всё включено' } };
@@ -162,6 +162,7 @@ Object.assign(I18N.ru, {
       for (const p of PARTS) if (data[p] && data[p].available) state.sel[p] = data[p].options[0].id;
       render();
       loadDates(params);
+      window.DestInfo.load($('#tripInfo'), params.destinationId, params.checkIn);
       if (window.innerWidth < 900) $('#tripOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch (err) {
       $('#tripNotes').innerHTML = '';
@@ -231,6 +232,12 @@ Object.assign(I18N.ru, {
         <div class="opt-meta">${esc(o.district || '')}${o.district ? ' · ' : ''}${esc(t('trip_hotel_meta', { room: o.room || '', board: boardText(o.board) }))}</div>
         <div class="opt-meta">${esc(o.operator)} · ${esc(t('trip_ops', { n: o.operators }))}${o.freeCancelUntil ? ` · ✓ ${esc(t('trip_free_cancel', { d: fmtDate(o.freeCancelUntil) }))}` : ''}</div></div>`;
     }
+    if (p === 'insurance') {
+      const extras = [o.baggage ? t('trip_ins_bag', { n: o.baggage }) : '', o.delay ? t('trip_ins_delay') : '', o.cancel ? t('trip_ins_cancel', { n: money(o.cancel, 'AZN') }) : ''].filter(Boolean);
+      return `<div class="opt-main"><div class="opt-title">🛡 ${esc(t('trip_ins_' + o.tier))}${o.recommended ? ` <span class="badge good">${esc(t('trip_recommended'))}</span>` : ''}</div>
+        <div class="opt-meta">${esc(t('trip_ins_med', { n: o.medical.toLocaleString('en').replace(/,/g, ' '), d: o.days }))}</div>
+        <div class="opt-meta">${extras.map((x) => `✓ ${esc(x)}`).join(' · ')}${extras.length ? ' · ' : ''}${esc(o.company)}</div></div>`;
+    }
     if (p === 'transfer') {
       return `<div class="opt-main"><div class="opt-title">🚐 ${esc(o.label)} <small class="muted">${esc(o.example || '')}</small>${o.recommended ? ` <span class="badge good">${esc(t('trip_recommended'))}</span>` : ''}</div>
         <div class="opt-meta">${esc(t('trip_tr_meta', { cap: o.capacity, bags: o.bags, company: o.company }))}</div>
@@ -255,7 +262,7 @@ Object.assign(I18N.ru, {
     const d = state.data[p];
     const head = (extra = '') => `<div class="sec-head"><h2>${ICON[p]} ${esc(t('trip_sec_' + p))}</h2>${extra}</div>`;
     if (!d.available) {
-      const reason = d.reason && ['no_airport', 'same_city', 'regulated', 'no_location'].includes(d.reason) ? `trip_n_${d.reason}` : 'trip_n_none';
+      const reason = d.reason && ['no_airport', 'same_city', 'regulated', 'no_location', 'domestic'].includes(d.reason) ? `trip_n_${d.reason}` : 'trip_n_none';
       return head() + `<p class="muted">${esc(t(reason))}</p>`;
     }
     const skipBtn = `<button type="button" class="btn secondary sm" data-skip="${p}">${esc(state.skip.has(p) ? '＋ ' + t('trip_add') : t('trip_skip'))}</button>`;
@@ -263,7 +270,7 @@ Object.assign(I18N.ru, {
     const best = d.options[0].price;
     const open = state.open.has(p);
     const selIdx = Math.max(0, d.options.findIndex((o) => o.id === state.sel[p]));
-    const shown = open ? d.options : d.options.filter((_, i) => i === 0 || i === selIdx);
+    const shown = open || p === 'insurance' ? d.options : d.options.filter((_, i) => i === 0 || i === selIdx);
     const rest = d.options.length - shown.length;
     let extra = '';
     if (p === 'car' && d.pickup) {
@@ -275,8 +282,9 @@ Object.assign(I18N.ru, {
       const sel = d.options.find((o) => o.id === state.sel.transfer) || d.options[0];
       extra = `<p class="sec-note">${esc(t('trip_tr_way', { from: d.from || '', to: d.to || '', km: d.km || '' }))}<br><small class="muted">${esc(t('trip_tr_when', { a: when(d.there), pa: money(sel.priceThere, 'AZN'), b: when(d.back), pb: money(sel.priceBack, 'AZN') }))}${state.data.flight && state.data.flight.available ? ` · ${esc(t('trip_tr_sync'))}` : ''}</small></p>`;
     }
+    if (p === 'insurance') extra = `<p class="sec-note"><small class="muted">${esc(t('trip_ins_note'))}</small></p>`;
     return head(skipBtn) + extra + `<div class="opts" role="radiogroup" aria-label="${esc(t('trip_sec_' + p))}">${shown.map((o) => optionHtml(p, o, d.options.indexOf(o), best)).join('')}</div>`
-      + (d.options.length > 1 ? `<button type="button" class="link-btn" data-more="${p}">${esc(open ? t('trip_less') : t('trip_more', { n: rest }))}</button>` : '');
+      + (d.options.length > 1 && p !== 'insurance' ? `<button type="button" class="link-btn" data-more="${p}">${esc(open ? t('trip_less') : t('trip_more', { n: rest }))}</button>` : '');
   }
 
   function render() {
@@ -302,7 +310,7 @@ Object.assign(I18N.ru, {
     const lines = PARTS.map((p) => [p, chosen(p)]).filter(([, o]) => o);
     const total = lines.reduce((s, [, o]) => s + o.price, 0);
     const people = q.adults + (q.childAges ? q.childAges.split(',').filter(Boolean).length : 0);
-    const label = (p, o) => (p === 'flight' ? `${o.outbound.from} ⇄ ${o.outbound.to}` : p === 'hotel' ? o.name : p === 'transfer' ? `${t('trip_p_transfer')} · ${o.label}` : o.model);
+    const label = (p, o) => (p === 'flight' ? `${o.outbound.from} ⇄ ${o.outbound.to}` : p === 'hotel' ? o.name : p === 'transfer' ? `${t('trip_p_transfer')} · ${o.label}` : p === 'insurance' ? `${t('trip_p_insurance')} · ${t('trip_ins_' + o.tier)}` : o.model);
     const h = chosen('hotel');
     const months = inst && Array.isArray(inst.months) && inst.months.length ? Math.max(...inst.months) : null;
     const extras = [
@@ -371,6 +379,7 @@ Object.assign(I18N.ru, {
           hotelId: chosen('hotel') ? chosen('hotel').id : undefined,
           carId: chosen('car') ? chosen('car').id : undefined,
           transferId: chosen('transfer') ? chosen('transfer').id : undefined,
+          insuranceId: chosen('insurance') ? chosen('insurance').id : undefined,
           name: f.name.value, phone: f.phone.value, note: f.note.value, website: f.website.value,
         });
         $('#modalBody').innerHTML = `<h3>${esc(t('trip_ok_title'))}</h3><p>${esc(t('trip_ok_text'))}</p>

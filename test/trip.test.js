@@ -112,3 +112,40 @@ test('Yaxın tarixlər: ±3 gün, keçmiş günlər yox, ən ucuz işarələnir'
   const ok = await fetch(`${srv.base}/api/trip/dates?destinationId=antalya&checkIn=${future(30)}&nights=7&adults=2&parts=hotel`);
   assert.strictEqual(ok.status, 200);
 });
+
+test('Sığorta: 3 paket, nəfər × gün, uşaq 50%, daxili istiqamətdə yox; istiqamət kartı', async (t) => {
+  const { plan, resolveSelection } = require('../src/trip');
+  const q = { destinationId: 'antalya', checkIn: future(40), nights: '7', adults: '2', childAges: '5', parts: 'hotel,insurance' };
+  const p = await plan(q);
+  assert.ok(p.insurance.available);
+  assert.deepStrictEqual(p.insurance.options.map((o) => o.tier), ['basic', 'standard', 'plus']);
+  assert.strictEqual(p.insurance.days, 8);
+  assert.strictEqual(p.insurance.options[0].price, Math.ceil(1.2 * 8 * 2.5));
+  assert.strictEqual(p.cheapestTotal, p.hotel.options[0].price + p.insurance.options[0].price);
+  const sel = await resolveSelection({ query: q, hotelId: p.hotel.options[0].id, insuranceId: 'ins-plus' });
+  assert.strictEqual(sel.item.clientPrice, p.hotel.options[0].price + p.insurance.options[2].price);
+  await assert.rejects(resolveSelection({ query: q, hotelId: p.hotel.options[0].id, insuranceId: 'ins-gold' }), /artıq mövcud deyil/);
+  const d = await plan({ destinationId: 'qabala', checkIn: future(20), nights: '2', parts: 'hotel,insurance' });
+  assert.strictEqual(d.insurance.available, false);
+  assert.strictEqual(d.insurance.reason, 'domestic');
+
+  const { destInfo } = require('../src/destInfo');
+  const { destinations } = require('../src/data/catalog');
+  for (const x of destinations) assert.ok(destInfo(x.id, 7).temp != null, x.id); // hər istiqamət üçün məlumat var
+  const tr = destInfo('antalya', '7');
+  assert.strictEqual(tr.visa.kind, 'free');
+  assert.strictEqual(tr.tz, -1);
+  assert.strictEqual(tr.month, 7);
+  assert.ok(tr.bestMonths.includes(8) && !tr.bestMonths.includes(1));
+  assert.strictEqual(destInfo('sharm', 7).tz, -1);
+  assert.strictEqual(destInfo('sharm', 1).tz, -2);
+  assert.strictEqual(destInfo('qabala', 1).visa.kind, 'none');
+  const { startServer } = require('./_helpers');
+  const srv = await startServer(require('../server'));
+  t.after(() => srv.close());
+  const r = await fetch(`${srv.base}/api/destinations/dubai/info?month=13`);
+  assert.strictEqual(r.status, 200);
+  assert.strictEqual((await r.json()).currency, 'AED');
+  assert.strictEqual((await fetch(`${srv.base}/api/destinations/..%2Fetc/info`)).status, 404);
+  assert.strictEqual((await fetch(`${srv.base}/api/destinations/yox/info`)).status, 404);
+});

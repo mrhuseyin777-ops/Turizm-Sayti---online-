@@ -125,7 +125,7 @@ function createRepos(pool) {
     const l = {
       id: Number(r.id), type: r.type, name: r.name, phone: r.phone, note: r.note, offerId: r.offer_id, createdAt: iso(r.created_at),
       status: r.status || 'new', managerNote: r.manager_note || '', statusChangedAt: iso(r.status_changed_at),
-      statusChangedBy: r.status_changed_by ?? null, updatedAt: iso(r.updated_at || r.created_at), clientId: r.client_id ?? null,
+      statusChangedBy: r.status_changed_by ?? null, lostReason: r.lost_reason ?? null, updatedAt: iso(r.updated_at || r.created_at), clientId: r.client_id ?? null,
     };
     if (r.type === 'callback') { l.preferredTime = r.preferred_time; l.context = r.context; }
     if (r.type === 'trip') { l.context = r.context; l.item = r.item; }
@@ -168,16 +168,17 @@ function createRepos(pool) {
       return Object.fromEntries(rows.map((r) => [r.status, r.n]));
     },
     // IDOR: WHERE şərtində agency_id — başqa agentliyin müraciəti heç vaxt yenilənmir (tapılmasa null)
-    async updateForAgency(agencyId, id, { status, managerNote, by, now = new Date() }) {
+    async updateForAgency(agencyId, id, { status, managerNote, lostReason, by, now = new Date() }) {
       if (typeof agencyId !== 'string' || !agencyId || !Number.isSafeInteger(id)) return null;
       const { rows } = await q(`UPDATE leads SET
           status_changed_at = CASE WHEN $3::text IS NOT NULL AND $3 <> status THEN $6::timestamptz ELSE status_changed_at END,
           status_changed_by = CASE WHEN $3::text IS NOT NULL AND $3 <> status THEN $5 ELSE status_changed_by END,
           status = COALESCE($3, status),
           manager_note = COALESCE($4, manager_note),
+          lost_reason = CASE WHEN COALESCE($3, status) <> 'cancelled' THEN NULL WHEN $7::text IS NULL THEN lost_reason ELSE NULLIF($7, '') END,
           updated_at = $6
         WHERE id = $1 AND agency_id = $2 AND type = 'selection' RETURNING *`, [
-        id, agencyId, status ?? null, managerNote ?? null, by || null, new Date(now),
+        id, agencyId, status ?? null, managerNote ?? null, by || null, new Date(now), lostReason ?? null,
       ]);
       return rows[0] ? leadRow(rows[0]) : null;
     },
@@ -193,16 +194,17 @@ function createRepos(pool) {
         GROUP BY status`);
       return Object.fromEntries(rows.map((r) => [r.status, r.n]));
     },
-    async updateSite(id, { status, managerNote, by, now = new Date() }) {
+    async updateSite(id, { status, managerNote, lostReason, by, now = new Date() }) {
       if (!Number.isSafeInteger(id)) return null;
       const { rows } = await q(`UPDATE leads SET
           status_changed_at = CASE WHEN $2::text IS NOT NULL AND $2 <> status THEN $5::timestamptz ELSE status_changed_at END,
           status_changed_by = CASE WHEN $2::text IS NOT NULL AND $2 <> status THEN $4 ELSE status_changed_by END,
           status = COALESCE($2, status),
           manager_note = COALESCE($3, manager_note),
+          lost_reason = CASE WHEN COALESCE($2, status) <> 'cancelled' THEN NULL WHEN $6::text IS NULL THEN lost_reason ELSE NULLIF($6, '') END,
           updated_at = $5
         WHERE id = $1 AND agency_id IS NULL AND type <> 'selection' RETURNING *`, [
-        id, status ?? null, managerNote ?? null, by || null, new Date(now),
+        id, status ?? null, managerNote ?? null, by || null, new Date(now), lostReason ?? null,
       ]);
       return rows[0] ? leadRow(rows[0]) : null;
     },

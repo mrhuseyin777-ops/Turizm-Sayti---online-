@@ -10,7 +10,7 @@ Object.assign(I18N.az, {
   lq_send_wa: '💬 WhatsApp-da göndər', lq_copy: '📋 Kopyala', lq_copied: 'Mətn kopyalandı', lq_next: 'Növbəti yeni →', lq_auto: 'Göndərəndə status avtomatik «İşdə» olur.',
   lq_op_hint: 'Operator saytında axtarış tarix, gecə və nəfərlə açılır — otel adını orada filtrdə seçin.',
   inbox_new: '🔔 {n} yeni müraciət cavab gözləyir', inbox_oldest: 'ən köhnəsi {m}', inbox_go: '⚡ Cavabla', follow_n: '⏰ {n} müraciət «İşdə» statusunda 24 saatdan çoxdur yenilənməyib', follow_go: 'Xatırlat',
-  kpi_today: 'Bu gün: {n} müraciət', kpi_resp: 'Orta reaksiya (7 gün): {t}', kpi_sold: 'Bu ay satış: {n} / {all} ({p}%)', kpi_none: '—',
+  kpi_today: 'Bu gün: {n} müraciət', kpi_resp: 'Orta reaksiya (7 gün): {t}', kpi_sold: 'Bu ay satış: {n} / {all} ({p}%)', kpi_lost: 'Əsas itki səbəbi: {r} ({n})', kpi_none: '—',
   m_hi: 'Salam, {name}! 👋', m_from: '{agency} — {manager}.', m_dates: '📅 {date}, {nights} gecə · {pax}', m_board: '🍽 {board}', m_room: '🛏 {room}',
   m_price: '💰 Qiymət: {price}', m_total: '💰 Cəmi: {price}', m_valid: 'Qiymət bu gün üçün qüvvədədir, yerlər məhduddur. Bron edək? ✅',
   m_info: 'Müraciətinizi aldıq ✅ Dəqiq qiymət üçün yazın, zəhmət olmasa:\n• uşaqların yaşı (varsa)\n• otaq və qida istəyiniz\n• tarixlər dəyişə bilərmi?',
@@ -27,7 +27,7 @@ Object.assign(I18N.en, {
   lq_send_wa: '💬 Send via WhatsApp', lq_copy: '📋 Copy', lq_copied: 'Text copied', lq_next: 'Next new →', lq_auto: 'Status changes to “In progress” automatically when sent.',
   lq_op_hint: "The operator's search opens with dates, nights and guests — pick the hotel in its filter.",
   inbox_new: '🔔 {n} new request(s) waiting for a reply', inbox_oldest: 'oldest {m}', inbox_go: '⚡ Reply', follow_n: '⏰ {n} lead(s) «In progress» not updated for over 24 h', follow_go: 'Follow up',
-  kpi_today: 'Today: {n} leads', kpi_resp: 'Avg. response (7 days): {t}', kpi_sold: 'Sold this month: {n} / {all} ({p}%)', kpi_none: '—',
+  kpi_today: 'Today: {n} leads', kpi_resp: 'Avg. response (7 days): {t}', kpi_sold: 'Sold this month: {n} / {all} ({p}%)', kpi_lost: 'Top loss reason: {r} ({n})', kpi_none: '—',
   m_hi: 'Hello, {name}! 👋', m_from: '{agency} — {manager}.', m_dates: '📅 {date}, {nights} nights · {pax}', m_board: '🍽 {board}', m_room: '🛏 {room}',
   m_price: '💰 Price: {price}', m_total: '💰 Total: {price}', m_valid: 'The price is valid today, availability is limited. Shall we book? ✅',
   m_info: 'We received your request ✅ For an exact price, please tell us:\n• children ages (if any)\n• room and meal preferences\n• are the dates flexible?',
@@ -44,7 +44,7 @@ Object.assign(I18N.ru, {
   lq_send_wa: '💬 Отправить в WhatsApp', lq_copy: '📋 Копировать', lq_copied: 'Текст скопирован', lq_next: 'Следующая новая →', lq_auto: 'При отправке статус автоматически станет «В работе».',
   lq_op_hint: 'Поиск оператора открывается с датами, ночами и туристами — выберите отель в фильтре.',
   inbox_new: '🔔 Новых заявок без ответа: {n}', inbox_oldest: 'самая старая {m}', inbox_go: '⚡ Ответить', follow_n: '⏰ {n} заявок «В работе» без обновления более 24 ч', follow_go: 'Напомнить',
-  kpi_today: 'Сегодня: {n} заявок', kpi_resp: 'Средняя реакция (7 дн.): {t}', kpi_sold: 'Продажи за месяц: {n} / {all} ({p}%)', kpi_none: '—',
+  kpi_today: 'Сегодня: {n} заявок', kpi_resp: 'Средняя реакция (7 дн.): {t}', kpi_sold: 'Продажи за месяц: {n} / {all} ({p}%)', kpi_lost: 'Главная причина отказа: {r} ({n})', kpi_none: '—',
   m_hi: 'Здравствуйте, {name}! 👋', m_from: '{agency} — {manager}.', m_dates: '📅 {date}, ночей: {nights} · {pax}', m_board: '🍽 {board}', m_room: '🛏 {room}',
   m_price: '💰 Цена: {price}', m_total: '💰 Итого: {price}', m_valid: 'Цена действует сегодня, мест мало. Бронируем? ✅',
   m_info: 'Мы получили вашу заявку ✅ Для точной цены напишите, пожалуйста:\n• возраст детей (если есть)\n• пожелания по номеру и питанию\n• можно ли сдвинуть даты?',
@@ -62,7 +62,7 @@ Object.assign(I18N.ru, {
     ru: { RO: 'без питания', BB: 'завтрак', HB: 'полупансион', FB: 'полный пансион', AI: 'всё включено', UAI: 'ультра всё включено' },
   };
   const board = (b) => (BOARD[LANG] || BOARD.az)[b] || b || '';
-  const ICON = { flight: '✈️', hotel: '🏨', car: '🚗' };
+  const ICON = { flight: '✈️', hotel: '🏨', car: '🚗', transfer: '🚐', insurance: '🛡' };
   let cur = null; // { lead, me, quote, tpl, showAll }
 
   const firstName = (n) => String(n || '').trim().split(/\s+/)[0] || '';
@@ -213,6 +213,13 @@ Object.assign(I18N.ru, {
 
   // ---------------------------------------------------------------- KPI + "24 saatdır yenilənməyib" xatırlatması
   const ageText = (m) => (m < 60 ? t('crm_wait_m', { n: m }) : m < 1440 ? t('crm_wait_h', { n: Math.floor(m / 60) }) : t('crm_wait_d', { n: Math.floor(m / 1440) }));
+  // bu ay ən çox rast gəlinən "niyə satılmadı" səbəbi
+  function topLost(list) {
+    const c = {};
+    for (const l of list) if (l.status === 'cancelled' && l.lostReason) c[l.lostReason] = (c[l.lostReason] || 0) + 1;
+    const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0];
+    return top ? `📉 ${esc(t('kpi_lost', { r: t('lost_' + top[0]), n: top[1] }))}` : '';
+  }
   document.addEventListener('leads:loaded', (e) => {
     const { leads } = e.detail;
     const now = Date.now();
@@ -233,7 +240,8 @@ Object.assign(I18N.ru, {
         `📥 ${esc(t('kpi_today', { n: today }))}`,
         `⏱ ${esc(t('kpi_resp', { t: avg == null ? t('kpi_none') : ageText(avg) }))}`,
         `✅ ${esc(t('kpi_sold', { n: sold, all: monthLeads.length, p: monthLeads.length ? Math.round((sold / monthLeads.length) * 100) : 0 }))}`,
-      ].map((x) => `<span>${x}</span>`).join('');
+        topLost(monthLeads),
+      ].filter(Boolean).map((x) => `<span>${x}</span>`).join('');
     }
     const stale = leads.filter((l) => l.status === 'in_progress' && now - ts(l.updatedAt || l.statusChangedAt || l.createdAt) > 864e5)
       .sort((a, b) => ts(a.updatedAt) - ts(b.updatedAt));

@@ -239,6 +239,8 @@ async function leadStatusByToken(token, { leads: leadStore, selections: selStore
 
 // ---------------- B2B CRM: status və menecer qeydi ----------------
 const LEAD_STATUSES = ['new', 'in_progress', 'sold', 'cancelled'];
+// "Niyə satılmadı?" — yalnız 'cancelled' statusunda saxlanılır (migrations/008)
+const LOST_REASONS = ['price', 'competitor', 'dates', 'no_answer', 'visa', 'changed_mind', 'other'];
 const MANAGER_NOTE_MAX = 1000;
 
 // B2B "Müraciətlər": YALNIZ sessiyadakı agentliyin (agencyId) seçim linklərindən gələn leadlər.
@@ -260,7 +262,7 @@ function parseLeadPatch(rawId, body) {
   const id = typeof rawId === 'string' && /^\d{1,15}$/.test(rawId) ? Number(rawId) : NaN;
   if (!Number.isSafeInteger(id) || id <= 0) throw new InputError('Müraciət id-si düzgün deyil');
   const b = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
-  const extra = Object.keys(b).filter((k) => k !== 'status' && k !== 'note');
+  const extra = Object.keys(b).filter((k) => k !== 'status' && k !== 'note' && k !== 'lostReason');
   if (extra.length) throw new InputError('İcazə verilməyən sahə(lər)');
   const patch = {};
   if (b.status !== undefined) {
@@ -272,6 +274,10 @@ function parseLeadPatch(rawId, body) {
     const note = b.note.replace(CTRL_RE, '').trim();
     if (note.length > MANAGER_NOTE_MAX) throw new InputError(`Qeyd ən çox ${MANAGER_NOTE_MAX} simvol ola bilər`);
     patch.managerNote = note;
+  }
+  if (b.lostReason !== undefined) {
+    if (b.lostReason !== null && b.lostReason !== '' && !LOST_REASONS.includes(b.lostReason)) throw new InputError('Səbəb yanlışdır');
+    patch.lostReason = b.lostReason || '';
   }
   if (!Object.keys(patch).length) throw new InputError('Dəyişiklik yoxdur (status və ya note)');
   return { id, patch };
@@ -497,7 +503,7 @@ function publicSelection(sel) {
 }
 
 module.exports = {
-  InputError, LIMITS, SEL_QUERY_KEYS, LEAD_STATUSES, MANAGER_NOTE_MAX, resolveOffersBySearch, createLead, createTripLead, leadsForAgency, leadCountsForAgency,
+  InputError, LIMITS, SEL_QUERY_KEYS, LEAD_STATUSES, LOST_REASONS, MANAGER_NOTE_MAX, resolveOffersBySearch, createLead, createTripLead, leadsForAgency, leadCountsForAgency,
   updateLeadForAgency, siteLeads, siteLeadCounts, updateSiteLead, leadQuote, leadHotelContext, createSelection, getSelectionRecord, publicSelection,
   validateContact, saveLead, newStatusToken, hashToken, STATUS_TOKEN_RE, leadStatusByToken, offerSummary, resolveOfferItem, maskPersonName, maskPersonPhone,
 };

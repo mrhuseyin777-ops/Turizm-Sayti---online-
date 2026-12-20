@@ -75,9 +75,9 @@ function leadFields(kind, r) {
     f.push(['📍 İstiqamət', r.context]);
   } else if (kind === 'trip') {
     const it = r.item || {};
-    const icon = { flight: '✈️ Reys', hotel: '🏨 Otel', car: '🚗 Avtomobil' };
+    const icon = { flight: '✈️ Reys', hotel: '🏨 Otel', car: '🚗 Avtomobil', transfer: '🚐 Transfer', insurance: '🛡 Sığorta' };
     f.push(['📍 İstiqamət', [it.destination, fmtDate(it.checkIn), it.nights ? `${it.nights} gecə` : '', it.pax ? `${it.pax} nəfər` : ''].filter(Boolean).join(' · ')]);
-    for (const p of Array.isArray(it.parts) ? it.parts.slice(0, 3) : []) f.push([icon[p.kind] || p.kind, `${p.label || ''} — ${money(p.price, it.currency)}`]);
+    for (const p of Array.isArray(it.parts) ? it.parts.slice(0, 5) : []) f.push([icon[p.kind] || p.kind, `${p.label || ''} — ${money(p.price, it.currency)}`]);
     f.push(['💰 Cəmi', money(it.clientPrice, it.currency)]);
   } else if (kind === 'offer') {
     const o = describeOfferId(r.offerId);

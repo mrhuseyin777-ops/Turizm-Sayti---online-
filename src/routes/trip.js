@@ -3,6 +3,7 @@
 //   POST /api/trip/requests  → bir müraciət (qiymətlər serverdə yenidən hesablanır) → statusUrl
 const express = require('express');
 const { plan, dateOptions, TripError } = require('../trip');
+const { destInfo, InfoError } = require('../destInfo');
 const { InputError, createTripLead } = require('../leads');
 const { rateLimit } = require('../security/rateLimit');
 const { honeypot } = require('../security/http');
@@ -24,6 +25,17 @@ router.get('/api/trip/dates', rateLimit({ name: 'trip-dates', windowMs: 60 * 100
   } catch (e) {
     if (e instanceof TripError) return res.status(400).json({ error: e.message });
     next(e);
+  }
+});
+
+// İstiqamət kartı: viza, uçuş/yol müddəti, saat fərqi, valyuta, hava/dəniz (src/destInfo.js)
+router.get('/api/destinations/:id/info', rateLimit({ name: 'dest-info', windowMs: 60 * 1000, max: 60 }), (req, res) => {
+  try {
+    res.set('Cache-Control', 'public, max-age=3600');
+    res.json(destInfo(req.params.id, req.query.month));
+  } catch (e) {
+    if (e instanceof InfoError) return res.status(404).json({ error: e.message });
+    throw e;
   }
 });
 

@@ -67,7 +67,7 @@ function createLeadRepo({ max = 2000 } = {}) {
       const createdAt = lead.createdAt || new Date().toISOString();
       const rec = {
         ...lead, id: ++seq, createdAt,
-        status: 'new', managerNote: '', statusChangedAt: null, statusChangedBy: null, updatedAt: createdAt,
+        status: 'new', managerNote: '', lostReason: null, statusChangedAt: null, statusChangedBy: null, updatedAt: createdAt,
       };
       list.push(rec);
       while (list.length > max) list.shift();
@@ -87,7 +87,7 @@ function createLeadRepo({ max = 2000 } = {}) {
       for (const l of list) if (l.type !== 'selection' && !l.agencyId) out[l.status] = (out[l.status] || 0) + 1;
       return out;
     },
-    async updateSite(id, { status, managerNote, by, now = new Date() }) {
+    async updateSite(id, { status, managerNote, lostReason, by, now = new Date() }) {
       const l = list.find((x) => x.id === id && x.type !== 'selection' && !x.agencyId);
       if (!l) return null;
       const at = new Date(now).toISOString();
@@ -95,6 +95,8 @@ function createLeadRepo({ max = 2000 } = {}) {
         l.status = status; l.statusChangedAt = at; l.statusChangedBy = by || null;
       }
       if (managerNote !== undefined) l.managerNote = managerNote;
+      if (l.status !== 'cancelled') l.lostReason = null;
+      else if (lostReason !== undefined) l.lostReason = lostReason || null;
       l.updatedAt = at;
       return pub(l);
     },
@@ -110,7 +112,7 @@ function createLeadRepo({ max = 2000 } = {}) {
       return out;
     },
     // IDOR: yalnız HƏMİN agentliyin seçim müraciəti yenilənir; tapılmasa null
-    async updateForAgency(agencyId, id, { status, managerNote, by, now = new Date() }) {
+    async updateForAgency(agencyId, id, { status, managerNote, lostReason, by, now = new Date() }) {
       const l = list.find((x) => x.id === id && x.type === 'selection' && x.agencyId === agencyId);
       if (!l || typeof agencyId !== 'string' || !agencyId) return null;
       const at = new Date(now).toISOString();
@@ -118,6 +120,8 @@ function createLeadRepo({ max = 2000 } = {}) {
         l.status = status; l.statusChangedAt = at; l.statusChangedBy = by || null;
       }
       if (managerNote !== undefined) l.managerNote = managerNote;
+      if (l.status !== 'cancelled') l.lostReason = null;
+      else if (lostReason !== undefined) l.lostReason = lostReason || null;
       l.updatedAt = at;
       return pub(l);
     },

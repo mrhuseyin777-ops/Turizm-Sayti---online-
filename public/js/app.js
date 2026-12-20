@@ -240,6 +240,7 @@ Object.assign(I18N.ru, {
     renderSources(data);
     updateFacets(data);
     loadCalendar(q);
+    if (window.DestInfo) window.DestInfo.load($('#destInfo'), state.mode === 'search' ? ($('#dest').dataset.id || (q.destinationIds && q.destinationIds.length === 1 ? q.destinationIds[0] : '')) : '', q.dateFrom);
 
     if (!data.groups.length) { $('#results').innerHTML = emptyState(data, cur); bindEmpty(); return; }
     if (state.view === 'table') return renderTable(data);
@@ -360,6 +361,7 @@ Object.assign(I18N.ru, {
     $('#resSub').textContent = t('explore_sub', { n: data.destinations.length, budget: q.maxPrice != null ? t('budget_upto', { b: money(q.maxPrice, cur) }) : t('budget_none') });
     renderSources(data);
     $('#calWrap').hidden = true;
+    if (window.DestInfo) window.DestInfo.load($('#destInfo'), '', '');
     if (!data.destinations.length) { $('#results').innerHTML = emptyState(data, cur); bindEmpty(); return; }
     $('#results').innerHTML = `<p class="muted" style="margin-top:0">${esc(t('explore_hint'))}</p><div class="dest-grid">${destCardsHtml(data.destinations, cur)}</div>`;
   }
